@@ -1,6 +1,6 @@
 (function () {
   const WA_NUMBER = "919940299543";
-  const EMAIL = "sarvadharatravels@gmail.com";
+  const EMAIL = "info@sarvadharatravels.in";
   const MUSIC_SRC = "assets/audio/bg-music.mp3";
   const MUSIC_VOL = 0.35;
 
