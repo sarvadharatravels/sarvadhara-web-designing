@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Admin desk · SarvadharaSai Enterprises</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf7f2;--paper:#fffdf8;--maroon:#7A1F2B;--maroon-deep:#5c1520;--gold:#c9a24d;--gold-bright:#e0c06a;--gold-deep:#a6853a;--ink:#1a1214;--ink-soft:#3d3336;--muted:#6a6064;--line:#e8dfd0;--font:"Manrope","Segoe UI",system-ui,sans-serif;--display:"Playfair Display",Georgia,serif}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--maroon)}button,select,input{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(250,247,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{height:42px;filter:drop-shadow(0 1px 6px rgba(201,162,77,.35))}
+.brand b{font:600 1.15rem var(--display);color:var(--maroon);line-height:1.1}.brand small{display:block;font:800 .6rem var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:9px;padding:9px 14px;font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--gold)}.btn.pri{background:var(--maroon);border-color:var(--maroon);color:#fff}.btn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}.btn.sm{padding:6px 10px;font-size:.75rem}.btn.ghost{background:none}
+.btn.del{color:#a1172b}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.card-login{width:min(400px,100%);background:var(--paper);border:1px solid var(--gold);border-radius:20px;padding:30px 26px;box-shadow:0 20px 60px rgba(122,31,43,.12);text-align:center}
+.card-login img{height:84px}.card-login h1{font:600 1.7rem var(--display);color:var(--maroon);margin:10px 0 2px}.card-login p{color:var(--muted);margin:0 0 18px;font-size:.88rem}
+.card-login input{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:1rem;background:#fff}.card-login input:focus{outline:2px solid var(--gold-bright);border-color:var(--gold)}
+.card-login .btn{width:100%;justify-content:center;margin-top:12px;padding:13px;font-size:.92rem}
+.err{color:#a1172b;font-size:.84rem;min-height:1.2em;margin-top:10px}
+/* dashboard */
+main{padding:22px 0 60px}
+h2{font:600 1.45rem var(--display);color:var(--maroon);margin:28px 0 12px}
+.eyebrow{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);font-weight:800}
+.rangebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.82rem;color:var(--ink-soft);cursor:pointer}.seg button.on{background:var(--maroon);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold-bright),var(--gold-deep))}
+.kpi span{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.kpi b{display:block;font:600 2.1rem/1.1 var(--display);color:var(--ink);margin-top:6px}.kpi small{color:var(--muted);font-size:.74rem}
+.kpi.hi b{color:var(--maroon)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel h3{margin:0 0 10px;font:600 1.05rem var(--display);color:var(--maroon)}
+.bars{list-style:none;margin:0;padding:0}.bars li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:.84rem;margin-bottom:9px}.bars li i{grid-column:1/-1;height:6px;border-radius:4px;background:#f1e9da;overflow:hidden}.bars li i em{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--maroon))}.bars .none{color:var(--muted);font-size:.82rem}
+.spark{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:8px}.spark i{flex:1;background:linear-gradient(var(--gold-bright),var(--gold-deep));border-radius:3px 3px 0 0;min-height:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools input,.tools select{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;font-size:.84rem;color:var(--ink)}
+.tools input{min-width:200px;flex:1}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:.84rem}
+.tbl th{background:#f6efe2;text-align:left;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon-deep);padding:10px 12px;font-weight:800}
+.tbl td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tbl td .sub{color:var(--muted);font-size:.76rem;display:block;margin-top:2px;word-break:break-word}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--maroon-deep);background:#fff7e3;border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:700}
+.st{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-weight:700;font-size:.78rem;background:#fff}
+.st.new{color:var(--maroon);border-color:var(--maroon)}.st.contacted{color:#8a6a1f;border-color:var(--gold)}.st.closed{color:#4d6b55;border-color:#9bb8a2}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:22px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:16px;font-size:.88rem}
+.note{color:var(--muted);font-size:.78rem;margin-top:8px}
+.badge{background:var(--maroon);color:#fff;border-radius:999px;font-size:.7rem;padding:2px 8px;margin-left:6px;vertical-align:middle;font-family:var(--font);font-weight:800}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .brand b{font-size:1rem}.brand img{height:34px}.hide-m{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl thead{display:none}.tbl{border:0;background:none}
+ .tbl tr{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:6px 4px}
+ .tbl td{border:0;padding:6px 10px}.tbl td[data-l]:before{content:attr(data-l);display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:800}
+ .kpi b{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+<section id="login" hidden>
+  <form class="card-login" id="loginForm" autocomplete="on">
+    <img src="/assets/img/enterprises-logo-t.png" alt="SarvadharaSai Enterprises">
+    <h1>Admin desk</h1>
+    <p>SarvadharaSai Enterprises · private area</p>
+    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+    <input type="password" id="pw" name="password" placeholder="Password" autocomplete="current-password" required aria-label="Password">
+    <button class="btn pri" type="submit" id="loginBtn">Sign in</button>
+    <div class="err" id="loginErr" aria-live="polite"></div>
+  </form>
+</section>
+
+<section id="app" hidden>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="/" target="_blank" rel="noopener"><img src="/assets/img/enterprises-logo-t.png" alt=""><span><b>SarvadharaSai Enterprises</b><small>Admin desk · Courier · Cargo · Export</small></span></a>
+    <span class="sp"></span>
+    <button class="btn" id="refresh" title="Refresh">↻ <span class="hide-m">Refresh</span></button>
+    <button class="btn ghost" id="logout">Sign out</button>
+  </div></header>
+  <main class="wrap">
+    <div id="sviMount"></div>
+    <p class="note">Times are India time (IST). Same sign-in password as the Sarvadhara Travels admin desk.</p>
+  </main>
+</section>
+
+<script src="/assets/sv-terms.js?v=1"></script>
+<script src="/assets/sv-invoices.js?v=1"></script>
+<script>
+(() => {
+  const API = 'https://sarvadhara-admin.sarvadhara.workers.dev';
+  const TK = 'sse_admin_session';
+  const $ = (id) => document.getElementById(id);
+  let session = null, panel = null;
+  try { session = JSON.parse(sessionStorage.getItem(TK) || 'null'); } catch (_) {}
+  if (session && session.exp < Date.now()) session = null;
+
+  async function api(path, opts) {
+    const o = Object.assign({ headers: {} }, opts || {});
+    o.headers.Authorization = 'Bearer ' + (session && session.token);
+    if (o.body && typeof o.body !== 'string') { o.body = JSON.stringify(o.body); o.headers['Content-Type'] = 'application/json'; }
+    const r = await fetch(API + path, o);
+    if (r.status === 401) { signOut(true); throw new Error('unauthorized'); }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error('HTTP ' + r.status); e.data = d; throw e; }
+    return d;
+  }
+  function show(which) { $('login').hidden = which !== 'login'; $('app').hidden = which !== 'app'; }
+  function signOut(expired) {
+    session = null; try { sessionStorage.removeItem(TK); } catch (_) {}
+    show('login'); $('loginErr').textContent = expired ? 'Session ended. Please sign in again.' : '';
+  }
+  function start() {
+    show('app');
+    if (!panel) panel = SVInvoices.mount($('sviMount'), { api, business: 'enterprises', logos: { enterprises: '/assets/img/enterprises-logo-t.png', travels: '/assets/img/logo-emblem-t.png' } });
+    panel.load();
+  }
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('loginBtn'); btn.disabled = true; $('loginErr').textContent = '';
+    try {
+      const r = await fetch(API + '/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('pw').value }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 429) { $('loginErr').textContent = 'Too many attempts. Please wait 15 minutes.'; return; }
+      if (!r.ok || !d.token) { $('loginErr').textContent = 'Wrong password' + (d.attempts_left != null ? ' · ' + d.attempts_left + ' tries left' : '') + '.'; return; }
+      session = { token: d.token, exp: d.exp };
+      try { sessionStorage.setItem(TK, JSON.stringify(session)); } catch (_) {}
+      $('pw').value = ''; start();
+    } catch (_) { $('loginErr').textContent = 'Could not reach the server. Check your connection.'; }
+    finally { btn.disabled = false; }
+  });
+  $('logout').addEventListener('click', async () => { try { await api('/admin/logout', { method: 'POST' }); } catch (_) {} signOut(false); });
+  $('refresh').addEventListener('click', () => panel && panel.load());
+  if (session) start(); else show('login');
+})();
+</script>
+</body>
+</html>
