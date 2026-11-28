@@ -3,8 +3,8 @@
   --cream:#fdf9ee; --cream-2:#f6eedc; --maroon:#771d24; --maroon-d:#561219;
   --gold:#b08a4a; --gold-l:#d9c08a; --gold-d:#8c6a30; --copper:#ad5f2a;
   --ink:#2c1d15; --muted:#66574a;
-  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI","Segoe UI Variable Text",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,"Noto Sans Tamil","Nirmala UI",system-ui,sans-serif;
+  --serif:"Segoe UI","Segoe UI Variable Text",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,"Noto Sans Tamil","Nirmala UI",system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
