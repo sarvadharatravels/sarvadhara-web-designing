@@ -73,12 +73,14 @@
       e.preventDefault(); var d = data(); if (!ok(d)) return;
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(message(d)), "_blank", "noopener");
       status.textContent = "Opening WhatsApp with your enquiry…";
+      if (window.SVConfirm) SVConfirm.enquiry({});
     });
     var em = doc.getElementById("sendEmail");
     if (em) em.addEventListener("click", function () {
       var d = data(); if (!ok(d)) return;
       location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Website enquiry — " + (d.business || d.name)) + "&body=" + encodeURIComponent(message(d));
       status.textContent = "Opening your email app…";
+      if (window.SVConfirm) SVConfirm.enquiry({});
     });
   }
 
