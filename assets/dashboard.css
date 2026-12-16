@@ -1,0 +1,71 @@
+/* Dashboard after the opening film */
+.dash-panel{display:flex;align-items:center;justify-content:center;padding:84px clamp(16px,4vw,48px) 60px;background:radial-gradient(ellipse at 50% 30%,rgba(28,20,12,.80),rgba(6,5,4,.94) 70%);overflow-y:auto}
+.dashwrap{width:min(1100px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin:auto}
+.dashlogo{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 0 26px rgba(217,179,106,.35))}
+.dash-panel .eyebrow{margin:6px 0 0;font:600 11px Poppins,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2)}
+.dash-panel .h-xl{margin:4px 0;font:500 clamp(1.9rem,4.6vw,3.4rem)/1.1 Playfair,serif;color:#fbf3e4}
+.dash-panel .h-xl em{font-family:Cormorant,Playfair,serif;font-style:italic;color:var(--gold2)}
+.dash-panel .lead{margin:0 0 10px;max-width:640px;color:#cdbfa8;font-size:.95rem;line-height:1.55}
+.dashcards{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;width:100%;margin-top:8px}
+.dashcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:20px 20px 18px;border-radius:18px;border:1px solid rgba(217,179,106,.30);background:linear-gradient(160deg,rgba(40,29,16,.85),rgba(14,11,8,.9));color:#f4ecdf;text-decoration:none;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.dashcard:hover{transform:translateY(-3px);border-color:rgba(243,223,168,.7);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.dashcard.main{background:linear-gradient(150deg,rgba(217,179,106,.24),rgba(30,21,12,.92) 60%);border-color:rgba(243,223,168,.55)}
+.dashcard .n{font:600 11px Poppins,sans-serif;letter-spacing:.2em;color:var(--gold)}
+.dashcard b{font:500 1.45rem Playfair,serif;color:var(--gold2)}
+.dashcard small{font-size:.84rem;line-height:1.5;color:#d8ccb8}
+.dashcard .go{margin-top:auto;font:600 12px Poppins,sans-serif;letter-spacing:.08em;color:#f6e3ad}
+.dashstats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.dashstats div{min-width:150px;padding:10px 16px;border-radius:14px;border:1px solid rgba(217,179,106,.2);background:rgba(217,179,106,.06);display:flex;flex-direction:column;align-items:center}
+.dashstats b{font:600 1.5rem Playfair,serif;color:var(--gold2)}
+.dashstats span{font-size:.75rem;letter-spacing:.06em;color:#b6a994}
+.dashreplay{margin-top:12px;border:1px solid rgba(217,179,106,.4);border-radius:999px;padding:9px 18px;background:transparent;color:#e9dcc4;font:500 12px Poppins,sans-serif;letter-spacing:.06em;cursor:pointer}
+.dashreplay:hover{border-color:var(--gold2);color:#fff}
+@media (max-width:760px){
+  .dash-panel{align-items:flex-start;padding:70px 14px 70px}
+  .dashlogo{width:58px;height:58px}
+  .dash-panel .eyebrow{font-size:9.5px;letter-spacing:.22em}
+  .dash-panel .lead{font-size:.88rem}
+  .dashcards{grid-template-columns:1fr;gap:10px}
+  .dashcard{padding:15px 16px 14px}
+  .dashcard b{font-size:1.25rem}
+  .dashstats div{min-width:0;flex:1 1 30%;padding:8px 6px}
+  .dashstats b{font-size:1.2rem}
+  .dashstats span{font-size:.66rem}
+}
+
+
+/* Contact form panel: the online requirement form fills the screen */
+.contact-panel{padding:64px 0 0;display:block}
+.contact-panel iframe{display:block;width:100%;height:100%;border:0;background:#0b0907}
+@media (max-width:760px){.contact-panel{padding-top:56px}}
+
+/* Dhara: business | templates | live preview */
+#studio .studio.dash{display:grid;grid-template-columns:minmax(260px,300px) minmax(300px,380px) 1fr;grid-template-rows:1fr;min-height:0}
+#studio .studio.dash .mtabs{display:none}
+#studio .studio.dash>.bizcol,#studio .studio.dash>.tplcol{overflow:auto;min-height:0;padding:14px 14px 30px;border-right:1px solid var(--line,rgba(217,179,106,.18));background:linear-gradient(180deg,#120e0b,#0c0a08);scrollbar-width:thin;scrollbar-color:#3a2e20 transparent}
+#studio .studio.dash>.pv{display:flex;min-height:0}
+#studio .tfilter{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+#studio .tfilter button{border:1px solid rgba(217,179,106,.3);background:#17120e;color:#cdbfa8;border-radius:999px;padding:6px 12px;font:500 11.5px Poppins,sans-serif;cursor:pointer}
+#studio .tfilter button.on{background:linear-gradient(135deg,#f6e3ad,#c89a4c);color:#1a1208;border-color:transparent;font-weight:600}
+#studio .tplgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#studio .tplgrid .dz{cursor:pointer;color:inherit}
+#studio .tplgrid .dz .th{position:relative;height:auto;aspect-ratio:4/3;overflow:hidden;background:#0d0b09}
+#studio .tplgrid .dz .mini{position:absolute;left:0;top:0;width:1100px;transform-origin:0 0;pointer-events:none;overflow:hidden}
+#studio .tplgrid .dz .no,#studio .tplgrid .dz .fxb,#studio .tplgrid .dz .pick{position:absolute;z-index:2;font:600 9.5px Poppins,sans-serif;letter-spacing:.06em;padding:3px 7px;border-radius:999px;background:rgba(8,6,4,.78);color:#f3dfa8}
+#studio .tplgrid .dz .no{left:6px;top:6px}
+#studio .tplgrid .dz .fxb{right:6px;top:6px;color:#9fe8ff}
+#studio .tplgrid .dz .pick{left:6px;bottom:6px;background:linear-gradient(135deg,#f6e3ad,#c89a4c);color:#1a1208}
+#studio .tplfoot{margin-top:14px}
+#studio .nextm{display:none}
+@media (max-width:900px){
+  #studio .studio.dash{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  #studio .studio.dash .mtabs{display:flex}
+  #studio .studio.dash>.bizcol,#studio .studio.dash>.tplcol,#studio .studio.dash>.pv{grid-row:2;border-right:0}
+  #studio .studio.dash[data-m="biz"]>.tplcol,#studio .studio.dash[data-m="biz"]>.pv{display:none}
+  #studio .studio.dash[data-m="tpl"]>.bizcol,#studio .studio.dash[data-m="tpl"]>.pv{display:none}
+  #studio .studio.dash[data-m="preview"]>.bizcol,#studio .studio.dash[data-m="preview"]>.tplcol{display:none}
+  #studio .studio.dash[data-m="preview"]>.pv{display:flex}
+  #studio .studio.dash[data-m="biz"]>.bizcol,#studio .studio.dash[data-m="tpl"]>.tplcol{display:block}
+  #studio .nextm{display:block;width:100%;margin-top:14px;border:0;border-radius:12px;padding:12px;font:600 13px Poppins,sans-serif;color:#1a1208;background:linear-gradient(135deg,#f6e3ad,#c89a4c)}
+}
+

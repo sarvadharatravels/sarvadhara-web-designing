@@ -1,572 +1,179 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Sarvadhara Sai Web Designing | Website Design in Chennai, Tamil Nadu, India</title>
-  <meta name="description" content="All your website needs, at one door. Business websites, catalogues with WhatsApp ordering, booking forms, Google listing, digital e-cards and NFC cards — from Chennai, Tamil Nadu, India." />
-  <meta name="theme-color" content="#1A060B" />
-  <link rel="canonical" href="https://web.sarvadharasai.in/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sarvadhara Sai Web Designing — All your website needs, at one door." />
-  <meta property="og:description" content="Websites, e-cards and digital services for local businesses. Chennai, Tamil Nadu, India." />
-  <meta property="og:image" content="https://web.sarvadharasai.in/assets/img/og-image.png" />
-  <meta property="og:url" content="https://web.sarvadharasai.in/" />
-  <meta property="og:locale" content="en_IN" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
-  <link rel="preload" as="image" href="assets/img/emblem-480.webp" type="image/webp" />
-  <link rel="stylesheet" href="assets/site.css?v=20261128p" />
-  <link rel="stylesheet" href="assets/confirm-popup.css?v=1129cp1" />
-  <link rel="stylesheet" href="assets/studio.css?v=20261216m" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sarvadhara Sai Web Designing | Website Design in Chennai, Tamil Nadu, India</title>
+<meta name="description" content="All your website needs, at one door. Business websites, catalogues with WhatsApp ordering, booking forms, Google listing, digital e-cards and NFC cards — from Chennai, Tamil Nadu, India.">
+<meta name="theme-color" content="#1A060B">
+<link rel="canonical" href="https://web.sarvadharasai.in/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sarvadhara Sai Web Designing — All your website needs, at one door.">
+<meta property="og:description" content="Websites, e-cards and digital services for local businesses. Chennai, Tamil Nadu, India.">
+<meta property="og:image" content="https://web.sarvadharasai.in/assets/img/og-image.png">
+<meta property="og:url" content="https://web.sarvadharasai.in/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/globe.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"Sarvadhara Sai Web Designing","parentOrganization":{"@type":"Organization","name":"SarvadharaSai Enterprises"},"description":"All your website needs, at one door.","url":"https://web.sarvadharasai.in/","telephone":"+91-9940299543","email":"info@sarvadharasai.in","image":"https://web.sarvadharasai.in/assets/img/og-image.png","logo":"https://web.sarvadharasai.in/logo-512.png","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"areaServed":["Chennai","Tamil Nadu","India"],"sameAs":["https://sarvadharatravels.in/"]}
   </script>
-  <script>(function(){try{var d=document.documentElement;d.classList.add("js");var skip=false;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)skip=true;if(/[?&]studio=1/.test(location.search))skip=true;if(/[?&]film=1/.test(location.search))skip=false;d.classList.add(skip?"origin-skip":"is-film");}catch(e){}})();</script>
+
+<style>
+@font-face{font-family:Cinzel;src:url(assets/fonts/Cinzel-VariableFont_wght.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-VariableFont_wght.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf);font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Cormorant;src:url(assets/fonts/Cormorant-Italic.ttf);font-style:italic;font-display:swap}
+</style>
+<link rel="stylesheet" href="assets/studio-inline.css?v=1">
+<link rel="stylesheet" href="assets/templates-fx.css?v=1">
+<link rel="stylesheet" href="assets/dashboard.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/cine.css?v=11">
 </head>
-<body>
-<div class="origin" id="origin">
-  <canvas id="bang" aria-hidden="true"></canvas>
-  <video id="originVid" autoplay muted playsinline preload="auto"><source src="assets/video/origin.mp4?v=20261216g" type="video/mp4" /></video>
-  <button type="button" class="origin-skip" id="originSkip">Skip</button>
-  <button type="button" class="origin-sound" id="originSound" hidden aria-pressed="false">Sound</button>
-  <div class="origin-bar" aria-hidden="true"><span id="originBar"></span></div>
-  <p class="origin-line" id="originLine">People learn to make, on the way to daylight.</p>
-  <p class="visually-hidden" id="originLive" aria-live="polite">People learn to make, on the way to daylight.</p>
-</div>
-<div class="intro" id="intro" hidden aria-hidden="true">
-  <div class="intro__curtain intro__curtain--l"></div>
-  <div class="intro__curtain intro__curtain--r"></div>
-  <div class="intro__dust"><i style="--x:-14.7vmax;--y:29.4vmax;--d:0.33s;--s:0.57"></i><i style="--x:-38.7vmax;--y:-8.9vmax;--d:0.03s;--s:0.96"></i><i style="--x:40.7vmax;--y:9.8vmax;--d:0.03s;--s:0.58"></i><i style="--x:-48.4vmax;--y:24.9vmax;--d:0.06s;--s:0.70"></i><i style="--x:-40.6vmax;--y:-41.9vmax;--d:0.29s;--s:0.86"></i><i style="--x:29.2vmax;--y:-4.4vmax;--d:0.43s;--s:0.76"></i><i style="--x:19.6vmax;--y:25.0vmax;--d:0.15s;--s:1.23"></i><i style="--x:19.7vmax;--y:42.3vmax;--d:0.32s;--s:0.84"></i><i style="--x:-28.7vmax;--y:-8.9vmax;--d:0.03s;--s:0.69"></i><i style="--x:-17.7vmax;--y:-37.8vmax;--d:0.16s;--s:1.03"></i><i style="--x:-36.0vmax;--y:10.9vmax;--d:0.40s;--s:1.13"></i><i style="--x:1.7vmax;--y:46.3vmax;--d:0.26s;--s:1.29"></i><i style="--x:-4.8vmax;--y:-36.9vmax;--d:0.49s;--s:0.61"></i><i style="--x:-45.5vmax;--y:25.7vmax;--d:0.08s;--s:0.94"></i><i style="--x:47.9vmax;--y:12.0vmax;--d:0.38s;--s:1.02"></i><i style="--x:27.0vmax;--y:-26.8vmax;--d:0.35s;--s:1.03"></i><i style="--x:-37.3vmax;--y:-20.5vmax;--d:0.42s;--s:1.35"></i><i style="--x:-48.6vmax;--y:8.0vmax;--d:0.03s;--s:1.13"></i><i style="--x:-36.0vmax;--y:-47.7vmax;--d:0.41s;--s:0.76"></i><i style="--x:-37.2vmax;--y:32.5vmax;--d:0.01s;--s:0.92"></i><i style="--x:15.6vmax;--y:27.6vmax;--d:0.03s;--s:1.19"></i><i style="--x:24.7vmax;--y:26.1vmax;--d:0.20s;--s:1.28"></i><i style="--x:37.1vmax;--y:20.5vmax;--d:0.27s;--s:1.30"></i><i style="--x:23.5vmax;--y:-50.5vmax;--d:0.14s;--s:0.87"></i><i style="--x:-35.5vmax;--y:43.7vmax;--d:0.48s;--s:0.64"></i><i style="--x:15.8vmax;--y:31.7vmax;--d:0.12s;--s:0.94"></i><i style="--x:-30.8vmax;--y:-19.3vmax;--d:0.00s;--s:0.88"></i><i style="--x:-31.4vmax;--y:33.8vmax;--d:0.48s;--s:1.12"></i><i style="--x:-47.5vmax;--y:-4.6vmax;--d:0.34s;--s:0.55"></i><i style="--x:42.8vmax;--y:-31.3vmax;--d:0.44s;--s:1.22"></i><i style="--x:-31.8vmax;--y:25.5vmax;--d:0.05s;--s:1.07"></i><i style="--x:27.9vmax;--y:11.5vmax;--d:0.10s;--s:0.65"></i><i style="--x:-15.9vmax;--y:25.1vmax;--d:0.00s;--s:0.64"></i><i style="--x:31.9vmax;--y:23.6vmax;--d:0.01s;--s:1.29"></i><i style="--x:-24.7vmax;--y:-21.5vmax;--d:0.13s;--s:0.81"></i><i style="--x:-21.0vmax;--y:24.1vmax;--d:0.42s;--s:1.39"></i></div>
-  <div class="intro__mark">
-    <svg class="intro__lines" viewBox="0 0 400 400" fill="none">
-      <circle class="ln ln--1" cx="200" cy="200" r="176" pathLength="1"/>
-      <circle class="ln ln--2" cx="200" cy="200" r="160" pathLength="1"/>
-      <ellipse class="ln ln--3" cx="200" cy="200" rx="190" ry="62" transform="rotate(-18 200 200)" pathLength="1"/>
-      <ellipse class="ln ln--4" cx="200" cy="200" rx="62" ry="190" transform="rotate(-18 200 200)" pathLength="1"/>
-      <path class="ln ln--5" d="M40 300 Q200 360 360 300" pathLength="1"/>
-      <path class="ln ln--6" d="M80 92 Q200 20 320 92" pathLength="1"/>
-    </svg>
-    <div class="intro__emblem"><img src="assets/img/emblem-480.webp" width="480" height="464" alt="" /><span class="intro__shine"></span></div>
-  </div>
-  <p class="intro__word"><b>Sarvadhara Sai</b><span>Web Designing</span></p>
-  <button class="intro__skip" id="introSkip" type="button" tabindex="-1">Skip intro</button>
-</div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
-    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
-    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
-    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></symbol>
-    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
-    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
-    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
-    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
-    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
-      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9z"/></symbol>
-  </defs>
-</svg>
+<body class="cine">
 
-<a class="skip" href="#main">Skip to content</a>
+<div id="stage" aria-hidden="true">
+  <div class="fill"></div>
+  <video class="film show" id="v-opening" data-key="opening" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+  <script>(function(){var v=document.getElementById('v-opening');var port=innerWidth/innerHeight<0.85;v.dataset.port=port?'1':'0';v.poster='assets/film/'+(port?'opening-portrait-first.jpg':'opening-first.jpg');v.src='assets/film/'+(port?'opening-portrait.mp4':'opening.mp4')+'?v=4';v.muted=true;v.defaultMuted=true;})();</script>
+</div>
+<div id="shade" aria-hidden="true"></div>
 
-<header class="hdr" id="top">
-  <div class="wrap hdr__in">
-    <a class="brand" href="#top" aria-label="Sarvadhara Sai Web Designing — home">
-      <span class="brand__mark"><picture><source srcset="assets/img/emblem-96.webp" type="image/webp" /><img src="assets/img/emblem-96.png" width="96" height="93" alt="" /></picture></span>
-      <span class="brand__txt"><b>Sarvadhara Sai</b><small>Web Designing</small></span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Main"></nav>
-    <div class="hdr__tools">
-    <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Play background music" title="Background music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound__lbl">Sound</span></button>
-    <button class="menu-btn" id="menuBtn" type="button" aria-controls="svc" aria-expanded="false" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
-    </div>
+<header class="bar" id="bar">
+  <a class="brand" href="#opening" data-go="opening" aria-label="Sarvadhara Sai Web Designing, opening"><img src="assets/img/globe.png" alt="" width="44" height="44"><span><b>Sarvadhara Sai</b><small>Web Designing</small></span></a>
+  <div class="tools">
+    <button type="button" class="pill snd wait" id="snd" aria-pressed="false" aria-label="Turn sound on"><i></i><i></i><i></i><i></i><span>Tap for sound</span></button>
+    <button type="button" class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
   </div>
 </header>
-<audio id="bgmA" preload="auto" src="assets/audio/playlist-1.mp3"></audio>
-<audio id="bgmB" preload="none"></audio>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="#opening" data-go="opening">Opening film<small>01</small></a>
+  <a href="#dashboard" data-go="dashboard">Dashboard<small>02</small></a>
+  <a href="#studio" data-go="studio">Dhara &middot; Design your website<small>03</small></a>
+  <a href="#services" data-go="services">Services<small>04</small></a>
+  <a href="#contact" data-go="contact">Contact form<small>05</small></a>
+</nav>
 
 <main id="main">
-  <section class="desk" id="studio">
-    <h1 class="sr">Design your website</h1>
-    <div class="desk-grid">
-      <form class="sheet" id="studioForm">
-        <h2 class="sr">Design your website</h2>
-        <fieldset class="group">
-          <legend>Pages</legend>
-          <div class="picks looks">
-            <label class="look is-on"><input type="radio" name="pages" value="1" checked /><span class="win win-1" aria-hidden="true"></span><span class="sr">One page</span></label>
-            <label class="look"><input type="radio" name="pages" value="2" /><span class="win win-2" aria-hidden="true"><i></i><i></i></span><span class="sr">Two pages</span></label>
-            <label class="look"><input type="radio" name="pages" value="3" /><span class="win win-3" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr">Three pages</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="group">
-          <legend>Motion</legend>
-          <div class="picks looks">
-            <label class="look"><input type="radio" name="motion" value="static" /><span class="mot mot-still" aria-hidden="true"></span><span class="sr">Still</span></label>
-            <label class="look is-on"><input type="radio" name="motion" value="animated" checked /><span class="mot mot-rise" aria-hidden="true"></span><span class="sr">Animated</span></label>
-            <label class="look"><input type="radio" name="motion" value="motion" /><span class="mot mot-wave" aria-hidden="true"></span><span class="sr">Motion</span></label>
-            <label class="look"><input type="radio" name="motion" value="3d" /><span class="mot mot-cube" aria-hidden="true"></span><span class="sr">3D</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="group">
-          <legend>Theme</legend>
-          <input type="hidden" id="theme" value="warm" />
-          <div class="swatches">
-            <button type="button" class="swatch" data-theme="auto" aria-label="We'll choose the theme"><i class="swatch-auto"></i></button>
-            <button type="button" class="swatch is-on" data-theme="warm" aria-label="Warm"><i style="background:#8c3a3a"></i></button>
-            <button type="button" class="swatch" data-theme="clinic" aria-label="Clinic"><i style="background:#2f6f62"></i></button>
-            <button type="button" class="swatch" data-theme="harbour" aria-label="Harbour"><i style="background:#1f4e79"></i></button>
-            <button type="button" class="swatch" data-theme="royal" aria-label="Royal"><i style="background:#7a1f2b"></i></button>
-            <button type="button" class="swatch" data-theme="night" aria-label="Night"><i style="background:#e2b657"></i></button>
-          </div>
-          <label class="color-row"><span class="sr">Accent</span><input type="color" name="accent" id="accent" value="#8c3a3a" aria-label="Accent colour" /></label>
-        </fieldset>
-        <fieldset class="group">
-          <legend>Logo</legend>
-          <div class="picks looks">
-            <label class="look is-on"><input type="radio" name="logoMode" value="draw" checked /><span class="mark mark-auto" aria-hidden="true"></span><span class="sr">Let us design the logo</span></label>
-            <label class="look"><input type="radio" name="logoMode" value="upload" /><span class="mark mark-up" aria-hidden="true"></span><span class="sr">I have a logo. Send the file on WhatsApp.</span></label>
-          </div>
-          <label class="file" id="logoFileLabel" hidden>Choose a file <input type="file" id="logoFile" accept="image/*" /></label>
-        </fieldset>
-        <div class="fields">
-          <label>Business name <input name="business" autocomplete="organization" placeholder="The name on the site" /></label>
-          <label>Town or area <input name="area" placeholder="Chennai" /></label>
-        </div>
-        <fieldset class="group">
-          <legend>Words</legend>
-          <div class="picks looks">
-            <label class="look is-on"><input type="radio" name="wordsMode" value="own" checked /><span class="mot mot-lines" aria-hidden="true"></span><span class="sr">I'll write the words</span></label>
-            <label class="look"><input type="radio" name="wordsMode" value="auto" /><span class="mark mark-auto" aria-hidden="true"></span><span class="sr">Write the words for me</span></label>
-          </div>
-          <div class="stack">
-            <label>Headline <input name="headline" placeholder="A calm line people remember" /></label>
-            <label>About <textarea name="about" rows="2" placeholder="What you do, and who it is for."></textarea></label>
-            <label>Offering 1 <input name="s1" placeholder="What you do" /></label>
-            <label>Offering 2 <input name="s2" placeholder="Who it helps" /></label>
-            <label>Offering 3 <input name="s3" placeholder="How to start" /></label>
-          </div>
-        </fieldset>
-        <div class="sr">
-          <label>Service
-            <select name="package" aria-label="Service" tabindex="-1">
-              <option>Not sure — please advise</option>
-              <option>Business website</option>
-              <option>Catalogue / ordering website</option>
-              <option>Enquiry / booking website</option>
-              <option>Website redesign</option>
-              <option>Google listing / WhatsApp Business</option>
-              <option>Digital E-card / NFC card</option>
-              <option>Wedding or event website</option>
-              <option>Other digital service</option>
-              <option>Maintenance / renewal</option>
-            </select>
-          </label>
-        </div>
-      </form>
-      <section class="sketch" id="stage" aria-label="Your design">
-        <div class="pv-chrome">
-          <span class="pv-url" id="pvUrl">yourbusiness.in</span>
-          <button type="button" class="desk-replay" id="replay" aria-label="Play the film again"></button>
-          <div class="device">
-            <button type="button" class="is-on" data-device="desk" aria-label="Desktop view"></button>
-            <button type="button" data-device="phone" aria-label="Phone view"></button>
-          </div>
-        </div>
-        <p class="pv-live" id="pvLive">Your design · one page · gently animated · warm</p>
-        <div class="pv-screen is-animated" id="pvScreen">
-          <div id="pvSite">
-            <header class="pv-bar">
-              <span class="pv-logo" id="pvLogo">S</span>
-              <strong id="pvBrand">Your business</strong>
-              <nav class="pv-nav" id="pvNav" aria-label="Sketch pages"></nav>
-            </header>
-            <section class="pv-page" id="panel-home">
-              <div class="pv-hero">
-                <h3 id="pvHeadline">A website that feels like you</h3>
-                <p id="pvAbout">A short line about what you do, and who it is for.</p>
-                <div class="pv-actions"><span>Call</span><span class="ghost">WhatsApp</span></div>
-              </div>
-              <ul class="offers" id="pvOffers"></ul>
-              <div class="tiles" id="pvTiles" hidden></div>
-            </section>
-            <section class="pv-page" id="panel-about" hidden>
-              <div class="pv-copy" id="pvStory">Your story sits on its own page when you choose three pages.</div>
-              <ul class="offers" id="pvOffersAbout"></ul>
-            </section>
-            <section class="pv-page" id="panel-contact">
-              <div class="pv-hero">
-                <h3>Come and say hello</h3>
-                <p id="pvArea">Your town</p>
-                <p id="pvPhone">Your phone</p>
-                <div class="pv-actions"><span>Call</span><span class="ghost">WhatsApp</span></div>
-              </div>
-            </section>
-          </div>
-          <div class="pv-ecard" id="pvEcard" hidden>
-            <article class="ecard">
-              <span class="pv-logo" id="pvCardLogo">S</span>
-              <h3 id="pvCardName">Your business</h3>
-              <p id="pvCardLine">A line people remember</p>
-              <p id="pvCardPhone">Your phone</p>
-              <div class="pv-actions"><span>Call</span><span class="ghost">Save contact</span></div>
-            </article>
-          </div>
-        </div>
-      </section>
+  <section id="opening" class="scene film-scene" aria-label="Opening film, the human evolution timeline"></section>
+
+  <section id="dashboard" class="scene panel dash-panel" aria-labelledby="dashH">
+    <div class="dashwrap">
+      <img class="dashlogo" src="assets/img/globe.png" alt="">
+      <p class="eyebrow">Sarvadhara Sai Web Designing &middot; Chennai</p>
+      <h2 class="h-xl" id="dashH">Welcome to your <em>website dashboard</em></h2>
+      <p class="lead">Design your own website with Dhara, see what we offer, or send us your requirements.</p>
+      <div class="dashcards">
+        <a class="dashcard main" href="#studio" data-go="studio"><span class="n">01</span><b>Dhara</b><small>Design your website yourself. Choose your business and a ready-made template, and watch the live preview change instantly.</small><span class="go">Open Dhara &rarr;</span></a>
+        <a class="dashcard" href="#services" data-go="services"><span class="n">02</span><b>Services</b><small>All the website, design and digital services we offer.</small><span class="go">See services &rarr;</span></a>
+        <a class="dashcard" href="#contact" data-go="contact"><span class="n">03</span><b>Contact form</b><small>Tell us what your website needs. Your chosen design goes with it on WhatsApp.</small><span class="go">Fill the form &rarr;</span></a>
+      </div>
+      <div class="dashstats"><div><b>76</b><span>Business types</span></div><div><b>12</b><span>Ready-made templates</span></div><div><b id="dashN">912</b><span>Ready-made designs</span></div></div>
+      <button type="button" class="dashreplay" data-go="opening">&#8635; Watch the opening film again</button>
     </div>
   </section>
-  <section class="hero" id="hero" hidden>
-    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="wrap hero__in">
-      <div class="hero__copy">
-        <p class="pill enter" style="--d:.05s"><span class="pill__mark"><img src="assets/img/emblem-96.webp" width="96" height="93" alt="" /></span>Web design studio · Chennai, Tamil Nadu, India</p>
-        <h1 class="enter" style="--d:.15s">All your website needs, <em class="serif gold">at one door.</em></h1>
-        <p class="lead enter" style="--d:.3s">Premium websites, e-cards and digital tools for local businesses — planned from one simple requirement form and previewed before anything goes live.</p>
-        <div class="cta-row enter" style="--d:.42s">
-          <a class="btn btn--gold btn--lg" href="https://wa.me/919940299543?text=Hello%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20a%20website." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
-          <a class="btn btn--glass btn--lg" href="assets/Website-Requirement-Form.pdf" download><svg class="ico"><use href="#i-file"/></svg>Requirement form</a>
-        </div>
-        <ul class="hero__trust enter" style="--d:.55s">
-          <li><svg class="ico"><use href="#i-check"/></svg>Preview before go-live</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>1st-year domain, hosting &amp; SSL</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Udyam-registered</li>
-        </ul>
-      </div>
 
-      <div class="hero__visual">
-        <div class="globe" id="globe" aria-hidden="true">
-          <img class="globe__fallback" src="assets/img/globe-fallback.webp" width="900" height="900" alt="" />
-          <div class="globe__glow"></div>
-          <span class="globe__tag"><span class="chip__dot"></span>Chennai → the world</span>
-        </div>
+  <section id="services" class="scene panel svc-panel" aria-labelledby="svcH">
+    <p class="eyebrow">Sarvadhara Sai Web Designing</p>
+    <h2 class="h-xl" id="svcH">Our <em>services</em></h2>
+    <p class="lead">Websites that make people stop, trust and call, and everything else digital for your business, at the same door.</p>
+    <div class="svcgrid">
+      <div class="svcgroup" style="--i:0"><h3><span>&#127760;</span>What we build</h3><ul><li>Business websites</li><li>Catalogues &amp; ordering</li><li>Enquiry &amp; booking forms</li><li>Website redesigns</li><li>Google listing</li><li>WhatsApp Business</li></ul></div>
+      <div class="svcgroup" style="--i:1"><h3><span>&#128140;</span>Personal &amp; Events</h3><ul><li>Digital e-cards</li><li>NFC smart visiting cards</li><li>Wedding websites</li><li>Event microsites</li><li>Memorial pages</li><li>Link-in-bio pages</li><li>Portfolio &amp; resume sites</li></ul></div>
+      <div class="svcgroup" style="--i:2"><h3><span>&#10022;</span>Brand &amp; Design</h3><ul><li>Logo design</li><li>Social creatives</li><li>Posters &amp; banners</li><li>Brochures &amp; flyers</li><li>Photo cleanup</li><li>Promo reels</li><li>Invoice templates</li></ul></div>
+      <div class="svcgroup" style="--i:3"><h3><span>&#128200;</span>Grow Online</h3><ul><li>Google Business Profile</li><li>Reviews QR</li><li>Local SEO</li><li>Business email</li><li>Offer landing pages</li><li>English &amp; Tamil copy</li></ul></div>
+      <div class="svcgroup" style="--i:4"><h3><span>&#9638;</span>Smart Business Tools</h3><ul><li>QR digital menus</li><li>Booking pages</li><li>Online forms</li><li>Loyalty &amp; coupons</li><li>Feedback QR</li><li>Property pages</li><li>Tamil–English sites</li></ul></div>
+      <div class="svcgroup" style="--i:5"><h3><span>&#128736;</span>Care &amp; Support</h3><ul><li>Website maintenance</li><li>Domain &amp; hosting renewals</li><li>DNS &amp; email hosting</li><li>Monthly reviews report</li><li>Small updates</li></ul></div>
+    </div>
+    <p class="svc-foot">Every website includes mobile-first design, your own domain, hosting &amp; SSL, WhatsApp &amp; call buttons, a preview before go-live and simple edits later.</p>
+    <div class="svc-cta"><a class="goldbtn" href="requirement.html">Fill the requirement form online &rarr;</a><a class="goldbtn" href="#studio" data-go="studio">Design your website with Dhara &rarr;</a><a class="linebtn" href="https://wa.me/919940299543?text=Hi%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener">WhatsApp our studio</a></div>
+  </section>
 
-        <div class="build" id="build" aria-label="Sample website being built">
-          <div class="build__bar">
-            <span class="build__dots"><i></i><i></i><i></i></span>
-            <span class="build__url"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="build__typed">yourbusiness.in</span><span class="build__caret"></span></span>
-          </div>
-          <div class="build__view">
-            <div class="sk">
-              <div class="sk__nav"><b class="sk__logo"><span class="sk__t">Annapoorna</span></b><i></i><i></i><i></i></div>
-              <div class="sk__hero">
-                <div class="sk__copy">
-                  <i class="sk__eyebrow"></i>
-                  <b class="sk__h1"><span class="sk__t">Home-style meals,</span></b>
-                  <b class="sk__h1 sk__h1--2"><span class="sk__t">served with warmth.</span></b>
-                  <i class="sk__p"></i><i class="sk__p sk__p--2"></i>
-                  <div class="sk__btns"><b class="sk__btn"><span class="sk__t">Order now</span></b><b class="sk__btn sk__btn--ghost"><span class="sk__t">Menu</span></b></div>
-                </div>
-                <i class="sk__img"></i>
-              </div>
-              <div class="sk__cards"><i></i><i></i><i></i></div>
+  <section id="studio" class="scene panel studio-scene" aria-label="Dhara, design your website yourself">
+    <div id="app" class="on">
+      <header class="top">
+        <div class="brand"><img src="assets/img/globe.png" alt=""><div><b>SARVADHARA SAI</b><small>Dhara &middot; Design your website</small></div></div>
+        <div class="sp"></div>
+        <div class="pill"><b id="nbiz">0</b> business types · <b id="ndz">0</b> ready-made designs</div>
+        <button class="replay" id="replay" type="button" data-go="opening">&#8635; Replay opening</button>
+      </header>
+      <div class="studio dash" id="studioShell" data-m="biz">
+        <div class="mtabs"><button type="button" data-m="biz" class="on">1 · Business</button><button type="button" data-m="tpl">2 · Templates</button><button type="button" data-m="preview">3 · Preview</button></div>
+        <section class="ctrl bizcol" id="ctrl">
+          <div class="step"><i>1</i><h2>Choose your business</h2><span id="bizcount"></span></div>
+          <input class="search" id="q" type="search" placeholder="Search: hotel, grocery, school…">
+          <div class="chips" id="chips"></div>
+          <div class="bizgrid" id="bizgrid"></div>
+          <button type="button" class="nextm" data-m="tpl">Next: choose a template &rarr;</button>
+        </section>
+        <section class="tplcol" id="tplcol">
+          <div class="step"><i>2</i><h2>Ready-made templates</h2><span id="tplcount"></span></div>
+          <div class="tfilter" id="tfilter"><button type="button" data-f="all" class="on">All templates</button><button type="button" data-f="fx">Futuristic &amp; AR</button><button type="button" data-f="classic">Classic styles</button></div>
+          <div class="tplgrid" id="designs"></div>
+          <div class="tplfoot">
+            <div class="step"><i>3</i><h2>Colour mood</h2><span id="moodname"></span></div>
+            <div class="pal" id="pal"></div>
+            <div class="step" style="margin-top:12px"><i>4</i><h2>Your name on it</h2></div>
+            <div class="row2">
+              <div class="fld"><label for="bname">Business name</label><input id="bname" type="text" maxlength="40"></div>
+              <div class="fld"><label for="btag">Tagline</label><input id="btag" type="text" maxlength="70"></div>
             </div>
-            <img class="build__shot" src="assets/img/portfolio/restaurant-desktop-880.webp" width="880" height="550" alt="Finished sample restaurant website" />
-            <span class="build__live"><svg class="ico"><use href="#i-check"/></svg>Live</span>
-            <span class="build__cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#1B1013" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <button class="svc-tab" id="svcTab" type="button" aria-controls="svc" aria-expanded="false">Menu</button>
-  <aside class="svc" id="svc" hidden>
-    <div class="svc-head">
-      <h2 class="sr">Menu</h2>
-      <button type="button" id="svcClose" aria-label="Close">×</button>
-    </div>
-    <div class="svc-picks" id="svcPicks">
-      <button type="button" data-pack="Business website"><img src="assets/img/portfolio/clinic-desktop-880.webp" width="880" height="550" alt="Clinic website" /></button>
-      <button type="button" data-pack="Catalogue / ordering website"><img src="assets/img/portfolio/boutique-desktop-880.webp" width="880" height="550" alt="Boutique catalogue" /></button>
-      <button type="button" data-pack="Enquiry / booking website"><img src="assets/img/portfolio/restaurant-desktop-880.webp" width="880" height="550" alt="Restaurant site" /></button>
-      <button type="button" data-pack="Website redesign"><img src="assets/img/portfolio/realty-desktop-880.webp" width="880" height="550" alt="Property site" /></button>
-      <button type="button" data-pack="Other digital service"><img src="assets/img/portfolio/tuition-desktop-880.webp" width="880" height="550" alt="Centre website" /></button>
-      <button type="button" data-pack="Digital E-card / NFC card"><img src="assets/img/portfolio/ecard-mobile.webp" width="360" height="740" alt="Digital e-card" /></button>
-      <button type="button" class="svc-plain" data-pack="Google listing / WhatsApp Business" aria-label="Google listing / WhatsApp Business"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></button>
-      <button type="button" class="svc-plain" data-pack="Wedding or event website" aria-label="Wedding or event website"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button>
-      <button type="button" class="svc-plain" data-pack="Maintenance / renewal" aria-label="Maintenance / renewal"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></button>
-      <button type="button" class="svc-plain" data-pack="Not sure — please advise" aria-label="Not sure — please advise"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></button>
-    </div>
-    <div class="svc-contact" id="svcContact">
-      <h3>Contact us</h3>
-      <label>Your name <input name="name" form="studioForm" autocomplete="name" /></label>
-      <label>Phone <input name="phone" form="studioForm" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your WhatsApp number" /></label>
-      <label>Email <input name="email" form="studioForm" type="email" autocomplete="email" /></label>
-      <div class="book">
-        <button type="submit" form="studioForm" class="btn btn-wa">Book this design on WhatsApp</button>
-        <button type="button" class="btn btn-quiet" id="studioEmail">Send by email</button>
-      </div>
-      <p class="status" id="studioStatus" role="status"></p>
-      <p class="svc-reach"><a href="tel:+919940299543">+91 99402 99543</a><a href="mailto:info@sarvadharasai.in">info@sarvadharasai.in</a></p>
-    </div>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-label="Services we offer">
-    <div class="marquee__track">
-      <ul><li>Business websites</li><li>Catalogues</li><li>Booking pages</li><li>Digital e-cards</li><li>NFC cards</li><li>Wedding sites</li><li>Google listing</li><li>WhatsApp Business</li><li>QR menus</li><li>Redesigns</li><li>Tamil–English sites</li></ul>
-      <ul aria-hidden="true"><li>Business websites</li><li>Catalogues</li><li>Booking pages</li><li>Digital e-cards</li><li>NFC cards</li><li>Wedding sites</li><li>Google listing</li><li>WhatsApp Business</li><li>QR menus</li><li>Redesigns</li><li>Tamil–English sites</li></ul>
-    </div>
-  </div>
-
-  <!-- SERVICES -->
-  <section class="sec sec--cream" id="services">
-    <div class="wrap">
-      <div class="sec__head" data-rv>
-        <p class="eyebrow">What we build</p>
-        <h2>Websites that make people <em class="serif">stop, trust</em> and <em class="serif">call.</em></h2>
-        <p class="sub">Fast, mobile-first sites for shops, clinics, offices and professionals — everything you need to be found and contacted.</p>
-      </div>
-      <div class="bento">
-        <article class="tile tile--hero" data-rv>
-          <span class="tile__ico"><svg class="ico"><use href="#i-monitor"/></svg></span>
-          <h3>Business websites</h3>
-          <p>Home, About, Services and Contact — with your logo, colours and photos, built as fast static sites.</p>
-          <div class="tile__shot"><img src="assets/img/portfolio/clinic-desktop-880.webp" width="880" height="550" alt="" loading="lazy" /></div>
-        </article>
-        <article class="tile tile--wide" data-rv>
-          <div class="tile__row">
-            <div>
-              <span class="tile__ico"><svg class="ico"><use href="#i-bag"/></svg></span>
-              <h3>Catalogues &amp; ordering</h3>
-              <p>Show products beautifully; customers order on UPI or WhatsApp — no complicated cart.</p>
+            <div class="cta-row">
+              <a class="gold" id="want">I want this website</a>
+              <button class="ghost" id="rand" type="button">&#10022; Surprise me</button>
             </div>
-            <div class="tile__phone"><img src="assets/img/portfolio/boutique-mobile.webp" width="390" height="780" alt="" loading="lazy" /></div>
+            <p class="note">Every choice appears instantly in the live preview. Final content is confirmed by our team.</p>
           </div>
-        </article>
-        <article class="tile" data-rv><span class="tile__ico"><svg class="ico"><use href="#i-cal"/></svg></span><h3>Enquiry &amp; booking forms</h3><p>Requests land straight on your WhatsApp or email.</p></article>
-        <article class="tile" data-rv><span class="tile__ico"><svg class="ico"><use href="#i-refresh"/></svg></span><h3>Website redesigns</h3><p>A modern look for the site you already have.</p></article>
-        <article class="tile" data-rv><span class="tile__ico"><svg class="ico"><use href="#i-pin"/></svg></span><h3>Google listing</h3><p>Be found on Search and Maps by nearby customers.</p></article>
-        <article class="tile" data-rv><span class="tile__ico"><svg class="ico"><use href="#i-chat"/></svg></span><h3>WhatsApp Business</h3><p>Profile, catalogue, labels and quick replies, set up.</p></article>
-        <article class="tile tile--dark tile--wide" data-rv>
-          <p class="tile__k">Every website includes</p>
-          <ul class="ticks">
-            <li><svg class="ico"><use href="#i-check"/></svg>Mobile-first design</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>Your own domain</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>Hosting &amp; SSL</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>WhatsApp &amp; call buttons</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>Preview before go-live</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>Simple edits later</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- DIGITAL SERVICES -->
-  <section class="sec sec--night">
-    <div class="glow glow--l" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="sec__head" data-rv>
-        <p class="eyebrow eyebrow--gold">Beyond the website</p>
-        <h2>Everything else, <em class="serif gold">at the same door.</em></h2>
-        <p class="sub">Tick what you need on the requirement form — we quote it with your website, or on its own.</p>
-      </div>
-      <div class="dgrid">
-        <article class="glass glass--feature" data-rv>
-          <div class="glass__body">
-            <div class="glass__top"><span class="tile__ico tile__ico--glass"><svg class="ico"><use href="#i-heart"/></svg></span><h3>Personal &amp; Events</h3></div>
-            <ul class="chips"><li>Digital e-cards</li><li>NFC smart visiting cards</li><li>Wedding websites</li><li>Event microsites</li><li>Memorial pages</li><li>Link-in-bio pages</li><li>Portfolio &amp; resume sites</li></ul>
-            <a class="link" href="card/">See our live e-card <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </section>
+        <aside class="pv">
+          <div class="pvbar">
+            <div class="live"><i></i>Live preview</div>
+            <div class="now" id="now"></div>
+            <div class="sp"></div>
+            <div class="seg"><button type="button" data-dev="desk" class="on">&#128421; Desktop</button><button type="button" data-dev="phone">&#128241; Mobile</button></div>
           </div>
-          <div class="glass__phone"><img src="assets/img/portfolio/ecard-mobile.webp" width="360" height="740" alt="Sarvadhara Sai Web Designing digital e-card" loading="lazy" /></div>
-        </article>
-        <article class="glass" data-rv>
-          <div class="glass__top"><span class="tile__ico tile__ico--glass"><svg class="ico"><use href="#i-pen"/></svg></span><h3>Brand &amp; Design</h3></div>
-          <ul class="chips"><li>Logo design</li><li>Social creatives</li><li>Posters &amp; banners</li><li>Brochures &amp; flyers</li><li>Photo cleanup</li><li>Promo reels</li><li>Invoice templates</li></ul>
-        </article>
-        <article class="glass" data-rv>
-          <div class="glass__top"><span class="tile__ico tile__ico--glass"><svg class="ico"><use href="#i-trend"/></svg></span><h3>Grow Online</h3></div>
-          <ul class="chips"><li>Google Business Profile</li><li>Reviews QR</li><li>Local SEO</li><li>Business email</li><li>Offer landing pages</li><li>English &amp; Tamil copy</li></ul>
-        </article>
-        <article class="glass" data-rv>
-          <div class="glass__top"><span class="tile__ico tile__ico--glass"><svg class="ico"><use href="#i-qr"/></svg></span><h3>Smart Business Tools</h3></div>
-          <ul class="chips"><li>QR digital menus</li><li>Booking pages</li><li>Online forms</li><li>Loyalty &amp; coupons</li><li>Feedback QR</li><li>Property pages</li><li>Tamil–English sites</li></ul>
-        </article>
-        <article class="glass" data-rv>
-          <div class="glass__top"><span class="tile__ico tile__ico--glass"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Care &amp; Support</h3></div>
-          <ul class="chips"><li>Website maintenance</li><li>Domain &amp; hosting renewals</li><li>DNS &amp; email hosting</li><li>Monthly reviews report</li><li>Small updates</li></ul>
-        </article>
+          <div class="stage">
+            <div class="device desk" id="device">
+              <div class="browser"><i></i><i></i><i></i><div class="url" id="url"></div></div>
+              <div class="screen" id="screen"></div>
+              <div class="pvfx" id="pvfx" aria-hidden="true"><i class="beam"></i><i class="ring1"></i><i class="ring2"></i><i class="grid"></i></div>
+            </div>
+            <div class="flash" id="flash">Updated &#10003;</div>
+          </div>
+          <div class="pvfoot"><button type="button" class="ghost" data-m="tpl">&larr; Change template</button><a class="gold" id="want2">I want this website</a></div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="sec sec--cream" id="work">
-    <div class="wrap">
-      <div class="sec__head sec__head--split" data-rv>
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2>Crafted to look <em class="serif">premium</em> on every screen.</h2>
-        </div>
-        <p class="sub">Sarvadhara Travels is our live sister-business site. The others are sample designs showing the quality you can expect.</p>
-      </div>
-
-      <a class="feat" href="https://sarvadharatravels.in/" target="_blank" rel="noopener" data-rv>
-        <div class="feat__copy">
-          <span class="tag tag--live"><span class="chip__dot"></span>Live site</span>
-          <h3>Sarvadhara Travels</h3>
-          <p>Flights, holidays, cars and courier — a cinematic travel site for our sister business.</p>
-          <span class="link link--light">Visit sarvadharatravels.in <svg class="ico"><use href="#i-ext"/></svg></span>
-        </div>
-        <div class="feat__devices">
-          <div class="mini-laptop"><div class="mini-laptop__screen"><img src="assets/img/portfolio/travels-desktop-1120.webp" width="1120" height="700" alt="Sarvadhara Travels website on a laptop" loading="lazy" /></div><div class="mini-laptop__base"></div></div>
-          <div class="mini-phone"><img src="assets/img/portfolio/travels-mobile.webp" width="390" height="780" alt="Sarvadhara Travels website on a phone" loading="lazy" /></div>
-        </div>
-      </a>
-
-      <div class="works">
-        <figure class="wcard" data-rv><div class="wcard__frame"><span class="wcard__bar"><i></i><i></i><i></i></span><img src="assets/img/portfolio/restaurant-desktop-880.webp" width="880" height="550" alt="Sample restaurant website" loading="lazy" /></div><figcaption><b>Restaurant</b><span>Menu-led, WhatsApp ordering</span><em>Sample</em></figcaption></figure>
-        <figure class="wcard" data-rv><div class="wcard__frame"><span class="wcard__bar"><i></i><i></i><i></i></span><img src="assets/img/portfolio/clinic-desktop-880.webp" width="880" height="550" alt="Sample clinic website" loading="lazy" /></div><figcaption><b>Clinic</b><span>Calm, appointment-first</span><em>Sample</em></figcaption></figure>
-        <figure class="wcard" data-rv><div class="wcard__frame"><span class="wcard__bar"><i></i><i></i><i></i></span><img src="assets/img/portfolio/boutique-desktop-880.webp" width="880" height="550" alt="Sample boutique catalogue website" loading="lazy" /></div><figcaption><b>Boutique</b><span>Catalogue, order on WhatsApp</span><em>Sample</em></figcaption></figure>
-        <figure class="wcard" data-rv><div class="wcard__frame"><span class="wcard__bar"><i></i><i></i><i></i></span><img src="assets/img/portfolio/tuition-desktop-880.webp" width="880" height="550" alt="Sample tuition centre website" loading="lazy" /></div><figcaption><b>Tuition centre</b><span>Batches &amp; enquiries</span><em>Sample</em></figcaption></figure>
-        <figure class="wcard" data-rv><div class="wcard__frame"><span class="wcard__bar"><i></i><i></i><i></i></span><img src="assets/img/portfolio/realty-desktop-880.webp" width="880" height="550" alt="Sample real estate website" loading="lazy" /></div><figcaption><b>Real estate</b><span>Listings &amp; site visits</span><em>Sample</em></figcaption></figure>
-      </div>
-      <p class="swipe">Swipe to see more →</p>
-    </div>
+  <section id="contact" class="scene panel contact-panel" aria-label="Contact form">
+    <iframe id="contactFrame" title="Contact form" data-src="requirement.html?embed=1"></iframe>
   </section>
-
-  <!-- PROCESS -->
-  <section class="sec sec--white" id="process">
-    <div class="wrap">
-      <div class="sec__head sec__head--center" data-rv>
-        <p class="eyebrow">How it works</p>
-        <h2>One form. One quote. <em class="serif">Then a preview.</em></h2>
-      </div>
-      <ol class="timeline">
-        <li data-rv><span class="tl__n">1</span><h3>Send a query</h3><p>WhatsApp, call, or the enquiry form below.</p></li>
-        <li data-rv><span class="tl__n">2</span><h3>Get the requirement form</h3><p>We send it to you — or download it here.</p></li>
-        <li data-rv><span class="tl__n">3</span><h3>Fill it in</h3><p>Every section in one go, with your logo and photos.</p></li>
-        <li data-rv><span class="tl__n">4</span><h3>Get your quote</h3><p>A clear, personal quote from your filled form.</p></li>
-        <li data-rv><span class="tl__n">5</span><h3>Built &amp; previewed</h3><p>You review the preview; it goes live once you approve.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- CTA BAND -->
-  <section class="band">
-    <div class="aurora aurora--band" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="wrap band__in" data-rv>
-      <img class="band__emblem" src="assets/img/emblem-480.webp" width="480" height="464" alt="" loading="lazy" />
-      <h2>Your business, <em class="serif gold">beautifully online.</em></h2>
-      <p>Send one message. We’ll take it from there — form, quote, preview, live.</p>
-      <div class="cta-row cta-row--center">
-        <a class="btn btn--gold btn--lg" href="https://wa.me/919940299543?text=Hello%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20a%20website." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Start on WhatsApp</a>
-        <a class="btn btn--glass btn--lg" href="#contact"><svg class="ico"><use href="#i-mail"/></svg>Send an enquiry</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="sec sec--cream" id="contact">
-    <div class="wrap contact">
-      <div class="contact__info" data-rv>
-        <p class="eyebrow">Get in touch</p>
-        <h2>Let’s build something <em class="serif">beautiful.</em></h2>
-        <p class="sub">Tell us what you need. We’ll reply with the requirement form and guide you from there.</p>
-        <ul class="clist">
-          <li><a href="tel:+919940299543"><span class="clist__ico"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Phone</small>+91 99402 99543</span></a></li>
-          <li><a href="https://wa.me/919940299543" target="_blank" rel="noopener"><span class="clist__ico"><svg class="ico"><use href="#i-wa"/></svg></span><span><small>WhatsApp</small>+91 99402 99543</span></a></li>
-          <li><a href="mailto:info@sarvadharasai.in"><span class="clist__ico"><svg class="ico"><use href="#i-mail"/></svg></span><span><small>Email</small>info@sarvadharasai.in</span></a></li>
-          <li><div><span class="clist__ico"><svg class="ico"><use href="#i-pin"/></svg></span><span><small>Location</small>Chennai, Tamil Nadu, India</span></div></li>
-        </ul>
-        <a class="btn btn--outline" href="assets/Website-Requirement-Form.pdf" download><svg class="ico"><use href="#i-down"/></svg>Download requirement form (PDF)</a>
-      </div>
-
-      <form class="form" id="enquiryForm" action="mailto:info@sarvadharasai.in" method="post" enctype="text/plain" novalidate data-rv>
-        <h3>Send an enquiry</h3>
-        <p class="form__note">Opens WhatsApp or your email with the message ready to send.</p>
-        <div class="form__row">
-          <label>Your name<input name="name" type="text" autocomplete="name" required /></label>
-          <label>Business name<input name="business" type="text" autocomplete="organization" /></label>
-        </div>
-        <div class="form__row">
-          <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
-          <label>Email<input name="email" type="email" autocomplete="email" /></label>
-        </div>
-        <label>I’m interested in
-          <select name="package">
-            <option>Not sure — please advise</option>
-            <option>Business website</option>
-            <option>Catalogue / ordering website</option>
-            <option>Enquiry / booking website</option>
-            <option>Website redesign</option>
-            <option>Google listing / WhatsApp Business</option>
-            <option>Digital E-card / NFC card</option>
-            <option>Wedding or event website</option>
-            <option>Other digital service</option>
-            <option>Maintenance / renewal</option>
-          </select>
-        </label>
-        <label>Message<textarea name="message" rows="4" placeholder="A line about your business and what you need"></textarea></label>
-        <div class="form__btns">
-          <button class="btn btn--wa" type="submit"><svg class="ico"><use href="#i-wa"/></svg>Send on WhatsApp</button>
-          <button class="btn btn--outline" type="button" id="sendEmail"><svg class="ico"><use href="#i-mail"/></svg>Send by email</button>
-        </div>
-        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-  </aside>
 </main>
 
-<footer class="ftr">
-  <div class="grain" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="sister" href="https://sarvadharatravels.in/" target="_blank" rel="noopener">
-      <span class="sister__ico"><svg class="ico"><use href="#i-plane"/></svg></span>
-      <span class="sister__txt"><small>Our sister business</small><b>Sarvadhara Travels</b><span>Flights, holidays, cars, passport &amp; visa help and courier.</span></span>
-      <span class="sister__go">sarvadharatravels.in <svg class="ico"><use href="#i-ext"/></svg></span>
-    </a>
-    <div class="ftr__grid">
-      <div class="ftr__brand">
-        <span class="ftr__emblem"><img src="assets/img/emblem-480.webp" width="480" height="464" alt="Sarvadhara Sai emblem" loading="lazy" /></span>
-        <p><b>Sarvadhara Sai Web Designing</b><br />All your website needs, at one door.<br />A unit of SarvadharaSai Enterprises.</p>
-      </div>
-      <div>
-        <p class="ftr__h">Explore</p>
-        <ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="card/">Digital e-card</a></li><li><a href="terms.html">Terms and Conditions</a></li><li><a href="https://sarvadharatravels.in/" target="_blank" rel="noopener">Sarvadhara Travels</a></li></ul>
-      </div>
-      <div>
-        <p class="ftr__h">Contact</p>
-        <ul><li><a href="tel:+919940299543">+91 99402 99543</a></li><li><a href="https://wa.me/919940299543" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:info@sarvadharasai.in">info@sarvadharasai.in</a></li><li>Chennai, Tamil Nadu, India</li></ul>
-      </div>
-    </div>
-<p class="ftr__word" aria-hidden="true">Sarvadhara Sai</p>
-    <div class="ftr__base">
-      <p>© 2026 Sarvadhara Sai Web Designing · SarvadharaSai Enterprises</p>
-      <p>Udyam: UDYAM-TN-34-0125107 · GSTIN: 33ARVPY1906F1ZF</p>
-    </div>
-    <p class="ftr__credit">Music: Satie, Gymnopédies No. 1 &amp; 3 (Teknopazzo) and Chopin, Nocturne Op. 72 No. 1 (Luke Faulkner, Musopen) — CC0 recordings via Wikimedia Commons.</p>
-  </div>
-</footer>
+<button type="button" id="playFallback">&#9654; Play the film</button>
+<div class="caption" id="caption" aria-live="polite"><p class="eyebrow" id="capE"></p><h1 id="capT"></h1></div>
+<div class="hint" id="hint" aria-hidden="true"><span id="hintTxt">Swipe</span><i></i></div>
+<button type="button" class="arrow prev" id="prevBtn" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="arrow next" id="nextBtn" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
 
-<a class="fab" href="https://wa.me/919940299543?text=Hello%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20a%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
 
-<script src="assets/confirm-popup.js?v=1129cp1"></script>
-<script src="assets/studio.js?v=20261216m" defer></script>
-<script src="assets/site.js?v=20261216l" defer></script>
-<script type="module" src="assets/hero.js?v=20261216a"></script>
+<script src="assets/data.js"></script>
+<script src="assets/templates-fx.js?v=1"></script>
+<script src="assets/studio.js?v=3"></script>
+<script>
+/* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
+(function(){})();
+</script>
+<script src="assets/cine.js?v=7"></script>
 </body>
 </html>

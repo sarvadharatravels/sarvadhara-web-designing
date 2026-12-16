@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Website Requirement Form | Sarvadhara Sai Web Designing</title>
+<link rel="icon" href="assets/img/globe.png">
+<style>
+@font-face{font-family:Cinzel;src:url(assets/fonts/Cinzel-VariableFont_wght.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-VariableFont_wght.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf);font-weight:400 900;font-style:italic;font-display:swap}
+:root{--gold:#d9b36a;--gold2:#f3dfa8;--ink:#f4ecdf;--muted:#cbbfa9;--line:rgba(217,179,106,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#070605;color:var(--ink);font:400 15px/1.55 Poppins,sans-serif;-webkit-text-size-adjust:100%}
+.bg{position:fixed;inset:0;z-index:-2;background:url(assets/film/light-last.jpg) center/cover no-repeat;filter:blur(18px) brightness(.28) saturate(1.1);transform:scale(1.08)}
+.bg2{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 0%,rgba(217,179,106,.10),transparent 60%),linear-gradient(to bottom,rgba(7,6,5,.55),rgba(7,6,5,.85))}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,40px);background:rgba(8,6,4,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:40px;height:40px}
+.brand b{display:block;font:600 1.05rem Cinzel,serif;letter-spacing:.03em}
+.brand small{display:block;font-size:.58rem;letter-spacing:.32em;color:var(--gold)}
+.back{color:var(--gold2);text-decoration:none;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.wrap{max-width:860px;margin:0 auto;padding:28px clamp(12px,4vw,28px) 60px}
+.hero{text-align:center;margin:10px 0 26px}
+.hero .eyebrow{font-size:.66rem;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.hero h1{font:500 clamp(2rem,6vw,3.2rem)/1.1 Playfair,serif;margin:0 0 10px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p{color:var(--muted);margin:4px auto;max-width:600px;font-size:.92rem}
+.prog{position:sticky;top:61px;z-index:15;height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin:0 0 22px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c89a4c,#f6e3ad);transition:width .3s}
+fieldset{border:1px solid var(--line);border-radius:18px;margin:0 0 18px;padding:20px clamp(14px,3.5vw,26px) 22px;background:linear-gradient(160deg,rgba(28,22,14,.78),rgba(12,10,7,.82));box-shadow:0 10px 40px rgba(0,0,0,.35);min-width:0}
+legend{float:left;width:100%;padding:0;margin:0 0 4px;font:500 1.35rem Playfair,serif;color:var(--gold2);display:flex;align-items:baseline;gap:10px}
+legend span{font:600 .72rem Poppins;letter-spacing:.2em;color:#1a1208;background:linear-gradient(135deg,#f6e3ad,#c89a4c);border-radius:999px;padding:3px 9px}
+fieldset>*{clear:both}
+.note{color:var(--muted);font-size:.84rem;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.full{grid-column:1/-1}
+fieldset,#done{scroll-margin-top:76px}
+label.f{display:block;font-size:.8rem;color:var(--gold2);letter-spacing:.04em;margin-bottom:5px}
+.req:after{content:" *";color:#f0b36a}
+input[type=text],input[type=tel],input[type=email],input[type=url],input[type=number],input[type=date],select,textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(217,179,106,.3);border-radius:10px;color:var(--ink);font:400 16px Poppins,sans-serif;padding:11px 12px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(217,179,106,.18)}
+textarea{min-height:96px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#8d8270}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(217,179,106,.32);border-radius:999px;padding:9px 14px;font-size:.88rem;cursor:pointer;background:rgba(0,0,0,.25);transition:background .2s,border-color .2s;user-select:none}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt:has(input:checked){background:linear-gradient(135deg,rgba(246,227,173,.22),rgba(200,154,76,.28));border-color:var(--gold2);color:#fff6e2}
+.opt:has(input:focus-visible){outline:2px solid var(--gold2);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{position:relative;display:block;border:1px solid rgba(217,179,106,.3);border-radius:14px;padding:12px 14px;cursor:pointer;background:rgba(0,0,0,.25)}
+.card input{position:absolute;opacity:0}
+.card b{display:block;font-weight:500;color:var(--gold2)}
+.card small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.card:has(input:checked){border-color:var(--gold2);background:linear-gradient(135deg,rgba(246,227,173,.18),rgba(200,154,76,.22));box-shadow:inset 0 0 0 1px var(--gold2)}
+.sub{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:14px 0 8px}
+.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inline input{flex:1;min-width:140px}
+table.hrs{width:100%;border-collapse:collapse;font-size:.86rem}
+table.hrs th{font-weight:500;color:var(--muted);font-size:.74rem;text-align:left;padding:4px 4px}
+table.hrs td{padding:4px 4px}
+table.hrs input[type=text]{padding:8px}
+.svcrows{display:grid;gap:8px}
+.svcrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px}
+.qa{display:grid;gap:6px;margin-bottom:10px}
+.small-add{background:none;border:1px dashed rgba(217,179,106,.5);color:var(--gold2);border-radius:999px;padding:8px 16px;font:500 .8rem Poppins;cursor:pointer}
+.hide{display:none!important}
+.err{color:#ffb4a2;font-size:.82rem;margin-top:8px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+button.gold,a.gold{border:0;border-radius:999px;padding:14px 28px;font:600 .85rem Poppins;letter-spacing:.1em;text-transform:uppercase;color:#1a1208;background:linear-gradient(135deg,#f6e3ad,#c89a4c);cursor:pointer;text-decoration:none;box-shadow:0 6px 24px rgba(200,154,76,.3)}
+button.line,a.line{border:1px solid rgba(243,223,168,.5);border-radius:999px;padding:13px 22px;font:600 .8rem Poppins;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);background:transparent;cursor:pointer;text-decoration:none}
+#done{margin-top:18px}
+#done pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:14px;font:400 .84rem/1.5 Poppins;color:var(--ink);max-height:360px;overflow:auto}
+.foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:30px}
+.foot a{color:var(--gold2)}
+@media (max-width:640px){
+  .grid,.cards{grid-template-columns:1fr}
+  .svcrow{grid-template-columns:1fr}
+  fieldset{padding:18px 14px 18px;border-radius:16px}
+  legend{font-size:1.22rem}
+  table.hrs th:nth-child(4),table.hrs td:nth-child(4){display:none}
+  .brand b{font-size:.95rem}
+}
+
+.chosen{display:flex;gap:16px;align-items:center;border:1px solid var(--gold);border-radius:18px;padding:14px 16px;margin:0 0 18px;background:linear-gradient(135deg,rgba(60,46,24,.85),rgba(14,11,8,.88));box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.chosen .eyebrow{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+.chosen-prev{flex:none;width:128px;height:84px;border-radius:12px;overflow:hidden;position:relative;background:#1a1208 center/cover no-repeat;border:1px solid rgba(243,223,168,.4);display:flex;align-items:flex-end}
+.chosen-prev span{display:block;width:100%;padding:5px 8px;font:600 .72rem Poppins;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chosen.none .chosen-prev{display:none}
+.chosen-txt{min-width:0}
+.chosen-txt b{color:var(--gold2);font-weight:600}
+.chosen-txt p.l{margin:2px 0;font-size:.9rem}
+.chosen-change{display:inline-block;margin-top:6px;color:var(--gold2);font-size:.78rem}
+.chosen-none{margin:0;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.chosen{align-items:flex-start;gap:12px}.chosen-prev{width:104px;height:72px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div><div class="bg2" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="index.html#services"><img src="assets/img/globe.png" alt=""><span><b>Sarvadhara Sai</b><small>WEB DESIGNING</small></span></a>
+  <a class="back" href="index.html#services">&larr; Back</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Sarvadhara Sai Web Designing &middot; Chennai</p>
+    <h1>Website <em>requirement</em> form</h1>
+    <p>Tell us what you need for your website. Fill it in online, here on this page. Please send your logo and photos on WhatsApp or email after you submit.</p>
+    <p>Fields marked * are needed. Everything else can be left blank.</p>
+  </div>
+    <section class="chosen" id="chosen" aria-live="polite">
+    <div class="chosen-prev" id="chosenPrev" aria-hidden="true"><span id="chosenPrevName"></span></div>
+    <div class="chosen-txt">
+      <p class="eyebrow">Your chosen website design</p>
+      <div id="chosenBody"></div>
+      <a class="chosen-change" id="chosenChange" href="index.html#studio">Choose or change the design in the Design Studio &rarr;</a>
+    </div>
+  </section>
+
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+
+  <form id="reqForm" novalidate autocomplete="on">
+
+  <fieldset data-sec="1. Your business">
+    <legend><span>01</span>Your business</legend>
+    <p class="note">Use the exact name and wording you want on the website.</p>
+    <div class="grid">
+      <div class="full"><label class="f req" for="biz">Business name</label><input type="text" id="biz" name="biz" required></div>
+      <div class="full"><label class="f" for="tagline">Tagline / one-line description</label><input type="text" id="tagline" name="tagline"></div>
+      <div><label class="f req" for="person">Contact person / owner</label><input type="text" id="person" name="person" required></div>
+      <div><label class="f" for="desig">Designation</label><input type="text" id="desig" name="desig"></div>
+      <div><label class="f req" for="phone">Your phone / WhatsApp (for this project)</label><input type="tel" id="phone" name="phone" inputmode="tel" required></div>
+      <div><label class="f" for="email">Your email (for this project)</label><input type="email" id="email" name="email" inputmode="email"></div>
+      <div><label class="f" for="year">Year established</label><input type="text" id="year" name="year" inputmode="numeric"></div>
+      <div><label class="f" for="gstin">GSTIN (optional)</label><input type="text" id="gstin" name="gstin"></div>
+      <div class="full"><label class="f" for="existing">Existing website (if any)</label><input type="text" id="existing" name="existing" placeholder="https://"></div>
+      <div class="full"><label class="f" for="areas">Areas you serve</label><input type="text" id="areas" name="areas" placeholder="e.g. Chennai, Tambaram, all over Tamil Nadu"></div>
+      <div class="full"><label class="f">Domain name</label>
+        <div class="opts"><label class="opt"><input type="radio" name="domain" value="I already have a domain">I already have a domain</label><label class="opt"><input type="radio" name="domain" value="Please register a domain for me">Please register a domain for me</label><label class="opt"><input type="radio" name="domain" value="Not sure, please advise">Not sure, please advise</label></div>
+      </div>
+      <div class="full"><label class="f" for="domainName">Domain name you have, or would like</label><input type="text" id="domainName" name="domainName" placeholder="e.g. yourbusiness.in"></div>
+    </div>
+  </fieldset>
+
+  <fieldset data-sec="2. Type of website">
+    <legend><span>02</span>Type of website</legend>
+    <p class="note">Tick what you need. Not sure? Choose the last option and we will suggest one.</p>
+    <div class="cards">
+      <label class="card"><input type="checkbox" name="type" value="Business website"><b>Business website</b><small>Home, About, Services and Contact for your business</small></label>
+      <label class="card"><input type="checkbox" name="type" value="Catalogue / ordering site"><b>Catalogue / ordering</b><small>Show products; customers order on WhatsApp or UPI</small></label>
+      <label class="card"><input type="checkbox" name="type" value="Booking / enquiry site"><b>Booking / enquiry site</b><small>Appointment, booking or enquiry forms</small></label>
+      <label class="card"><input type="checkbox" name="type" value="Website redesign"><b>Website redesign</b><small>A new look for a website you already have</small></label>
+      <label class="card"><input type="checkbox" name="type" value="Digital e-card / invitation"><b>Digital e-card / invitation</b><small>Visiting cards and e-invitations with WhatsApp RSVP</small></label>
+      <label class="card"><input type="checkbox" name="type" value="Wedding / event / memorial page"><b>Wedding, event or memorial page</b><small>A page for a special occasion</small></label>
+      <label class="card"><input type="checkbox" name="type" value="Portfolio / resume / link-in-bio"><b>Portfolio, resume or link-in-bio</b><small>A personal page</small></label>
+      <label class="card"><input type="checkbox" name="type" value="Not sure, please advise"><b>Not sure, please advise</b><small>We will recommend from your answers</small></label>
+    </div>
+  </fieldset>
+
+  <fieldset data-sec="3. Pages">
+    <legend><span>03</span>Pages</legend>
+    <p class="note">Number of pages required</p>
+    <div class="opts" id="numPages">
+      <label class="opt"><input type="radio" name="numPages" value="1">1</label>
+      <label class="opt"><input type="radio" name="numPages" value="2">2</label>
+      <label class="opt"><input type="radio" name="numPages" value="3">3</label>
+      <label class="opt"><input type="radio" name="numPages" value="4–5">4–5</label>
+      <label class="opt"><input type="radio" name="numPages" value="6–7">6–7</label>
+      <label class="opt"><input type="radio" name="numPages" value="8–10">8–10</label>
+      <label class="opt"><input type="radio" name="numPages" value="10+">10+</label>
+      <label class="opt"><input type="radio" name="numPages" value="Not sure">Not sure</label>
+    </div>
+    <p class="note">Pages to include (tick all that apply)</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="pages" value="Home">Home</label>
+      <label class="opt"><input type="checkbox" name="pages" value="About Us">About Us</label>
+      <label class="opt"><input type="checkbox" name="pages" value="Services / Products">Services / Products</label>
+      <label class="opt"><input type="checkbox" name="pages" value="Gallery">Gallery</label>
+      <label class="opt"><input type="checkbox" name="pages" value="Testimonials">Testimonials</label>
+      <label class="opt"><input type="checkbox" name="pages" value="FAQs">FAQs</label>
+      <label class="opt"><input type="checkbox" name="pages" value="Contact">Contact</label>
+      <label class="opt"><input type="checkbox" name="pages" value="Blog / News">Blog / News</label>
+    </div>
+    <div style="margin-top:12px"><label class="f" for="pagesOther">Other pages</label><input type="text" id="pagesOther" name="pagesOther"></div>
+  </fieldset>
+
+  <fieldset data-sec="4. Other services required">
+    <legend><span>04</span>Other services required</legend>
+    <p class="note">Tick any other digital services you would like along with your website.</p>
+    <p class="sub">A. Brand &amp; Design</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="svc" value="Logo design">Logo design</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Social creatives">Social creatives</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Posters &amp; banners">Posters &amp; banners</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Brochures &amp; flyers">Brochures &amp; flyers</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Photo cleanup">Photo cleanup</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Promo reels">Promo reels</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Invoice templates">Invoice templates</label>
+    </div>
+    <p class="sub">B. Grow Online</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="svc" value="Google Business Profile">Google Business Profile</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Reviews QR">Reviews QR</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Local SEO">Local SEO</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Business email">Business email</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Offer landing pages">Offer landing pages</label>
+      <label class="opt"><input type="checkbox" name="svc" value="English &amp; Tamil copy">English &amp; Tamil copy</label>
+      <label class="opt"><input type="checkbox" name="svc" value="WhatsApp Business">WhatsApp Business</label>
+    </div>
+    <p class="sub">C. Smart Business Tools</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="svc" value="QR digital menus">QR digital menus</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Booking pages">Booking pages</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Online forms">Online forms</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Loyalty &amp; coupons">Loyalty &amp; coupons</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Feedback QR">Feedback QR</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Property pages">Property pages</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Tamil–English sites">Tamil–English sites</label>
+    </div>
+    <p class="sub">D. Personal &amp; Events</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="svc" value="Digital e-cards">Digital e-cards</label>
+      <label class="opt"><input type="checkbox" name="svc" value="NFC smart visiting cards">NFC smart visiting cards</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Wedding websites">Wedding websites</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Event microsites">Event microsites</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Memorial pages">Memorial pages</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Link-in-bio pages">Link-in-bio pages</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Portfolio &amp; resume sites">Portfolio &amp; resume sites</label>
+    </div>
+    <p class="sub">E. Care &amp; Support</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="svc" value="Website maintenance">Website maintenance</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Domain &amp; hosting renewals">Domain &amp; hosting renewals</label>
+      <label class="opt"><input type="checkbox" name="svc" value="DNS &amp; email hosting">DNS &amp; email hosting</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Monthly reviews report">Monthly reviews report</label>
+      <label class="opt"><input type="checkbox" name="svc" value="Small updates">Small updates</label>
+    </div>
+  </fieldset>
+
+  <fieldset data-sec="5. Online payment on your website">
+    <legend><span>05</span>Online payment on your website</legend>
+    <p class="note">Only if you want customers to pay online on your website.</p>
+    <label class="f">Do you want online payment on your website?</label>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="pay" value="Yes">Yes</label>
+      <label class="opt"><input type="radio" name="pay" value="No">No</label>
+    </div>
+    <div id="gateways" class="hide">
+      <p class="note">Which payment gateway would you like? (tick all that you would consider)</p>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="gw" value="Razorpay">Razorpay</label>
+        <label class="opt"><input type="checkbox" name="gw" value="CCAvenue">CCAvenue</label>
+        <label class="opt"><input type="checkbox" name="gw" value="PayU">PayU</label>
+        <label class="opt"><input type="checkbox" name="gw" value="Cashfree">Cashfree</label>
+        <label class="opt"><input type="checkbox" name="gw" value="Paytm">Paytm</label>
+        <label class="opt"><input type="checkbox" name="gw" value="PhonePe">PhonePe</label>
+        <label class="opt"><input type="checkbox" name="gw" value="UPI only">UPI only</label>
+        <label class="opt"><input type="checkbox" name="gw" value="Not sure, please advise">Not sure, please advise</label>
+      </div>
+      <div style="margin-top:12px"><label class="f" for="gwAccount">Do you already have a payment gateway account? Which one?</label><input type="text" id="gwAccount" name="gwAccount" placeholder="Optional"></div>
+    </div>
+  </fieldset>
+
+  <fieldset data-sec="6. About Us">
+    <legend><span>06</span>About Us</legend>
+    <p class="note">Write the About Us text as it should appear on the website. We can tidy the wording if you wish.</p>
+    <textarea id="about" name="about" aria-label="About Us text"></textarea>
+  </fieldset>
+
+  <fieldset data-sec="7. Services / products">
+    <legend><span>07</span>Services / products</legend>
+    <p class="note">List each service or product with a short description.</p>
+    <div class="svcrows" id="svcRows"></div>
+    <p><button type="button" class="small-add" id="addSvc">+ Add another</button></p>
+  </fieldset>
+
+  <fieldset data-sec="8. Business hours">
+    <legend><span>08</span>Business hours</legend>
+    <p class="note">Opening and closing times. Tick Closed if you are not open that day.</p>
+    <table class="hrs"><thead><tr><th>Day</th><th>Opens</th><th>Closes</th><th>Notes</th><th>Closed</th></tr></thead><tbody id="hrsBody"></tbody></table>
+  </fieldset>
+
+  <fieldset data-sec="9. Address & map">
+    <legend><span>09</span>Address &amp; map</legend>
+    <p class="note">Shown on the Contact page and in the footer.</p>
+    <div class="grid">
+      <div class="full"><label class="f" for="address">Full address</label><textarea id="address" name="address" style="min-height:72px"></textarea></div>
+      <div><label class="f" for="map">Google Maps link</label><input type="url" id="map" name="map" inputmode="url"></div>
+      <div><label class="f" for="landmark">Landmark (optional)</label><input type="text" id="landmark" name="landmark"></div>
+    </div>
+  </fieldset>
+
+  <fieldset data-sec="10. Contact details to show on the website">
+    <legend><span>10</span>Contact details to show on the website</legend>
+    <p class="note">These appear on the site. They can be different from your project contact above.</p>
+    <div class="grid">
+      <div><label class="f" for="showPhone">Phone</label><input type="tel" id="showPhone" name="showPhone" inputmode="tel"></div>
+      <div><label class="f" for="showWa">WhatsApp</label><input type="tel" id="showWa" name="showWa" inputmode="tel"></div>
+      <div><label class="f" for="showEmail">Email</label><input type="email" id="showEmail" name="showEmail" inputmode="email"></div>
+      <div><label class="f" for="upi">UPI ID (for catalogue / booking orders)</label><input type="text" id="upi" name="upi"></div>
+    </div>
+  </fieldset>
+
+  <fieldset data-sec="11. Social media links">
+    <legend><span>11</span>Social media links</legend>
+    <p class="note">Paste the full profile link. Leave blank if you do not use that network.</p>
+    <div class="grid">
+      <div><label class="f" for="fb">Facebook</label><input type="url" id="fb" name="fb" inputmode="url"></div>
+      <div><label class="f" for="ig">Instagram</label><input type="url" id="ig" name="ig" inputmode="url"></div>
+      <div><label class="f" for="yt">YouTube</label><input type="url" id="yt" name="yt" inputmode="url"></div>
+      <div><label class="f" for="li">LinkedIn</label><input type="url" id="li" name="li" inputmode="url"></div>
+      <div><label class="f" for="x">X (Twitter)</label><input type="url" id="x" name="x" inputmode="url"></div>
+    </div>
+  </fieldset>
+
+  <fieldset data-sec="12. Preferred language(s)">
+    <legend><span>12</span>Preferred language(s) of the website</legend>
+    <div class="opts" style="margin-top:14px">
+      <label class="opt"><input type="checkbox" name="lang" value="English">English</label>
+      <label class="opt"><input type="checkbox" name="lang" value="Tamil">Tamil</label>
+      <label class="opt"><input type="checkbox" name="lang" value="Hindi">Hindi</label>
+    </div>
+    <div style="margin-top:12px"><label class="f" for="langOther">Other language</label><input type="text" id="langOther" name="langOther"></div>
+  </fieldset>
+
+  <fieldset data-sec="13. Call-to-action wording">
+    <legend><span>13</span>Call-to-action wording</legend>
+    <p class="note">The main button text on the site (for example on the Home page). Tick one, or write your own.</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="cta" value="Call now">Call now</label>
+      <label class="opt"><input type="radio" name="cta" value="Book now">Book now</label>
+      <label class="opt"><input type="radio" name="cta" value="WhatsApp us">WhatsApp us</label>
+      <label class="opt"><input type="radio" name="cta" value="Get a quote">Get a quote</label>
+      <label class="opt"><input type="radio" name="cta" value="Order on WhatsApp">Order on WhatsApp</label>
+      <label class="opt"><input type="radio" name="cta" value="Get an E-card">Get an E-card</label>
+    </div>
+    <div style="margin-top:12px"><label class="f" for="ctaOther">Or write your own wording</label><input type="text" id="ctaOther" name="ctaOther"></div>
+  </fieldset>
+
+  <fieldset data-sec="14. Brand colours & fonts">
+    <legend><span>14</span>Brand colours &amp; fonts</legend>
+    <p class="note">Give colour codes if you have them (for example #7A1F2B). If you are unsure, describe the look you want.</p>
+    <div class="grid">
+      <div><label class="f" for="col1">Primary colour</label><input type="text" id="col1" name="col1"></div>
+      <div><label class="f" for="col2">Secondary colour</label><input type="text" id="col2" name="col2"></div>
+      <div class="full"><label class="f" for="fonts">Fonts preference (or &ldquo;please choose&rdquo;)</label><input type="text" id="fonts" name="fonts"></div>
+      <div class="full"><label class="f" for="look">Look &amp; feel notes (modern, traditional, festive, minimal&hellip;)</label><input type="text" id="look" name="look"></div>
+    </div>
+  </fieldset>
+
+  <fieldset data-sec="15. Logo">
+    <legend><span>15</span>Logo</legend>
+    <div class="opts" style="margin-top:14px">
+      <label class="opt"><input type="radio" name="logo" value="I will send the logo separately on WhatsApp / email">I will send the logo separately on WhatsApp / email</label>
+      <label class="opt"><input type="radio" name="logo" value="No logo yet, please use my business name as a text logo">No logo yet, please use my business name as a text logo</label>
+    </div>
+  </fieldset>
+
+  <fieldset data-sec="16. Photos">
+    <legend><span>16</span>Photos</legend>
+    <p class="note">Tick what you will send, and write how many of each. Send the files on WhatsApp or email.</p>
+    <div class="grid">
+      <div><label class="opt"><input type="checkbox" name="photo" value="Shop / office photos">Shop / office photos</label><input type="number" min="0" name="photoShop" aria-label="Number of shop or office photos" placeholder="How many?" style="margin-top:6px"></div>
+      <div><label class="opt"><input type="checkbox" name="photo" value="Team photos">Team photos</label><input type="number" min="0" name="photoTeam" aria-label="Number of team photos" placeholder="How many?" style="margin-top:6px"></div>
+      <div><label class="opt"><input type="checkbox" name="photo" value="Product / service photos">Product / service photos</label><input type="number" min="0" name="photoProd" aria-label="Number of product or service photos" placeholder="How many?" style="margin-top:6px"></div>
+      <div><label class="opt"><input type="checkbox" name="photo" value="Other gallery photos">Other gallery photos</label><input type="number" min="0" name="photoOther" aria-label="Number of other gallery photos" placeholder="How many?" style="margin-top:6px"></div>
+      <div class="full"><label class="f" for="galleryTotal">Total images to show in the website gallery</label><input type="number" min="0" id="galleryTotal" name="galleryTotal"></div>
+    </div>
+  </fieldset>
+
+  <fieldset data-sec="17. Enquiry form on the website">
+    <legend><span>17</span>Enquiry form on the website</legend>
+    <p class="note">Enquiries submitted on your site will be sent to this email address.</p>
+    <label class="f" for="enqEmail">Recipient email for enquiries</label><input type="email" id="enqEmail" name="enqEmail" inputmode="email">
+  </fieldset>
+
+  <fieldset data-sec="18. Testimonials">
+    <legend><span>18</span>Testimonials</legend>
+    <p class="note">Up to three short customer quotes.</p>
+    <label class="opt"><input type="checkbox" id="noTesti" name="noTesti" value="I do not have testimonials yet">I do not have testimonials yet &mdash; please omit this section on the site for now</label>
+    <div id="testiRows" class="svcrows" style="margin-top:12px"></div>
+  </fieldset>
+
+  <fieldset data-sec="19. FAQs">
+    <legend><span>19</span>FAQs</legend>
+    <p class="note">Questions and answers your customers often ask.</p>
+    <label class="opt"><input type="checkbox" id="draftFaq" name="draftFaq" value="Please draft FAQs from my About Us and services">Please draft FAQs from my About Us and services if I leave these blank</label>
+    <div id="faqRows" style="margin-top:12px"></div>
+  </fieldset>
+
+  <fieldset data-sec="20. Anything else">
+    <legend><span>20</span>Anything else we should know</legend>
+    <p class="note">Special requests, offers to highlight, things to avoid, or any other instruction.</p>
+    <textarea id="else" name="else" aria-label="Anything else"></textarea>
+  </fieldset>
+
+  <fieldset data-sec="21. Confirmation">
+    <legend><span>21</span>Confirmation</legend>
+    <label class="opt" style="margin-top:14px"><input type="checkbox" id="confirm" name="confirm" required>I confirm the details on this form are correct and may be used to build my website.</label>
+    <div class="grid" style="margin-top:12px">
+      <div><label class="f req" for="signName">Name</label><input type="text" id="signName" name="signName" required></div>
+      <div><label class="f" for="signPlace">Place</label><input type="text" id="signPlace" name="signPlace"></div>
+      <div><label class="f" for="signDate">Date</label><input type="date" id="signDate" name="signDate"></div>
+    </div>
+    <p class="err hide" id="formErr" role="alert"></p>
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit" class="gold">Prepare WhatsApp message</button>
+    <button type="button" class="line" id="clearBtn">Clear form</button>
+  </div>
+
+  <section id="done" class="hide" aria-live="polite">
+    <fieldset>
+      <legend><span>&#10003;</span>Your message is ready</legend>
+      <p class="note">Check the message below, then tap <b>Send on WhatsApp</b>. WhatsApp will open with this message to Sarvadhara Sai Web Designing (+91 99402 99543). Nothing is sent until you press send in WhatsApp. Please attach your logo and photos there.</p>
+      <pre id="msgPreview"></pre>
+      <div class="actions">
+        <a class="gold" id="waLink" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button type="button" class="line" id="copyBtn">Copy message</button>
+      </div>
+      <p class="err hide" id="longNote">This message is long. If WhatsApp does not open with all the text, tap Copy message and paste it into the WhatsApp chat.</p>
+    </fieldset>
+  </section>
+
+  <p class="foot">Phone / WhatsApp: <a href="tel:+919940299543">+91 99402 99543</a> &middot; Email: <a href="mailto:info@sarvadharasai.in">info@sarvadharasai.in</a> &middot; <a href="https://web.sarvadharasai.in">web.sarvadharasai.in</a><br>Chennai, Tamil Nadu, India</p>
+  </form>
+</main>
+
+<script>
+(function(){
+  var WA='919940299543', KEY='sswd-requirement-v1';
+
+  // chosen design from the Design Studio (query parameters, plus details saved by the studio in this browser)
+  var DESIGN=null;
+  (function(){
+    var qp=new URLSearchParams(location.search), ls=null;
+    try{ ls=JSON.parse(localStorage.getItem('sswd-chosen-design')||'null'); }catch(x){}
+    var d=null;
+    if(qp.get('design')||qp.get('biz')){
+      d={biz:qp.get('biz')||'',design:qp.get('design')||'',mood:qp.get('mood')||'',name:qp.get('name')||'',tag:qp.get('tag')||''};
+      if(ls && ls.design===d.design && ls.biz===d.biz){ d.photo=ls.photo; d.pri=ls.pri; d.acc=ls.acc; if(!d.name) d.name=ls.name||''; if(!d.tag) d.tag=ls.tag||''; if(!d.mood) d.mood=ls.mood||''; }
+    } else if(ls && (ls.design||ls.biz) && qp.get('nodesign')===null){ d=ls; }
+    DESIGN=d;
+    var box=document.getElementById('chosen'), body=document.getElementById('chosenBody'), prev=document.getElementById('chosenPrev');
+    function esc(t){ return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    if(d){
+      var h='';
+      if(d.design) h+='<p class="l"><b>'+esc(d.design)+'</b>'+(d.mood?' &middot; '+esc(d.mood)+' colours':'')+'</p>';
+      if(d.biz) h+='<p class="l">Business type: '+esc(d.biz)+'</p>';
+      if(d.name) h+='<p class="l">Business name: '+esc(d.name)+'</p>';
+      if(d.tag) h+='<p class="l">Tagline: '+esc(d.tag)+'</p>';
+      body.innerHTML=h;
+      if(d.photo && /^assets\//.test(d.photo)) prev.style.backgroundImage='url('+d.photo+')';
+      else if(d.pri) prev.style.background='linear-gradient(135deg,'+d.pri+','+(d.acc||d.pri)+')';
+      document.getElementById('chosenPrevName').textContent=d.name||d.biz||'';
+      if(d.name && !document.getElementById('biz').value) document.getElementById('biz').value=d.name;
+      if(d.tag && !document.getElementById('tagline').value) document.getElementById('tagline').value=d.tag;
+    } else {
+      box.classList.add('none');
+      body.innerHTML='<p class="chosen-none">No design chosen yet. You can still send this form, or pick a design in the Design Studio first.</p>';
+    }
+  })();
+
+  var form=document.getElementById('reqForm');
+  // services / products rows
+  var svcRows=document.getElementById('svcRows');
+  function addSvc(){ var i=svcRows.children.length+1; var d=document.createElement('div'); d.className='svcrow';
+    d.innerHTML='<input type="text" name="svcName" placeholder="'+i+'. Service / product name" aria-label="Service or product '+i+'"><input type="text" name="svcDesc" placeholder="Short description" aria-label="Short description '+i+'">'; svcRows.appendChild(d); }
+  for(var k=0;k<4;k++) addSvc();
+  document.getElementById('addSvc').addEventListener('click',function(){ addSvc(); save(); });
+  // testimonials
+  var tr=document.getElementById('testiRows');
+  for(var t=1;t<=3;t++){ var d=document.createElement('div'); d.className='svcrow';
+    d.innerHTML='<input type="text" name="testiName" placeholder="Customer name" aria-label="Testimonial '+t+' customer name"><input type="text" name="testiQuote" placeholder="Quote" aria-label="Testimonial '+t+' quote">'; tr.appendChild(d); }
+  // faqs
+  var fr=document.getElementById('faqRows');
+  for(var q=1;q<=5;q++){ var d=document.createElement('div'); d.className='qa';
+    d.innerHTML='<input type="text" name="faqQ" placeholder="Q'+q+'" aria-label="Question '+q+'"><input type="text" name="faqA" placeholder="Answer" aria-label="Answer '+q+'">'; fr.appendChild(d); }
+  // hours
+  var days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], hb=document.getElementById('hrsBody');
+  days.forEach(function(dn){ var r=document.createElement('tr');
+    r.innerHTML='<td>'+dn+'</td><td><input type="text" name="open_'+dn+'" placeholder="9:00 AM" aria-label="'+dn+' opens"></td><td><input type="text" name="close_'+dn+'" placeholder="8:00 PM" aria-label="'+dn+' closes"></td><td><input type="text" name="note_'+dn+'" aria-label="'+dn+' notes"></td><td style="text-align:center"><input type="checkbox" name="closed_'+dn+'" aria-label="'+dn+' closed"></td>'; hb.appendChild(r); });
+  // payment gateways only if Yes
+  var gwBox=document.getElementById('gateways');
+  function payUI(){ var y=form.querySelector('input[name=pay]:checked'); gwBox.classList.toggle('hide', !(y && y.value==='Yes')); }
+  form.addEventListener('change',function(e){ if(e.target.name==='pay') payUI(); });
+
+  function val(n){ var el=form.elements[n]; return el && el.value ? el.value.trim() : ''; }
+  function checked(n){ return Array.prototype.filter.call(form.querySelectorAll('[name="'+n+'"]:checked'),function(x){return true;}).map(function(x){return x.value;}); }
+  function radio(n){ var x=form.querySelector('[name="'+n+'"]:checked'); return x?x.value:''; }
+
+  function build(){
+    var L=[]; function add(label,v){ if(v && String(v).trim()) L.push(label+': '+String(v).trim()); }
+    function head(s){ L.push(''); L.push('*'+s+'*'); }
+    L.push('*Website Requirement Form*'); L.push('Sarvadhara Sai Web Designing');
+    head('Chosen website design');
+    if(DESIGN){ if(DESIGN.design) L.push('Design: '+DESIGN.design); if(DESIGN.mood) L.push('Colour mood: '+DESIGN.mood); if(DESIGN.biz) L.push('Business type: '+DESIGN.biz); if(DESIGN.name) L.push('Business name on design: '+DESIGN.name); if(DESIGN.tag) L.push('Tagline on design: '+DESIGN.tag); } else L.push('No design was chosen.');
+    head('1. Your business');
+    add('Business name',val('biz')); add('Tagline',val('tagline'));
+    add('Contact person',val('person')+(val('desig')?' ('+val('desig')+')':''));
+    add('Phone',val('phone')); add('Email',val('email')); add('Year established',val('year')); add('GSTIN',val('gstin'));
+    add('Existing website',val('existing')); add('Areas served',val('areas'));
+    add('Domain',radio('domain')); add('Domain name',val('domainName'));
+    var ty=checked('type'); if(ty.length){ head('2. Type of website'); L.push(ty.join(', ')); }
+    var pg=checked('pages'); if(radio('numPages')||pg.length||val('pagesOther')) head('3. Pages'); add('Number of pages',radio('numPages'));
+    if(pg.length) add('Pages',pg.join(', ')); add('Other pages',val('pagesOther'));
+    var sv=checked('svc'); if(sv.length){ head('4. Other services required'); L.push(sv.join(', ')); }
+    var pay=radio('pay'); if(pay){ head('5. Online payment on your website'); L.push('Online payment: '+pay);
+      if(pay==='Yes'){ var g=checked('gw'); if(g.length) add('Payment gateway',g.join(', ')); add('Existing gateway account',val('gwAccount')); } }
+    if(val('about')){ head('6. About Us'); L.push(val('about')); }
+    var names=form.querySelectorAll('[name=svcName]'), descs=form.querySelectorAll('[name=svcDesc]'), rows=[];
+    for(var i=0;i<names.length;i++){ var a=names[i].value.trim(), b=descs[i].value.trim(); if(a||b) rows.push((rows.length+1)+'. '+a+(b?' - '+b:'')); }
+    if(rows.length){ head('7. Services / products'); L=L.concat(rows); }
+    var hrs=[]; days.forEach(function(dn){ var c=form.elements['closed_'+dn].checked, o=val('open_'+dn), cl=val('close_'+dn), nt=val('note_'+dn);
+      if(c) hrs.push(dn+': Closed'+(nt?' ('+nt+')':'')); else if(o||cl||nt) hrs.push(dn+': '+(o||'?')+' - '+(cl||'?')+(nt?' ('+nt+')':'')); });
+    if(hrs.length){ head('8. Business hours'); L=L.concat(hrs); }
+    if(val('address')||val('map')||val('landmark')){ head('9. Address & map'); if(val('address')) L.push(val('address')); add('Google Maps',val('map')); add('Landmark',val('landmark')); }
+    if(val('showPhone')||val('showWa')||val('showEmail')||val('upi')){ head('10. Contact details on the website'); add('Phone',val('showPhone')); add('WhatsApp',val('showWa')); add('Email',val('showEmail')); add('UPI ID',val('upi')); }
+    var soc=[['Facebook','fb'],['Instagram','ig'],['YouTube','yt'],['LinkedIn','li'],['X','x']].filter(function(s){return val(s[1]);});
+    if(soc.length){ head('11. Social media'); soc.forEach(function(s){ add(s[0],val(s[1])); }); }
+    var lg=checked('lang'); if(val('langOther')) lg.push(val('langOther')); if(lg.length){ head('12. Language(s)'); L.push(lg.join(', ')); }
+    var cta=val('ctaOther')||radio('cta'); if(cta){ head('13. Button wording'); L.push(cta); }
+    if(val('col1')||val('col2')||val('fonts')||val('look')){ head('14. Brand colours & fonts'); add('Primary',val('col1')); add('Secondary',val('col2')); add('Fonts',val('fonts')); add('Look & feel',val('look')); }
+    if(radio('logo')){ head('15. Logo'); L.push(radio('logo')); }
+    var ph=[]; [['Shop / office','photoShop','Shop / office photos'],['Team','photoTeam','Team photos'],['Product / service','photoProd','Product / service photos'],['Other gallery','photoOther','Other gallery photos']].forEach(function(p){
+      var on=checked('photo').indexOf(p[2])>=0, n=val(p[1]); if(on||n) ph.push(p[0]+(n?' ('+n+')':'')); });
+    if(ph.length||val('galleryTotal')){ head('16. Photos'); if(ph.length) L.push(ph.join(', ')); add('Gallery total',val('galleryTotal')); }
+    if(val('enqEmail')){ head('17. Enquiry form'); add('Send enquiries to',val('enqEmail')); }
+    var tn=form.querySelectorAll('[name=testiName]'), tq=form.querySelectorAll('[name=testiQuote]'), ts=[];
+    for(var j=0;j<tn.length;j++){ var a2=tn[j].value.trim(), b2=tq[j].value.trim(); if(a2||b2) ts.push('- '+(a2?a2+': ':'')+'"'+b2+'"'); }
+    if(document.getElementById('noTesti').checked || ts.length){ head('18. Testimonials'); if(document.getElementById('noTesti').checked) L.push('No testimonials yet'); L=L.concat(ts); }
+    var fq=form.querySelectorAll('[name=faqQ]'), fa=form.querySelectorAll('[name=faqA]'), fs=[];
+    for(var m=0;m<fq.length;m++){ var a3=fq[m].value.trim(), b3=fa[m].value.trim(); if(a3||b3) fs.push('Q: '+a3, 'A: '+b3); }
+    if(document.getElementById('draftFaq').checked || fs.length){ head('19. FAQs'); if(document.getElementById('draftFaq').checked) L.push('Please draft FAQs if left blank'); L=L.concat(fs); }
+    if(val('else')){ head('20. Anything else'); L.push(val('else')); }
+    head('21. Confirmation'); L.push(document.getElementById('confirm').checked?'I confirm the details are correct.':'Not confirmed');
+    add('Name',val('signName')); add('Place',val('signPlace')); add('Date',val('signDate'));
+    return L.join('\n');
+  }
+
+  var err=document.getElementById('formErr');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var miss=[];
+    [['biz','Business name'],['person','Contact person'],['phone','Your phone']].forEach(function(f){ if(!val(f[0])) miss.push(f[1]); });
+    if(!val('signName')) miss.push('Name (confirmation)');
+    if(!document.getElementById('confirm').checked) miss.push('the confirmation tick');
+    if(miss.length){ err.textContent='Please fill: '+miss.join(', ')+'.'; err.classList.remove('hide');
+      var first=!val('biz')?'biz':!val('person')?'person':!val('phone')?'phone':'signName'; document.getElementById(first).scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    err.classList.add('hide');
+    var msg=build(), url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    document.getElementById('msgPreview').textContent=msg;
+    document.getElementById('waLink').href=url;
+    document.getElementById('longNote').classList.toggle('hide', url.length<1800);
+    var done=document.getElementById('done'); done.classList.remove('hide'); done.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var txt=document.getElementById('msgPreview').textContent, b=this;
+    function ok(){ b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy message'; },1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok,function(){ fallback(); }); else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(x){} document.body.removeChild(ta); }
+  });
+
+  // keep answers on this phone/computer while filling (saved only in this browser)
+  function save(){ try{ var data={}; Array.prototype.forEach.call(form.elements,function(el){ if(!el.name) return;
+      if(el.type==='checkbox'||el.type==='radio'){ data[el.name+'|'+el.value+'|'+(el.id||'')]=el.checked; } else if(el.name==='svcName'||el.name==='svcDesc'||el.name==='testiName'||el.name==='testiQuote'||el.name==='faqQ'||el.name==='faqA'){ (data[el.name]=data[el.name]||[]).push(el.value); } else data[el.name]=el.value; });
+      localStorage.setItem(KEY,JSON.stringify(data)); }catch(x){} progress(); }
+  function load(){ try{ var data=JSON.parse(localStorage.getItem(KEY)||'null'); if(!data) return;
+      var cnt={}; Array.prototype.forEach.call(form.elements,function(el){ if(!el.name) return;
+      if(el.type==='checkbox'||el.type==='radio'){ var v=data[el.name+'|'+el.value+'|'+(el.id||'')]; if(typeof v==='boolean') el.checked=v; }
+      else if(Array.isArray(data[el.name])){ var i=cnt[el.name]||0; while(el.name==='svcName' && i>=svcRows.children.length) addSvc(); if(data[el.name][i]!=null) el.value=data[el.name][i]; cnt[el.name]=i+1; }
+      else if(data[el.name]!=null) el.value=data[el.name]; }); }catch(x){} }
+  function progress(){ var fs=form.querySelectorAll('fieldset[data-sec]'), n=0; fs.forEach(function(f){ var filled=Array.prototype.some.call(f.querySelectorAll('input,textarea'),function(el){ return (el.type==='checkbox'||el.type==='radio')?el.checked:(el.value&&el.value.trim()); }); if(filled) n++; });
+    document.getElementById('progBar').style.width=Math.round(n/fs.length*100)+'%'; }
+  load(); payUI(); progress();
+  form.addEventListener('input',save); form.addEventListener('change',save);
+  document.getElementById('clearBtn').addEventListener('click',function(){ if(confirm('Clear all answers on this form?')){ try{localStorage.removeItem(KEY);}catch(x){} location.reload(); } });
+  window.__reqBuild=build;
+})();
+</script>
+</body>
+</html>
