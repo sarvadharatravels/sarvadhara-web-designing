@@ -58,7 +58,7 @@ html:not(.is-film) .hdr.at-top .menu-btn { color: #241c18; border-color: rgba(36
 .desk-grid {
   display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
   gap: 18px; align-items: stretch; padding: 14px clamp(16px, 3vw, 36px) 20px;
-  width: min(100%, 1280px); max-width: 1280px; margin: 0 auto; min-width: 0;
+  width: 100%; max-width: none; margin: 0 auto; min-width: 0;
 }
 .desk .sheet, .desk .sketch { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
 .desk .sheet { position: sticky; top: 86px; max-height: calc(100vh - 104px); overflow: auto; padding: 18px 18px 28px; }
@@ -157,16 +157,44 @@ html:not(.is-film) .hdr.at-top .menu-btn { color: #241c18; border-color: rgba(36
   .svc { width: 100%; }
 }
 
-.svc-open, .svc-tab {
-  border: 1px solid rgba(36,28,24,.18); background: #fff; color: #241c18;
-  font-weight: 800; cursor: pointer;
+.menu-btn { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.svc-open {
+  width: 42px; height: 42px; padding: 0; border-radius: 14px; display: inline-grid; place-items: center;
+  border: 1px solid rgba(36,28,24,.18); background: #fff; color: #241c18; cursor: pointer;
 }
-.svc-open { border-radius: 999px; padding: .45rem .9rem; }
-.svc-tab {
-  position: fixed; z-index: 55; right: 0; top: 46%;
-  border-radius: 14px 0 0 14px; padding: .9rem .5rem;
-  writing-mode: vertical-rl; letter-spacing: .04em;
+.svc-ico {
+  width: 14px; height: 14px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 5px 5px,
+    linear-gradient(currentColor, currentColor) 9px 0 / 5px 5px,
+    linear-gradient(currentColor, currentColor) 0 9px / 5px 5px,
+    linear-gradient(currentColor, currentColor) 9px 9px / 5px 5px;
+  background-repeat: no-repeat;
 }
+.desk .pv-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
+.desk-replay { width: 34px; height: 32px; margin: 0; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: #fff; position: relative; flex: 0 0 auto; cursor: pointer; }
+.desk-replay::before { content: ""; position: absolute; left: 13px; top: 9px; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent var(--maroon); }
+.desk .device button { width: 36px; height: 32px; padding: 0; }
+.desk .device button::before { content: ""; display: block; margin: 0 auto; border: 2px solid currentColor; }
+.desk .device button[data-device="desk"]::before { width: 16px; height: 11px; border-radius: 2px; }
+.desk .device button[data-device="phone"]::before { width: 8px; height: 14px; border-radius: 3px; }
+.desk .picks label.look { width: 52px; height: 42px; padding: 6px; border-radius: 12px; display: grid; place-items: center; }
+.desk .win { width: 28px; height: 18px; display: grid; gap: 2px; }
+.desk .win-1 { background: currentColor; border-radius: 2px; }
+.desk .win-2, .desk .win-3 { grid-auto-flow: column; }
+.desk .win i { background: currentColor; border-radius: 2px; display: block; }
+.desk .mot { width: 22px; height: 16px; position: relative; display: block; }
+.desk .mot-still { border: 2px solid currentColor; border-radius: 2px; }
+.desk .mot-rise { border-bottom: 2px solid currentColor; }
+.desk .mot-rise::before { content: ""; position: absolute; left: 4px; bottom: 2px; width: 8px; height: 8px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(-45deg); }
+.desk .mot-wave { border-bottom: 2px solid currentColor; border-radius: 0 0 10px 10px; }
+.desk .mot-cube { width: 14px; height: 14px; border: 2px solid currentColor; transform: rotate(18deg) skewX(-12deg); }
+.desk .mark { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--maroon); color: #fff; font-weight: 800; font-size: .8rem; }
+.desk .mark-up { background: transparent; color: inherit; border: 2px dashed currentColor; }
+.desk .mark-up::before { content: ""; width: 10px; height: 8px; border: 2px solid currentColor; border-radius: 2px; }
+.desk .swatch { width: 36px; height: 36px; padding: 0; border-radius: 50%; justify-content: center; }
+.desk .swatch i { width: 22px; height: 22px; }
 .svc {
   position: fixed; z-index: 80; top: 0; right: 0; bottom: 0;
   width: min(460px, 100%); overflow: auto; background: #f7f1e8; color: #241c18;
@@ -175,18 +203,16 @@ html:not(.is-film) .hdr.at-top .menu-btn { color: #241c18; border-color: rgba(36
 .svc[hidden] { display: none !important; }
 .svc-head {
   position: sticky; top: 0; z-index: 2; display: flex; align-items: center;
-  justify-content: space-between; gap: 12px; padding: 16px 16px 8px; background: #f7f1e8;
+  justify-content: flex-end; gap: 12px; padding: 12px 12px 8px; background: #f7f1e8;
 }
 .svc-head h2 { margin: 0; font-size: 1.25rem; }
 .svc-head button { border: 0; background: #241c18; color: #fff; border-radius: 999px; padding: .4rem .85rem; font-weight: 800; cursor: pointer; }
 .svc-note { margin: 0 16px 12px; color: #6d6258; font-size: .9rem; }
-.svc-picks, .svc-jump { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; }
-.svc-picks { position: sticky; top: 54px; z-index: 2; background: #f7f1e8; }
-.svc-picks button, .svc-jump a {
-  border: 1px solid #e6dccf; background: #fff; color: #241c18; border-radius: 999px;
-  padding: .45rem .75rem; font-weight: 700; font-size: .86rem; text-decoration: none; cursor: pointer;
-}
-.svc-picks button.is-on { background: #241c18; color: #fff; border-color: #241c18; }
+.svc-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 12px 24px; position: static; background: transparent; }
+.svc-picks button { padding: 0; border-radius: 16px; overflow: hidden; border: 3px solid transparent; background: #fff; cursor: pointer; aspect-ratio: 16/10; }
+.svc-picks button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.svc-picks button.is-on { border-color: #7a1f2b; background: #fff; color: inherit; }
+.svc .marquee, .svc #services, .svc .sec--night, .svc #work, .svc #process, .svc .band, .svc #contact { display: none !important; }
 .svc .sec { padding: 28px 0; }
 .svc .wrap { width: auto; max-width: none; }
 .svc .bento, .svc .dgrid, .svc .works, .svc .timeline { display: grid; grid-template-columns: 1fr; }
