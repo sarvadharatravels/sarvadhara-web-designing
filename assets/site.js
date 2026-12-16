@@ -61,7 +61,7 @@
   }
   function openPlace(id) {
     setSvc(true);
-    var el = doc.getElementById(id);
+    var el = doc.getElementById(id === "contact" ? "svcContact" : "svcPicks");
     if (el) el.scrollIntoView({ block: "start" });
   }
   if (svcOpen) svcOpen.addEventListener("click", function () { setSvc(svc.hidden); });
@@ -73,6 +73,7 @@
     var b = e.target.closest("button[data-pack]");
     if (!b) return;
     choosePack(b.getAttribute("data-pack"));
+    setSvc(false);
   });
   doc.addEventListener("click", function (e) {
     var a = e.target.closest("a[href^='#']");

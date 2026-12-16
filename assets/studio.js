@@ -255,6 +255,11 @@
   function ready() {
     if (!val("name") || !val("phone")) {
       status.textContent = "Please add your name and phone, so we can reply.";
+      var svc = document.getElementById("svc");
+      var tab = document.getElementById("svcTab");
+      if (svc && svc.hidden && tab) tab.click();
+      var missing = form.elements.namedItem(!val("name") ? "name" : "phone");
+      if (missing && missing.focus) setTimeout(function () { missing.focus(); }, 40);
       return false;
     }
     status.textContent = "";

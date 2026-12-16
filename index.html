@@ -21,7 +21,7 @@
   <link rel="preload" as="image" href="assets/img/emblem-480.webp" type="image/webp" />
   <link rel="stylesheet" href="assets/site.css?v=20261128p" />
   <link rel="stylesheet" href="assets/confirm-popup.css?v=1129cp1" />
-  <link rel="stylesheet" href="assets/studio.css?v=20261216k" />
+  <link rel="stylesheet" href="assets/studio.css?v=20261216l" />
 <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"Sarvadhara Sai Web Designing","parentOrganization":{"@type":"Organization","name":"SarvadharaSai Enterprises"},"description":"All your website needs, at one door.","url":"https://web.sarvadharasai.in/","telephone":"+91-9940299543","email":"info@sarvadharasai.in","image":"https://web.sarvadharasai.in/assets/img/og-image.png","logo":"https://web.sarvadharasai.in/logo-512.png","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"areaServed":["Chennai","Tamil Nadu","India"],"sameAs":["https://sarvadharatravels.in/"]}
   </script>
@@ -109,16 +109,46 @@
     <h1 class="sr">Design your website</h1>
     <div class="desk-grid">
       <form class="sheet" id="studioForm">
-        <h2 class="sr">Your details</h2>
+        <h2 class="sr">Design your website</h2>
+        <fieldset class="group">
+          <legend class="sr">Pages</legend>
+          <div class="picks looks">
+            <label class="look is-on"><input type="radio" name="pages" value="1" checked /><span class="win win-1" aria-hidden="true"></span><span class="sr">One page</span></label>
+            <label class="look"><input type="radio" name="pages" value="2" /><span class="win win-2" aria-hidden="true"><i></i><i></i></span><span class="sr">Two pages</span></label>
+            <label class="look"><input type="radio" name="pages" value="3" /><span class="win win-3" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr">Three pages</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend class="sr">How it moves</legend>
+          <div class="picks looks">
+            <label class="look"><input type="radio" name="motion" value="static" /><span class="mot mot-still" aria-hidden="true"></span><span class="sr">Still</span></label>
+            <label class="look is-on"><input type="radio" name="motion" value="animated" checked /><span class="mot mot-rise" aria-hidden="true"></span><span class="sr">Animated</span></label>
+            <label class="look"><input type="radio" name="motion" value="motion" /><span class="mot mot-wave" aria-hidden="true"></span><span class="sr">Motion</span></label>
+            <label class="look"><input type="radio" name="motion" value="3d" /><span class="mot mot-cube" aria-hidden="true"></span><span class="sr">3D</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend class="sr">Theme and colour</legend>
+          <input type="hidden" id="theme" value="warm" />
+          <div class="swatches">
+            <button type="button" class="swatch is-on" data-theme="warm" aria-label="Warm"><i style="background:#8c3a3a"></i></button>
+            <button type="button" class="swatch" data-theme="clinic" aria-label="Clinic"><i style="background:#2f6f62"></i></button>
+            <button type="button" class="swatch" data-theme="harbour" aria-label="Harbour"><i style="background:#1f4e79"></i></button>
+            <button type="button" class="swatch" data-theme="royal" aria-label="Royal"><i style="background:#7a1f2b"></i></button>
+            <button type="button" class="swatch" data-theme="night" aria-label="Night"><i style="background:#e2b657"></i></button>
+          </div>
+          <label class="color-row"><span class="sr">Accent</span><input type="color" name="accent" id="accent" value="#8c3a3a" aria-label="Accent colour" /></label>
+        </fieldset>
+        <fieldset class="group">
+          <legend class="sr">Logo</legend>
+          <div class="picks looks">
+            <label class="look is-on"><input type="radio" name="logoMode" value="draw" checked /><span class="mark" aria-hidden="true">S</span><span class="sr">Draw a mark from the business name</span></label>
+            <label class="look"><input type="radio" name="logoMode" value="upload" /><span class="mark mark-up" aria-hidden="true"></span><span class="sr">I have a logo. Send the file on WhatsApp.</span></label>
+          </div>
+          <label class="file" id="logoFileLabel" hidden>Choose a file <input type="file" id="logoFile" accept="image/*" /></label>
+        </fieldset>
         <div class="fields">
-          <div class="two">
-            <label>Your name <input name="name" autocomplete="name" required /></label>
-            <label>Business name <input name="business" autocomplete="organization" placeholder="The name on the site" /></label>
-          </div>
-          <div class="two">
-            <label>Phone <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Your WhatsApp number" /></label>
-            <label>Email <input name="email" type="email" autocomplete="email" /></label>
-          </div>
+          <label>Business name <input name="business" autocomplete="organization" placeholder="The name on the site" /></label>
           <label>Town or area <input name="area" placeholder="Chennai" /></label>
         </div>
         <fieldset class="group">
@@ -147,11 +177,6 @@
             </select>
           </label>
         </div>
-        <div class="book">
-          <button type="submit" class="btn btn-wa">Book this design on WhatsApp</button>
-          <button type="button" class="btn btn-quiet" id="studioEmail">Send by email</button>
-        </div>
-        <p class="status" id="studioStatus" role="status"></p>
       </form>
       <section class="sketch" id="stage" aria-label="Your design">
         <div class="pv-chrome">
@@ -260,49 +285,12 @@
     </div>
   </section>
 
-  <button class="svc-tab" id="svcTab" type="button" aria-controls="svc" aria-expanded="false">To choose</button>
+  <button class="svc-tab" id="svcTab" type="button" aria-controls="svc" aria-expanded="false">Menu</button>
   <aside class="svc" id="svc" hidden>
     <div class="svc-head">
-      <h2>To choose</h2>
+      <h2 class="sr">Menu</h2>
       <button type="button" id="svcClose" aria-label="Close">×</button>
     </div>
-    <fieldset class="group">
-      <legend class="sr">Pages</legend>
-      <div class="picks looks">
-        <label class="look is-on"><input type="radio" name="pages" value="1" form="studioForm" checked /><span class="win win-1" aria-hidden="true"></span><span class="sr">One page</span></label>
-        <label class="look"><input type="radio" name="pages" value="2" form="studioForm" /><span class="win win-2" aria-hidden="true"><i></i><i></i></span><span class="sr">Two pages</span></label>
-        <label class="look"><input type="radio" name="pages" value="3" form="studioForm" /><span class="win win-3" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr">Three pages</span></label>
-      </div>
-    </fieldset>
-    <fieldset class="group">
-      <legend class="sr">How it moves</legend>
-      <div class="picks looks">
-        <label class="look"><input type="radio" name="motion" value="static" form="studioForm" /><span class="mot mot-still" aria-hidden="true"></span><span class="sr">Still</span></label>
-        <label class="look is-on"><input type="radio" name="motion" value="animated" form="studioForm" checked /><span class="mot mot-rise" aria-hidden="true"></span><span class="sr">Animated</span></label>
-        <label class="look"><input type="radio" name="motion" value="motion" form="studioForm" /><span class="mot mot-wave" aria-hidden="true"></span><span class="sr">Motion</span></label>
-        <label class="look"><input type="radio" name="motion" value="3d" form="studioForm" /><span class="mot mot-cube" aria-hidden="true"></span><span class="sr">3D</span></label>
-      </div>
-    </fieldset>
-    <fieldset class="group">
-      <legend class="sr">Theme and colour</legend>
-      <input type="hidden" id="theme" value="warm" />
-      <div class="swatches">
-        <button type="button" class="swatch is-on" data-theme="warm" aria-label="Warm"><i style="background:#8c3a3a"></i></button>
-        <button type="button" class="swatch" data-theme="clinic" aria-label="Clinic"><i style="background:#2f6f62"></i></button>
-        <button type="button" class="swatch" data-theme="harbour" aria-label="Harbour"><i style="background:#1f4e79"></i></button>
-        <button type="button" class="swatch" data-theme="royal" aria-label="Royal"><i style="background:#7a1f2b"></i></button>
-        <button type="button" class="swatch" data-theme="night" aria-label="Night"><i style="background:#e2b657"></i></button>
-      </div>
-      <label class="color-row"><span class="sr">Accent</span><input type="color" name="accent" id="accent" form="studioForm" value="#8c3a3a" aria-label="Accent colour" /></label>
-    </fieldset>
-    <fieldset class="group">
-      <legend class="sr">Logo</legend>
-      <div class="picks looks">
-        <label class="look is-on"><input type="radio" name="logoMode" value="draw" form="studioForm" checked /><span class="mark" aria-hidden="true">S</span><span class="sr">Draw a mark from the business name</span></label>
-        <label class="look"><input type="radio" name="logoMode" value="upload" form="studioForm" /><span class="mark mark-up" aria-hidden="true"></span><span class="sr">I have a logo. Send the file on WhatsApp.</span></label>
-      </div>
-      <label class="file" id="logoFileLabel" hidden>Choose a file <input type="file" id="logoFile" form="studioForm" accept="image/*" /></label>
-    </fieldset>
     <div class="svc-picks" id="svcPicks">
       <button type="button" data-pack="Business website"><img src="assets/img/portfolio/clinic-desktop-880.webp" width="880" height="550" alt="Clinic website" /></button>
       <button type="button" data-pack="Catalogue / ordering website"><img src="assets/img/portfolio/boutique-desktop-880.webp" width="880" height="550" alt="Boutique catalogue" /></button>
@@ -314,6 +302,18 @@
       <button type="button" class="svc-plain" data-pack="Wedding or event website" aria-label="Wedding or event website"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button>
       <button type="button" class="svc-plain" data-pack="Maintenance / renewal" aria-label="Maintenance / renewal"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></button>
       <button type="button" class="svc-plain" data-pack="Not sure — please advise" aria-label="Not sure — please advise"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></button>
+    </div>
+    <div class="svc-contact" id="svcContact">
+      <h3>Contact us</h3>
+      <label>Your name <input name="name" form="studioForm" autocomplete="name" /></label>
+      <label>Phone <input name="phone" form="studioForm" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your WhatsApp number" /></label>
+      <label>Email <input name="email" form="studioForm" type="email" autocomplete="email" /></label>
+      <div class="book">
+        <button type="submit" form="studioForm" class="btn btn-wa">Book this design on WhatsApp</button>
+        <button type="button" class="btn btn-quiet" id="studioEmail">Send by email</button>
+      </div>
+      <p class="status" id="studioStatus" role="status"></p>
+      <p class="svc-reach"><a href="tel:+919940299543">+91 99402 99543</a><a href="mailto:info@sarvadharasai.in">info@sarvadharasai.in</a></p>
     </div>
 
   <!-- MARQUEE -->
@@ -560,8 +560,8 @@
 <a class="fab" href="https://wa.me/919940299543?text=Hello%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20a%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
 
 <script src="assets/confirm-popup.js?v=1129cp1"></script>
-<script src="assets/studio.js?v=20261216j" defer></script>
-<script src="assets/site.js?v=20261216i" defer></script>
+<script src="assets/studio.js?v=20261216l" defer></script>
+<script src="assets/site.js?v=20261216l" defer></script>
 <script type="module" src="assets/hero.js?v=20261216a"></script>
 </body>
 </html>
