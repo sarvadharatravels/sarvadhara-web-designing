@@ -240,6 +240,8 @@ async function startGlobe() {
 
 /* ---------- Choreography ---------- */
 introDone.then(() => {
+  const hero = doc.getElementById("hero");
+  if (hero && hero.hidden) return;
   // load three.js only after the intro (and after first paint), so the intro stays smooth
   const go = () => startGlobe();
   "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 600 }) : setTimeout(go, 200);

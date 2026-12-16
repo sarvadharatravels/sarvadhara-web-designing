@@ -21,13 +21,22 @@
   <link rel="preload" as="image" href="assets/img/emblem-480.webp" type="image/webp" />
   <link rel="stylesheet" href="assets/site.css?v=20261128p" />
   <link rel="stylesheet" href="assets/confirm-popup.css?v=1129cp1" />
+  <link rel="stylesheet" href="assets/studio.css?v=20261216c" />
 <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"Sarvadhara Sai Web Designing","parentOrganization":{"@type":"Organization","name":"SarvadharaSai Enterprises"},"description":"All your website needs, at one door.","url":"https://web.sarvadharasai.in/","telephone":"+91-9940299543","email":"info@sarvadharasai.in","image":"https://web.sarvadharasai.in/assets/img/og-image.png","logo":"https://web.sarvadharasai.in/logo-512.png","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"areaServed":["Chennai","Tamil Nadu","India"],"sameAs":["https://sarvadharatravels.in/"]}
   </script>
-  <script>(function(){try{var d=document.documentElement;d.classList.add("js");var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r&&!sessionStorage.getItem("sswd-intro")){d.classList.add("has-intro");sessionStorage.setItem("sswd-intro","1");}}catch(e){}})();</script>
+  <script>(function(){try{var d=document.documentElement;d.classList.add("js");var skip=false;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)skip=true;if(sessionStorage.getItem("ssw-origin")==="seen")skip=true;if(/[?&]studio=1/.test(location.search))skip=true;if(/[?&]film=1/.test(location.search))skip=false;d.classList.add(skip?"origin-skip":"is-film");}catch(e){}})();</script>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true">
+<div class="origin" id="origin">
+  <canvas id="bang" aria-hidden="true"></canvas>
+  <video id="originVid" muted playsinline preload="auto"><source src="assets/video/origin.mp4?v=20261216a" type="video/mp4" /></video>
+  <button type="button" class="origin-skip" id="originSkip">Skip</button>
+  <button type="button" class="origin-sound" id="originSound" hidden aria-pressed="false">Sound</button>
+  <div class="origin-bar" aria-hidden="true"><span id="originBar"></span></div>
+  <p class="visually-hidden" id="originLive" aria-live="polite">The opening starts in the dark, as a single point of light.</p>
+</div>
+<div class="intro" id="intro" hidden aria-hidden="true">
   <div class="intro__curtain intro__curtain--l"></div>
   <div class="intro__curtain intro__curtain--r"></div>
   <div class="intro__dust"><i style="--x:-14.7vmax;--y:29.4vmax;--d:0.33s;--s:0.57"></i><i style="--x:-38.7vmax;--y:-8.9vmax;--d:0.03s;--s:0.96"></i><i style="--x:40.7vmax;--y:9.8vmax;--d:0.03s;--s:0.58"></i><i style="--x:-48.4vmax;--y:24.9vmax;--d:0.06s;--s:0.70"></i><i style="--x:-40.6vmax;--y:-41.9vmax;--d:0.29s;--s:0.86"></i><i style="--x:29.2vmax;--y:-4.4vmax;--d:0.43s;--s:0.76"></i><i style="--x:19.6vmax;--y:25.0vmax;--d:0.15s;--s:1.23"></i><i style="--x:19.7vmax;--y:42.3vmax;--d:0.32s;--s:0.84"></i><i style="--x:-28.7vmax;--y:-8.9vmax;--d:0.03s;--s:0.69"></i><i style="--x:-17.7vmax;--y:-37.8vmax;--d:0.16s;--s:1.03"></i><i style="--x:-36.0vmax;--y:10.9vmax;--d:0.40s;--s:1.13"></i><i style="--x:1.7vmax;--y:46.3vmax;--d:0.26s;--s:1.29"></i><i style="--x:-4.8vmax;--y:-36.9vmax;--d:0.49s;--s:0.61"></i><i style="--x:-45.5vmax;--y:25.7vmax;--d:0.08s;--s:0.94"></i><i style="--x:47.9vmax;--y:12.0vmax;--d:0.38s;--s:1.02"></i><i style="--x:27.0vmax;--y:-26.8vmax;--d:0.35s;--s:1.03"></i><i style="--x:-37.3vmax;--y:-20.5vmax;--d:0.42s;--s:1.35"></i><i style="--x:-48.6vmax;--y:8.0vmax;--d:0.03s;--s:1.13"></i><i style="--x:-36.0vmax;--y:-47.7vmax;--d:0.41s;--s:0.76"></i><i style="--x:-37.2vmax;--y:32.5vmax;--d:0.01s;--s:0.92"></i><i style="--x:15.6vmax;--y:27.6vmax;--d:0.03s;--s:1.19"></i><i style="--x:24.7vmax;--y:26.1vmax;--d:0.20s;--s:1.28"></i><i style="--x:37.1vmax;--y:20.5vmax;--d:0.27s;--s:1.30"></i><i style="--x:23.5vmax;--y:-50.5vmax;--d:0.14s;--s:0.87"></i><i style="--x:-35.5vmax;--y:43.7vmax;--d:0.48s;--s:0.64"></i><i style="--x:15.8vmax;--y:31.7vmax;--d:0.12s;--s:0.94"></i><i style="--x:-30.8vmax;--y:-19.3vmax;--d:0.00s;--s:0.88"></i><i style="--x:-31.4vmax;--y:33.8vmax;--d:0.48s;--s:1.12"></i><i style="--x:-47.5vmax;--y:-4.6vmax;--d:0.34s;--s:0.55"></i><i style="--x:42.8vmax;--y:-31.3vmax;--d:0.44s;--s:1.22"></i><i style="--x:-31.8vmax;--y:25.5vmax;--d:0.05s;--s:1.07"></i><i style="--x:27.9vmax;--y:11.5vmax;--d:0.10s;--s:0.65"></i><i style="--x:-15.9vmax;--y:25.1vmax;--d:0.00s;--s:0.64"></i><i style="--x:31.9vmax;--y:23.6vmax;--d:0.01s;--s:1.29"></i><i style="--x:-24.7vmax;--y:-21.5vmax;--d:0.13s;--s:0.81"></i><i style="--x:-21.0vmax;--y:24.1vmax;--d:0.42s;--s:1.39"></i></div>
@@ -85,6 +94,7 @@
       <span class="brand__txt"><b>Sarvadhara Sai</b><small>Web Designing</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
+      <a href="#studio">Design</a>
       <a href="#services">Services</a>
       <a href="#work">Work</a>
       <a href="#process">Process</a>
@@ -101,8 +111,152 @@
 <audio id="bgmB" preload="none"></audio>
 
 <main id="main">
-  <!-- HERO -->
-  <section class="hero" id="hero">
+  <section class="desk" id="studio">
+    <header class="desk-intro">
+      <h1>Design it here, <em>then book it.</em></h1>
+      <p class="lead">Choose on the left. The sketch on the right follows your words, colours and pages. When it feels like yours, send it. We quote before anything goes live.</p>
+      <button type="button" class="desk-replay" id="replay">Play the opening again</button>
+    </header>
+    <div class="desk-grid">
+      <form class="sheet" id="studioForm">
+        <h2>Your choices</h2>
+        <p class="hint">Nothing here is published. It is a sketch you can send to the desk.</p>
+        <div class="fields">
+          <div class="two">
+            <label>Your name <input name="name" autocomplete="name" required /></label>
+            <label>Business name <input name="business" autocomplete="organization" placeholder="The name on the site" /></label>
+          </div>
+          <div class="two">
+            <label>Phone <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Your WhatsApp number" /></label>
+            <label>Email <input name="email" type="email" autocomplete="email" /></label>
+          </div>
+          <label>Town or area <input name="area" placeholder="Chennai" /></label>
+        </div>
+        <fieldset class="group">
+          <legend>Words</legend>
+          <div class="stack">
+            <label>Headline <input name="headline" placeholder="A calm line people remember" /></label>
+            <label>About <textarea name="about" rows="3" placeholder="What you do, and who it is for."></textarea></label>
+            <label>Offering 1 <input name="s1" placeholder="What you do" /></label>
+            <label>Offering 2 <input name="s2" placeholder="Who it helps" /></label>
+            <label>Offering 3 <input name="s3" placeholder="How to start" /></label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Pages</legend>
+          <div class="picks">
+            <label class="is-on"><input type="radio" name="pages" value="1" checked /> One page</label>
+            <label><input type="radio" name="pages" value="2" /> Two pages</label>
+            <label><input type="radio" name="pages" value="3" /> Three pages</label>
+          </div>
+          <p class="note">One, two or three is the sketch. A larger site is still quoted with the package you pick.</p>
+        </fieldset>
+        <fieldset class="group">
+          <legend>How it moves</legend>
+          <div class="picks">
+            <label><input type="radio" name="motion" value="static" /> Still</label>
+            <label class="is-on"><input type="radio" name="motion" value="animated" checked /> Animated</label>
+            <label><input type="radio" name="motion" value="motion" /> Motion</label>
+            <label><input type="radio" name="motion" value="3d" /> 3D</label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Theme and colour</legend>
+          <input type="hidden" id="theme" value="warm" />
+          <div class="swatches">
+            <button type="button" class="swatch is-on" data-theme="warm"><i style="background:#8c3a3a"></i> Warm</button>
+            <button type="button" class="swatch" data-theme="clinic"><i style="background:#2f6f62"></i> Clinic</button>
+            <button type="button" class="swatch" data-theme="harbour"><i style="background:#1f4e79"></i> Harbour</button>
+            <button type="button" class="swatch" data-theme="royal"><i style="background:#7a1f2b"></i> Royal</button>
+            <button type="button" class="swatch" data-theme="night"><i style="background:#e2b657"></i> Night</button>
+          </div>
+          <label class="color-row">Accent <input type="color" name="accent" id="accent" value="#8c3a3a" /></label>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Logo</legend>
+          <div class="picks">
+            <label class="is-on"><input type="radio" name="logoMode" value="draw" checked /> Draw a mark for me</label>
+            <label><input type="radio" name="logoMode" value="upload" /> I have a logo</label>
+          </div>
+          <label class="file" id="logoFileLabel" hidden>Choose a file <input type="file" id="logoFile" accept="image/*" /></label>
+          <p class="note">A drawn mark uses the business name. If you upload, send that same file on WhatsApp. This page does not keep the file.</p>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Package</legend>
+          <label class="stack">What you need
+            <select name="package">
+              <option>Not sure — please advise</option>
+              <option>Business website</option>
+              <option>Catalogue / ordering website</option>
+              <option>Enquiry / booking website</option>
+              <option>Website redesign</option>
+              <option>Google listing / WhatsApp Business</option>
+              <option>Digital E-card / NFC card</option>
+              <option>Wedding or event website</option>
+              <option>Other digital service</option>
+              <option>Maintenance / renewal</option>
+            </select>
+          </label>
+          <p class="note">Website packages include the first year of domain, hosting and SSL. Prices are not listed here.</p>
+        </fieldset>
+        <div class="book">
+          <button type="submit" class="btn btn-wa">Book this sketch on WhatsApp</button>
+          <button type="button" class="btn btn-quiet" id="studioEmail">Send by email</button>
+        </div>
+        <p class="status" id="studioStatus" role="status"></p>
+      </form>
+      <section class="sketch" id="stage" aria-label="Live sketch">
+        <div class="pv-chrome">
+          <span class="pv-url" id="pvUrl">sketch · yourbusiness.in</span>
+          <div class="device">
+            <button type="button" class="is-on" data-device="desk">Desktop</button>
+            <button type="button" data-device="phone">Phone</button>
+          </div>
+        </div>
+        <p class="pv-live" id="pvLive">Sketch · one page · gently animated · warm</p>
+        <div class="pv-screen is-animated" id="pvScreen">
+          <div id="pvSite">
+            <header class="pv-bar">
+              <span class="pv-logo" id="pvLogo">S</span>
+              <strong id="pvBrand">Your business</strong>
+              <nav class="pv-nav" id="pvNav" aria-label="Sketch pages"></nav>
+            </header>
+            <section class="pv-page" id="panel-home">
+              <div class="pv-hero">
+                <h3 id="pvHeadline">A website that feels like you</h3>
+                <p id="pvAbout">A short line about what you do, and who it is for.</p>
+                <div class="pv-actions"><span>Call</span><span class="ghost">WhatsApp</span></div>
+              </div>
+              <ul class="offers" id="pvOffers"></ul>
+              <div class="tiles" id="pvTiles" hidden></div>
+            </section>
+            <section class="pv-page" id="panel-about" hidden>
+              <div class="pv-copy" id="pvStory">Your story sits on its own page when you choose three pages.</div>
+              <ul class="offers" id="pvOffersAbout"></ul>
+            </section>
+            <section class="pv-page" id="panel-contact">
+              <div class="pv-hero">
+                <h3>Come and say hello</h3>
+                <p id="pvArea">Your town</p>
+                <p id="pvPhone">Your phone</p>
+                <div class="pv-actions"><span>Call</span><span class="ghost">WhatsApp</span></div>
+              </div>
+            </section>
+          </div>
+          <div class="pv-ecard" id="pvEcard" hidden>
+            <article class="ecard">
+              <span class="pv-logo" id="pvCardLogo">S</span>
+              <h3 id="pvCardName">Your business</h3>
+              <p id="pvCardLine">A line people remember</p>
+              <p id="pvCardPhone">Your phone</p>
+              <div class="pv-actions"><span>Call</span><span class="ghost">Save contact</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section class="hero" id="hero" hidden>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="wrap hero__in">
@@ -400,7 +554,8 @@
 <a class="fab" href="https://wa.me/919940299543?text=Hello%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20a%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
 
 <script src="assets/confirm-popup.js?v=1129cp1"></script>
-<script src="assets/site.js?v=1129cp1" defer></script>
-<script type="module" src="assets/hero.js?v=20261118v3"></script>
+<script src="assets/studio.js?v=20261216a" defer></script>
+<script src="assets/site.js?v=20261216a" defer></script>
+<script type="module" src="assets/hero.js?v=20261216a"></script>
 </body>
 </html>

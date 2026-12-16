@@ -145,6 +145,7 @@
   sbtn.addEventListener("click", function () { if (on) stop(); else start(); save(); });
 
   function firstGesture(e) {
+    if (e.target.closest && e.target.closest("#origin")) return;
     ["pointerdown", "keydown", "touchstart"].forEach(function (t) { doc.removeEventListener(t, firstGesture, true); });
     if (sbtn.contains(e.target)) return;           // the toggle handles itself
     if (pref !== "off" && !on) start();
