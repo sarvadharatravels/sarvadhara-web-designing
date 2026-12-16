@@ -21,21 +21,21 @@
   <link rel="preload" as="image" href="assets/img/emblem-480.webp" type="image/webp" />
   <link rel="stylesheet" href="assets/site.css?v=20261128p" />
   <link rel="stylesheet" href="assets/confirm-popup.css?v=1129cp1" />
-  <link rel="stylesheet" href="assets/studio.css?v=20261216f" />
+  <link rel="stylesheet" href="assets/studio.css?v=20261216h" />
 <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"Sarvadhara Sai Web Designing","parentOrganization":{"@type":"Organization","name":"SarvadharaSai Enterprises"},"description":"All your website needs, at one door.","url":"https://web.sarvadharasai.in/","telephone":"+91-9940299543","email":"info@sarvadharasai.in","image":"https://web.sarvadharasai.in/assets/img/og-image.png","logo":"https://web.sarvadharasai.in/logo-512.png","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"areaServed":["Chennai","Tamil Nadu","India"],"sameAs":["https://sarvadharatravels.in/"]}
   </script>
-  <script>(function(){try{var d=document.documentElement;d.classList.add("js");var skip=false;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)skip=true;if(sessionStorage.getItem("ssw-origin")==="seen")skip=true;if(/[?&]studio=1/.test(location.search))skip=true;if(/[?&]film=1/.test(location.search))skip=false;d.classList.add(skip?"origin-skip":"is-film");}catch(e){}})();</script>
+  <script>(function(){try{var d=document.documentElement;d.classList.add("js");var skip=false;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)skip=true;if(/[?&]studio=1/.test(location.search))skip=true;if(/[?&]film=1/.test(location.search))skip=false;d.classList.add(skip?"origin-skip":"is-film");}catch(e){}})();</script>
 </head>
 <body>
 <div class="origin" id="origin">
   <canvas id="bang" aria-hidden="true"></canvas>
-  <video id="originVid" muted playsinline preload="auto"><source src="assets/video/origin.mp4?v=20261216g" type="video/mp4" /></video>
+  <video id="originVid" autoplay muted playsinline preload="auto"><source src="assets/video/origin.mp4?v=20261216g" type="video/mp4" /></video>
   <button type="button" class="origin-skip" id="originSkip">Skip</button>
   <button type="button" class="origin-sound" id="originSound" hidden aria-pressed="false">Sound</button>
   <div class="origin-bar" aria-hidden="true"><span id="originBar"></span></div>
-  <p class="origin-line" id="originLine">In the dark, one point of light.</p>
-  <p class="visually-hidden" id="originLive" aria-live="polite">In the dark, one point of light.</p>
+  <p class="origin-line" id="originLine">People learn to make, on the way to daylight.</p>
+  <p class="visually-hidden" id="originLive" aria-live="polite">People learn to make, on the way to daylight.</p>
 </div>
 <div class="intro" id="intro" hidden aria-hidden="true">
   <div class="intro__curtain intro__curtain--l"></div>
@@ -95,16 +95,12 @@
       <span class="brand__txt"><b>Sarvadhara Sai</b><small>Web Designing</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#studio">Design</a>
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
       <a class="btn btn--gold btn--sm nav__cta" href="https://wa.me/919940299543?text=Hello%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20a%20website." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Let’s talk</a>
     </nav>
     <div class="hdr__tools">
+    <button class="svc-open" id="svcOpen" type="button" aria-controls="svc" aria-expanded="false">Services</button>
     <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Play background music" title="Background music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound__lbl">Sound</span></button>
-    <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="svc" aria-expanded="false" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -114,14 +110,13 @@
 <main id="main">
   <section class="desk" id="studio">
     <header class="desk-intro">
-      <h1>Design it here, <em>then book it.</em></h1>
-      <p class="lead">Choose on the left. The sketch on the right follows your words, colours and pages. When it feels like yours, send it. We quote before anything goes live.</p>
-      <button type="button" class="desk-replay" id="replay">Play the opening again</button>
+      <h1>Your requirements on the left. <em>Your design on the right.</em></h1>
+      <button type="button" class="desk-replay" id="replay">Play the film again</button>
     </header>
     <div class="desk-grid">
       <form class="sheet" id="studioForm">
         <h2>Your choices</h2>
-        <p class="hint">Nothing here is published. It is a sketch you can send to the desk.</p>
+        <p class="hint">Nothing here is published. This is your design, ready to send to the desk.</p>
         <div class="fields">
           <div class="two">
             <label>Your name <input name="name" autocomplete="name" required /></label>
@@ -201,20 +196,20 @@
           <p class="note">Website packages include the first year of domain, hosting and SSL. Prices are not listed here.</p>
         </fieldset>
         <div class="book">
-          <button type="submit" class="btn btn-wa">Book this sketch on WhatsApp</button>
+          <button type="submit" class="btn btn-wa">Book this design on WhatsApp</button>
           <button type="button" class="btn btn-quiet" id="studioEmail">Send by email</button>
         </div>
         <p class="status" id="studioStatus" role="status"></p>
       </form>
-      <section class="sketch" id="stage" aria-label="Live sketch">
+      <section class="sketch" id="stage" aria-label="Your design">
         <div class="pv-chrome">
-          <span class="pv-url" id="pvUrl">sketch · yourbusiness.in</span>
+          <span class="pv-url" id="pvUrl">yourbusiness.in</span>
           <div class="device">
             <button type="button" class="is-on" data-device="desk">Desktop</button>
             <button type="button" data-device="phone">Phone</button>
           </div>
         </div>
-        <p class="pv-live" id="pvLive">Sketch · one page · gently animated · warm</p>
+        <p class="pv-live" id="pvLive">Your design · one page · gently animated · warm</p>
         <div class="pv-screen is-animated" id="pvScreen">
           <div id="pvSite">
             <header class="pv-bar">
@@ -311,6 +306,32 @@
       </div>
     </div>
   </section>
+
+  <button type="button" class="svc-tab" id="svcTab" aria-controls="svc" aria-expanded="false">Services</button>
+  <aside class="svc" id="svc" hidden>
+    <div class="svc-head">
+      <h2>Choose a service</h2>
+      <button type="button" id="svcClose">Close</button>
+    </div>
+    <p class="svc-note">Pick one. It is added to your requirements on the left. Prices are not listed. We quote after the brief.</p>
+    <div class="svc-picks" id="svcPicks">
+      <button type="button" data-pack="Business website">Business website</button>
+      <button type="button" data-pack="Catalogue / ordering website">Catalogue / ordering</button>
+      <button type="button" data-pack="Enquiry / booking website">Enquiry / booking</button>
+      <button type="button" data-pack="Website redesign">Website redesign</button>
+      <button type="button" data-pack="Google listing / WhatsApp Business">Google listing / WhatsApp</button>
+      <button type="button" data-pack="Digital E-card / NFC card">Digital e-card / NFC</button>
+      <button type="button" data-pack="Wedding or event website">Wedding or event</button>
+      <button type="button" data-pack="Other digital service">Other digital service</button>
+      <button type="button" data-pack="Maintenance / renewal">Maintenance / renewal</button>
+      <button type="button" data-pack="Not sure — please advise">Not sure yet</button>
+    </div>
+    <nav class="svc-jump" aria-label="More about the studio">
+      <a href="#services">What we build</a>
+      <a href="#work">Work</a>
+      <a href="#process">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
   <!-- MARQUEE -->
   <div class="marquee" aria-label="Services we offer">
@@ -519,6 +540,7 @@
       </form>
     </div>
   </section>
+  </aside>
 </main>
 
 <footer class="ftr">
@@ -555,8 +577,8 @@
 <a class="fab" href="https://wa.me/919940299543?text=Hello%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20a%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
 
 <script src="assets/confirm-popup.js?v=1129cp1"></script>
-<script src="assets/studio.js?v=20261216f" defer></script>
-<script src="assets/site.js?v=20261216a" defer></script>
+<script src="assets/studio.js?v=20261216h" defer></script>
+<script src="assets/site.js?v=20261216h" defer></script>
 <script type="module" src="assets/hero.js?v=20261216a"></script>
 </body>
 </html>

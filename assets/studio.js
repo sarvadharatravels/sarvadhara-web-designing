@@ -112,7 +112,7 @@
     show("pvCardPhone", phone, "Your phone");
     paintLogo(document.getElementById("pvLogo"));
     paintLogo(document.getElementById("pvCardLogo"));
-    document.getElementById("pvUrl").textContent = "sketch · " + slug(business);
+    document.getElementById("pvUrl").textContent = slug(business);
 
     var offers = services();
     fillList("pvOffers", offers, ["What you do", "Who it helps", "How to start"]);
@@ -163,7 +163,7 @@
     var live = document.getElementById("pvLive");
     var pageWord = pages === "1" ? "one page" : pages === "2" ? "two pages" : "three pages";
     var motionWord = { static: "still", animated: "gently animated", motion: "in motion", "3d": "with a 3D tilt" }[motion] || motion;
-    live.textContent = "Sketch · " + pageWord + " · " + motionWord + " · " + themeName;
+    live.textContent = "Your design · " + pageWord + " · " + motionWord + " · " + themeName;
     document.getElementById("logoFileLabel").hidden = checked("logoMode") !== "upload";
   }
 
@@ -397,7 +397,7 @@
     try { sessionStorage.setItem("ssw-origin", "seen"); } catch (e) {}
     document.documentElement.classList.remove("is-film");
     if (origin) origin.classList.add("is-leaving");
-    if (live) live.textContent = "The design studio is ready. Choose on the left. The sketch on the right follows you.";
+    if (live) live.textContent = "The studio is ready. Requirements on the left. Your design on the right.";
     var main = document.getElementById("main");
     if (main) main.removeAttribute("aria-hidden");
     setTimeout(function () { if (origin) origin.hidden = true; }, 720);
@@ -676,7 +676,8 @@
   if (!document.documentElement.classList.contains("origin-skip")) {
     var main = document.getElementById("main");
     if (main) main.setAttribute("aria-hidden", "true");
-    runBang();
+    if (canvas) canvas.hidden = true;
+    revealFilm();
   } else if (origin) {
     origin.hidden = true;
   }

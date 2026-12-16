@@ -21,11 +21,69 @@
     if (open) hdr.classList.remove("at-top"); else hdrState();
   }
   if (btn && nav) {
-    btn.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+    btn.addEventListener("click", function () {
+      if (svc) setSvc(svc.hidden);
+      else setMenu(!nav.classList.contains("is-open"));
+    });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-    doc.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape") { setMenu(false); setSvc(false); } });
     window.addEventListener("resize", function () { if (window.innerWidth > 960) setMenu(false); }, { passive: true });
   }
+
+  var svc = doc.getElementById("svc");
+  var svcOpen = doc.getElementById("svcOpen");
+  var svcTab = doc.getElementById("svcTab");
+  function setSvc(open) {
+    if (!svc) return;
+    svc.hidden = !open;
+    [svcOpen, svcTab, btn].forEach(function (el) {
+      if (!el) return;
+      el.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    if (open) {
+      var chosen = doc.querySelector("#studioForm select[name=package]");
+      markPack(chosen ? chosen.value : "");
+    }
+  }
+  function markPack(value) {
+    doc.querySelectorAll("#svcPicks button").forEach(function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-pack") === value);
+    });
+  }
+  function choosePack(label) {
+    var sel = doc.querySelector("#studioForm select[name=package]");
+    if (!sel) return;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].text === label) { sel.selectedIndex = i; break; }
+    }
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    markPack(sel.value);
+  }
+  function openPlace(id) {
+    setSvc(true);
+    var el = doc.getElementById(id);
+    if (el) el.scrollIntoView({ block: "start" });
+  }
+  if (svcOpen) svcOpen.addEventListener("click", function () { setSvc(svc.hidden); });
+  if (svcTab) svcTab.addEventListener("click", function () { setSvc(svc.hidden); });
+  var svcClose = doc.getElementById("svcClose");
+  if (svcClose) svcClose.addEventListener("click", function () { setSvc(false); });
+  var picks = doc.getElementById("svcPicks");
+  if (picks) picks.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-pack]");
+    if (!b) return;
+    choosePack(b.getAttribute("data-pack"));
+  });
+  doc.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href^='#']");
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if (!/^(services|work|process|contact)$/.test(id)) return;
+    if (!doc.getElementById(id)) return;
+    e.preventDefault();
+    openPlace(id);
+  });
+  if (/^#(services|work|process|contact)$/.test(location.hash)) openPlace(location.hash.slice(1));
 
   /* Scroll reveal: only items currently below the fold get hidden, so nothing is lost if JS fails */
   if (!reduce && "IntersectionObserver" in window) {
