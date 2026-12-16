@@ -373,9 +373,21 @@
   var soundBtn = document.getElementById("originSound");
   var bar = document.getElementById("originBar");
   var live = document.getElementById("originLive");
+  var lineEl = document.getElementById("originLine");
   var stopBang = false;
   var finished = false;
   var filmOn = false;
+  var lastLine = "";
+
+  function say(text) {
+    if (!text || text === lastLine) return;
+    lastLine = text;
+    if (lineEl) {
+      lineEl.textContent = text;
+      lineEl.classList.remove("is-quiet");
+    }
+    if (live) live.textContent = text;
+  }
 
   function finish() {
     if (finished) return;
@@ -396,7 +408,7 @@
     filmOn = true;
     video.style.opacity = "1";
     soundBtn.hidden = false;
-    if (live) live.textContent = "The film is playing. The studio opens when it ends.";
+    say("People learn to make, on the way to daylight.");
     var play = video.play();
     if (play && play.catch) play.catch(function () {});
   }
@@ -404,19 +416,127 @@
   function runBang() {
     var ctx = canvas.getContext("2d");
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var lastT = null;
     function size() {
-      canvas.width = Math.max(1, window.innerWidth * dpr);
-      canvas.height = Math.max(1, window.innerHeight * dpr);
+      var nextW = Math.max(1, Math.round(window.innerWidth * dpr));
+      var nextH = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (canvas.width === nextW && canvas.height === nextH) return;
+      canvas.width = nextW;
+      canvas.height = nextH;
+      if (lastT != null) paint(lastT);
     }
     size();
     window.addEventListener("resize", size);
+    function rnd(seed) {
+      return function () {
+        seed = (seed + 0x6D2B79F5) | 0;
+        var x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    var rand = rnd(11);
+    var stars = [];
+    for (var i = 0; i < 96; i++) {
+      stars.push({ x: rand(), y: rand() * 0.82, r: 0.5 + rand() * 1.7, a: 0.3 + rand() * 0.7 });
+    }
     var bits = [];
     var started = performance.now();
-    var DUR = 5600;
+    var DUR = 16000;
     var revealed = false;
+
+    function ease(n) {
+      n = Math.max(0, Math.min(1, n));
+      return n * n * (3 - 2 * n);
+    }
+    function drawWorld(x, y, r, fade) {
+      var sea = ctx.createRadialGradient(x - r * 0.28, y - r * 0.32, r * 0.08, x, y, r);
+      sea.addColorStop(0, "rgba(186,224,232," + fade + ")");
+      sea.addColorStop(0.42, "rgba(46,116,168," + fade + ")");
+      sea.addColorStop(1, "rgba(10,28,58," + fade + ")");
+      ctx.fillStyle = sea;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(86,150,92," + (fade * 0.92) + ")";
+      ctx.beginPath();
+      ctx.ellipse(x - r * 0.12, y - r * 0.02, r * 0.36, r * 0.2, -0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(x + r * 0.28, y + r * 0.18, r * 0.16, r * 0.1, 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(198,228,255," + (fade * 0.4) + ")";
+      ctx.lineWidth = Math.max(2, r * 0.07);
+      ctx.beginPath();
+      ctx.arc(x, y, r * 1.08, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    function drawSprout(x, y, g, r) {
+      var hgt = r * 0.5 * g;
+      ctx.strokeStyle = "rgba(126,176,98," + Math.min(1, g + 0.15) + ")";
+      ctx.lineWidth = Math.max(2, r * 0.025);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + r * 0.04, y - hgt * 0.45, x, y - hgt);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(154,196,112," + Math.min(1, g) + ")";
+      if (g > 0.3) {
+        ctx.beginPath();
+        ctx.ellipse(x - r * 0.1, y - hgt * 0.62, r * 0.11, r * 0.05, -0.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(x + r * 0.1, y - hgt * 0.82, r * 0.1, r * 0.045, 0.55, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    function drawPerson(x, y, s, fade) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      ctx.globalAlpha = fade;
+      ctx.fillStyle = "#f6f1e8";
+      ctx.fillRect(-13, -48, 10, 48);
+      ctx.fillRect(3, -48, 10, 48);
+      ctx.beginPath();
+      ctx.moveTo(-18, -100);
+      ctx.lineTo(18, -100);
+      ctx.lineTo(15, -46);
+      ctx.lineTo(-15, -46);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-18, -96);
+      ctx.lineTo(-36, -58);
+      ctx.lineTo(-28, -54);
+      ctx.lineTo(-12, -88);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(18, -96);
+      ctx.lineTo(36, -58);
+      ctx.lineTo(28, -54);
+      ctx.lineTo(12, -88);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, -118, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
     function frame(now) {
       if (stopBang) return;
       var t = Math.min(1, (now - started) / DUR);
+      lastT = t;
+      paint(t);
+      if (t < 1) requestAnimationFrame(frame);
+      else {
+        canvas.style.transition = "opacity .9s ease";
+        canvas.style.opacity = "0";
+      }
+    }
+    function paint(t) {
       var w = canvas.width;
       var h = canvas.height;
       var cx = w / 2;
@@ -426,74 +546,101 @@
       ctx.fillRect(0, 0, w, h);
       var radius = 0;
       var alpha = 0;
-      if (t < 0.34) {
-        var u = t / 0.34;
-        alpha = 0.7 + u * 0.3;
-        radius = (2.6 + u * 2.4) * dpr;
-      } else if (t < 0.62) {
-        var g = (t - 0.34) / 0.28;
+      var bang = 0;
+      if (t < 0.16) {
+        var u = t / 0.16;
+        alpha = 0.75 + u * 0.25;
+        radius = (2.4 + u * 2.2) * dpr;
+        say("In the dark, one point of light.");
+      } else if (t < 0.32) {
+        var swell = (t - 0.16) / 0.16;
         alpha = 1;
-        radius = (5.4 + g * g * 70) * dpr;
-      } else {
-        var e = (t - 0.62) / 0.38;
-        var boom = e * e;
+        radius = (5 + swell * swell * 64) * dpr;
+        say("It gathers.");
+      } else if (t < 0.48) {
+        bang = ease((t - 0.32) / 0.16);
         alpha = 1;
-        radius = (75 * dpr) + boom * Math.max(w, h) * 0.62;
+        radius = (70 * dpr) + bang * bang * Math.max(w, h) * 0.58;
+        say("The Big Bang.");
         if (!bits.length) {
-          for (var i = 0; i < 72; i++) {
+          for (var n = 0; n < 70; n++) {
             bits.push({
-              ang: Math.random() * Math.PI * 2,
-              dist: (0.2 + Math.random() * 0.8) * Math.max(w, h) * 0.55,
-              size: (1 + Math.random() * 2.4) * dpr,
-              warm: Math.random() > 0.35
+              ang: rand() * Math.PI * 2,
+              dist: (0.18 + rand() * 0.82) * Math.max(w, h) * 0.5,
+              size: (1 + rand() * 2.2) * dpr,
+              warm: rand() > 0.4
             });
           }
         }
+      } else {
+        say(t < 0.62 ? "Stars." : t < 0.74 ? "A world." : t < 0.86 ? "Life." : "A person.");
       }
-      if (radius > 0 && alpha > 0) {
-        var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(radius * 3.2, 4));
-        glow.addColorStop(0, "rgba(255,248,236," + alpha + ")");
-        glow.addColorStop(0.18, "rgba(255,196,120," + (alpha * 0.85) + ")");
-        glow.addColorStop(0.45, "rgba(255,120,60," + (alpha * 0.25) + ")");
+      if (radius > 0 && alpha > 0 && t < 0.56) {
+        var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(radius * 2.8, 8));
+        var fadeGlow = t < 0.48 ? alpha : alpha * (1 - (t - 0.48) / 0.08);
+        glow.addColorStop(0, "rgba(255,248,236," + fadeGlow + ")");
+        glow.addColorStop(0.2, "rgba(255,196,120," + (fadeGlow * 0.8) + ")");
+        glow.addColorStop(0.5, "rgba(255,110,50," + (fadeGlow * 0.22) + ")");
         glow.addColorStop(1, "rgba(5,4,10,0)");
         ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(cx, cy, Math.max(radius * 3.2, 4), 0, Math.PI * 2);
+        ctx.arc(cx, cy, Math.max(radius * 2.8, 8), 0, Math.PI * 2);
         ctx.fill();
-        if (t < 0.62) {
+        if (t < 0.32) {
           ctx.fillStyle = "rgba(255,252,245," + alpha + ")";
           ctx.beginPath();
-          ctx.arc(cx, cy, Math.max(radius * 0.55, 2 * dpr), 0, Math.PI * 2);
+          ctx.arc(cx, cy, Math.max(radius * 0.5, 2 * dpr), 0, Math.PI * 2);
           ctx.fill();
         }
       }
-      if (bits.length) {
-        var life = Math.min(1, (t - 0.62) / 0.3);
+      if (bits.length && t < 0.62) {
+        var life = Math.min(1, (t - 0.32) / 0.18);
+        var left = t < 0.48 ? 1 : 1 - (t - 0.48) / 0.14;
         bits.forEach(function (bit) {
           var x = cx + Math.cos(bit.ang) * bit.dist * life;
           var y = cy + Math.sin(bit.ang) * bit.dist * life;
-          ctx.fillStyle = bit.warm ? "rgba(255,214,150," + (1 - life) + ")" : "rgba(255,255,255," + (1 - life) + ")";
+          ctx.fillStyle = bit.warm ? "rgba(255,214,150," + left + ")" : "rgba(255,255,255," + left + ")";
           ctx.beginPath();
           ctx.arc(x, y, bit.size, 0, Math.PI * 2);
           ctx.fill();
         });
-        ctx.strokeStyle = "rgba(255,236,210," + (1 - life) * 0.8 + ")";
-        ctx.lineWidth = 2 * dpr;
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius * 1.05, 0, Math.PI * 2);
-        ctx.stroke();
       }
-      if (!revealed && t >= 0.84) {
+      var starIn = ease((t - 0.46) / 0.12);
+      if (starIn > 0) {
+        stars.forEach(function (star) {
+          ctx.fillStyle = "rgba(255,248,236," + (star.a * starIn) + ")";
+          ctx.beginPath();
+          ctx.arc(star.x * w, star.y * h, star.r * dpr, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      var worldIn = ease((t - 0.58) / 0.12);
+      if (worldIn > 0) {
+        var shrink = ease((t - 0.84) / 0.12);
+        var wr = Math.min(w, h) * (0.1 + worldIn * 0.2) * (1 - shrink * 0.7);
+        var wy = h * (0.44 - shrink * 0.32);
+        drawWorld(cx, wy, wr, 0.4 + worldIn * 0.6);
+        var grow = ease((t - 0.72) / 0.1);
+        if (grow > 0 && shrink < 0.7) {
+          drawSprout(cx, wy + wr * 0.2, grow * (1 - shrink), wr);
+        }
+      }
+      var person = ease((t - 0.84) / 0.12);
+      if (person > 0) {
+        var ground = h * 0.76;
+        ctx.strokeStyle = "rgba(246,241,232," + (person * 0.35) + ")";
+        ctx.lineWidth = 1.5 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.28, ground);
+        ctx.lineTo(w * 0.72, ground);
+        ctx.stroke();
+        drawPerson(cx, ground, Math.min(w, h) * 0.0035, person);
+      }
+      if (!revealed && t >= 0.98) {
         revealed = true;
         revealFilm();
       }
-      if (t < 1) requestAnimationFrame(frame);
-      else {
-        canvas.style.transition = "opacity .8s ease";
-        canvas.style.opacity = "0";
-      }
     }
-    if (live) live.textContent = "The opening starts in the dark, as a single point of light.";
     requestAnimationFrame(frame);
   }
 
@@ -511,8 +658,16 @@
   }
   if (video) {
     video.addEventListener("timeupdate", function () {
-      if (!bar || !video.duration) return;
-      bar.style.transform = "scaleX(" + Math.min(1, video.currentTime / video.duration) + ")";
+      if (!video.duration) return;
+      if (bar) bar.style.transform = "scaleX(" + Math.min(1, video.currentTime / video.duration) + ")";
+      if (!filmOn || !lineEl) return;
+      if (video.currentTime > video.duration - 4.5) {
+        say("Daylight.");
+        lineEl.classList.add("is-day");
+        if (origin) origin.classList.add("is-day");
+      } else if (video.currentTime > 6.5) {
+        lineEl.classList.add("is-quiet");
+      }
     });
     video.addEventListener("ended", finish);
     video.addEventListener("error", finish);
