@@ -21,7 +21,7 @@
   <link rel="preload" as="image" href="assets/img/emblem-480.webp" type="image/webp" />
   <link rel="stylesheet" href="assets/site.css?v=20261128p" />
   <link rel="stylesheet" href="assets/confirm-popup.css?v=1129cp1" />
-  <link rel="stylesheet" href="assets/studio.css?v=20261216l" />
+  <link rel="stylesheet" href="assets/studio.css?v=20261216m" />
 <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"Sarvadhara Sai Web Designing","parentOrganization":{"@type":"Organization","name":"SarvadharaSai Enterprises"},"description":"All your website needs, at one door.","url":"https://web.sarvadharasai.in/","telephone":"+91-9940299543","email":"info@sarvadharasai.in","image":"https://web.sarvadharasai.in/assets/img/og-image.png","logo":"https://web.sarvadharasai.in/logo-512.png","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"areaServed":["Chennai","Tamil Nadu","India"],"sameAs":["https://sarvadharatravels.in/"]}
   </script>
@@ -111,7 +111,7 @@
       <form class="sheet" id="studioForm">
         <h2 class="sr">Design your website</h2>
         <fieldset class="group">
-          <legend class="sr">Pages</legend>
+          <legend>Pages</legend>
           <div class="picks looks">
             <label class="look is-on"><input type="radio" name="pages" value="1" checked /><span class="win win-1" aria-hidden="true"></span><span class="sr">One page</span></label>
             <label class="look"><input type="radio" name="pages" value="2" /><span class="win win-2" aria-hidden="true"><i></i><i></i></span><span class="sr">Two pages</span></label>
@@ -119,7 +119,7 @@
           </div>
         </fieldset>
         <fieldset class="group">
-          <legend class="sr">How it moves</legend>
+          <legend>Motion</legend>
           <div class="picks looks">
             <label class="look"><input type="radio" name="motion" value="static" /><span class="mot mot-still" aria-hidden="true"></span><span class="sr">Still</span></label>
             <label class="look is-on"><input type="radio" name="motion" value="animated" checked /><span class="mot mot-rise" aria-hidden="true"></span><span class="sr">Animated</span></label>
@@ -128,9 +128,10 @@
           </div>
         </fieldset>
         <fieldset class="group">
-          <legend class="sr">Theme and colour</legend>
+          <legend>Theme</legend>
           <input type="hidden" id="theme" value="warm" />
           <div class="swatches">
+            <button type="button" class="swatch" data-theme="auto" aria-label="We'll choose the theme"><i class="swatch-auto"></i></button>
             <button type="button" class="swatch is-on" data-theme="warm" aria-label="Warm"><i style="background:#8c3a3a"></i></button>
             <button type="button" class="swatch" data-theme="clinic" aria-label="Clinic"><i style="background:#2f6f62"></i></button>
             <button type="button" class="swatch" data-theme="harbour" aria-label="Harbour"><i style="background:#1f4e79"></i></button>
@@ -140,9 +141,9 @@
           <label class="color-row"><span class="sr">Accent</span><input type="color" name="accent" id="accent" value="#8c3a3a" aria-label="Accent colour" /></label>
         </fieldset>
         <fieldset class="group">
-          <legend class="sr">Logo</legend>
+          <legend>Logo</legend>
           <div class="picks looks">
-            <label class="look is-on"><input type="radio" name="logoMode" value="draw" checked /><span class="mark" aria-hidden="true">S</span><span class="sr">Draw a mark from the business name</span></label>
+            <label class="look is-on"><input type="radio" name="logoMode" value="draw" checked /><span class="mark mark-auto" aria-hidden="true"></span><span class="sr">Let us design the logo</span></label>
             <label class="look"><input type="radio" name="logoMode" value="upload" /><span class="mark mark-up" aria-hidden="true"></span><span class="sr">I have a logo. Send the file on WhatsApp.</span></label>
           </div>
           <label class="file" id="logoFileLabel" hidden>Choose a file <input type="file" id="logoFile" accept="image/*" /></label>
@@ -152,7 +153,11 @@
           <label>Town or area <input name="area" placeholder="Chennai" /></label>
         </div>
         <fieldset class="group">
-          <legend class="sr">Words</legend>
+          <legend>Words</legend>
+          <div class="picks looks">
+            <label class="look is-on"><input type="radio" name="wordsMode" value="own" checked /><span class="mot mot-lines" aria-hidden="true"></span><span class="sr">I'll write the words</span></label>
+            <label class="look"><input type="radio" name="wordsMode" value="auto" /><span class="mark mark-auto" aria-hidden="true"></span><span class="sr">Write the words for me</span></label>
+          </div>
           <div class="stack">
             <label>Headline <input name="headline" placeholder="A calm line people remember" /></label>
             <label>About <textarea name="about" rows="2" placeholder="What you do, and who it is for."></textarea></label>
@@ -560,7 +565,7 @@
 <a class="fab" href="https://wa.me/919940299543?text=Hello%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20a%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
 
 <script src="assets/confirm-popup.js?v=1129cp1"></script>
-<script src="assets/studio.js?v=20261216l" defer></script>
+<script src="assets/studio.js?v=20261216m" defer></script>
 <script src="assets/site.js?v=20261216l" defer></script>
 <script type="module" src="assets/hero.js?v=20261216a"></script>
 </body>

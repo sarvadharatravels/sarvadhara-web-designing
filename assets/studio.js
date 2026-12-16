@@ -58,6 +58,30 @@
   function services() {
     return [val("s1"), val("s2"), val("s3")];
   }
+  function autoTheme(name) {
+    var order = ["warm", "clinic", "harbour", "royal", "night"];
+    var n = 0;
+    var s = name || "studio";
+    for (var i = 0; i < s.length; i++) n = (n + s.charCodeAt(i)) % order.length;
+    return order[n];
+  }
+  function systemCopy() {
+    var business = val("business") || "Your business";
+    var area = val("area") || "your town";
+    var pack = val("package") || "";
+    var offers = ["What we do", "Who it is for", "How to begin"];
+    if (/catalogue/i.test(pack)) offers = ["The range", "Order on WhatsApp", "Ask for a quote"];
+    else if (/e-card/i.test(pack)) offers = ["Call", "Save the card", "Share"];
+    else if (/booking|enquir/i.test(pack)) offers = ["Ask", "Book a time", "WhatsApp"];
+    else if (/wedding/i.test(pack)) offers = ["The day", "The details", "Say hello"];
+    else if (/redesign/i.test(pack)) offers = ["A clearer look", "The same business", "Go live"];
+    else if (/google|whatsapp/i.test(pack)) offers = ["Be found", "Message us", "Call"];
+    else if (/maintenance/i.test(pack)) offers = ["Keep it live", "Small edits", "Renewal"];
+    return { headline: business, about: business + " — " + area + ".", offers: offers };
+  }
+  function lineOr(typed, suggested) {
+    return (typed || "").trim() || suggested;
+  }
   function fillList(id, items, fallbacks) {
     var list = document.getElementById(id);
     if (!list) return;
@@ -85,28 +109,43 @@
 
   function render() {
     paintPicks();
-    var themeName = document.getElementById("theme") ? document.getElementById("theme").value : "warm";
-    var theme = THEMES[themeName] || THEMES.warm;
-    var accent = val("accent") || theme.accent;
+    var themePick = document.getElementById("theme") ? document.getElementById("theme").value : "warm";
     var business = val("business");
+    var themeName = themePick === "auto" ? autoTheme(business) : themePick;
+    var theme = THEMES[themeName] || THEMES.warm;
+    var accent = themePick === "auto" ? theme.accent : (val("accent") || theme.accent);
+    if (themePick === "auto") {
+      var accentEl = document.getElementById("accent");
+      if (accentEl) accentEl.value = theme.accent;
+    }
     var pages = checked("pages") || "1";
     var motion = checked("motion") || "animated";
     var pack = val("package") || "Not sure";
+    var suggested = checked("wordsMode") === "auto" ? systemCopy() : null;
     screen.style.setProperty("--pv-bg", theme.bg);
     screen.style.setProperty("--pv-ink", theme.ink);
     screen.style.setProperty("--pv-accent", accent);
     screen.style.setProperty("--pv-soft", theme.soft);
     screen.style.setProperty("--pv-muted", theme.muted);
+    screen.dataset.look = themeName;
     screen.classList.remove("is-static", "is-animated", "is-motion", "is-3d");
     screen.classList.add("is-" + motion);
+    if (screen.getAttribute("data-motion") !== motion) {
+      screen.setAttribute("data-motion", motion);
+      screen.classList.remove("is-play");
+      void screen.offsetWidth;
+      screen.classList.add("is-play");
+    }
 
+    var headline = lineOr(val("headline"), suggested ? suggested.headline : "");
+    var about = lineOr(val("about"), suggested ? suggested.about : "");
     show("pvBrand", business, "Your business");
     show("pvCardName", business, "Your business");
-    show("pvHeadline", val("headline"), "A website that feels like you");
-    show("pvAbout", val("about"), "A short line about what you do, and who it is for.");
-    show("pvStory", val("about"), "Your story sits on its own page when you choose three pages.");
+    show("pvHeadline", headline, "A website that feels like you");
+    show("pvAbout", about, "A short line about what you do, and who it is for.");
+    show("pvStory", about, "Your story sits on its own page when you choose three pages.");
     show("pvArea", val("area"), "Your town");
-    show("pvCardLine", val("headline"), "A line people remember");
+    show("pvCardLine", headline, "A line people remember");
     var phone = val("phone");
     show("pvPhone", phone, "Your phone");
     show("pvCardPhone", phone, "Your phone");
@@ -114,18 +153,24 @@
     paintLogo(document.getElementById("pvCardLogo"));
     document.getElementById("pvUrl").textContent = slug(business);
 
-    var offers = services();
-    fillList("pvOffers", offers, ["What you do", "Who it helps", "How to start"]);
-    fillList("pvOffersAbout", offers, ["What you do", "Who it helps", "How to start"]);
+    var ownOffers = services();
+    var offers = ownOffers.map(function (item, i) {
+      var typed = (item || "").trim();
+      if (typed) return typed;
+      return suggested ? suggested.offers[i] : "";
+    });
+    var offerFallbacks = suggested ? suggested.offers : ["What you do", "Who it helps", "How to start"];
+    fillList("pvOffers", offers, offerFallbacks);
+    fillList("pvOffersAbout", offers, offerFallbacks);
     var tiles = document.getElementById("pvTiles");
     tiles.innerHTML = "";
     offers.forEach(function (item, i) {
       var tile = document.createElement("div");
       tile.className = "tile";
       var b = document.createElement("b");
-      var typed = (item || "").trim();
-      b.textContent = typed || ["First offer", "Second offer", "Third offer"][i];
-      if (!typed) b.className = "is-ghost";
+      var typed = (ownOffers[i] || "").trim();
+      b.textContent = (item || "").trim() || ["First offer", "Second offer", "Third offer"][i];
+      if (!typed && !suggested) b.className = "is-ghost";
       tile.appendChild(b);
       tiles.appendChild(tile);
     });
@@ -245,9 +290,9 @@
       "Theme: " + (document.getElementById("theme").value || "warm"),
       "Accent: " + (val("accent") || ""),
       "Logo: " + logo,
-      line("Headline", val("headline")),
-      line("About", val("about")),
-      "Offerings: " + (services().filter(Boolean).join("; ") || "(still to write)"),
+      line("Headline", val("headline") || (checked("wordsMode") === "auto" ? systemCopy().headline + " (suggested)" : "")),
+      line("About", val("about") || (checked("wordsMode") === "auto" ? systemCopy().about + " (suggested)" : "")),
+      "Offerings: " + (services().filter(Boolean).join("; ") || (checked("wordsMode") === "auto" ? systemCopy().offers.join("; ") + " (suggested)" : "(still to write)")),
       "",
       "I made this sketch on web.sarvadharasai.in. Please quote before anything goes live. I know the sketch is not the finished site."
     ].join("\n");
