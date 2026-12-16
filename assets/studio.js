@@ -46,11 +46,11 @@
     return (s || "yourbusiness").slice(0, 22) + ".in";
   }
   function checked(name) {
-    var el = form.querySelector('input[name="' + name + '"]:checked');
-    return el ? el.value : "";
+    var el = form.elements.namedItem(name);
+    return el && el.value ? String(el.value) : "";
   }
   function paintPicks() {
-    form.querySelectorAll(".picks label").forEach(function (label) {
+    document.querySelectorAll(".picks label").forEach(function (label) {
       var input = label.querySelector("input");
       label.classList.toggle("is-on", !!(input && input.checked));
     });
@@ -201,6 +201,11 @@
 
   form.addEventListener("input", render);
   form.addEventListener("change", render);
+  var chooser = document.getElementById("svc");
+  if (chooser) {
+    chooser.addEventListener("input", render);
+    chooser.addEventListener("change", render);
+  }
 
   document.getElementById("logoFile").addEventListener("change", function (e) {
     var file = e.target.files && e.target.files[0];
