@@ -232,7 +232,7 @@ $('#btag').addEventListener('input',e=>{S.tag=e.target.value;render(false);clear
 
 /* ---------- steps (tabs) ---------- */
 const ORDER=['biz','tpl','style'];
-const NEXT=matchMedia('(max-width:760px)').matches?{biz:'Next: template →',tpl:'Next: style →',style:'See it in 3D →'}:{biz:'Next: pick a template →',tpl:'Next: make it yours →',style:'See it in 3D →'};
+const NEXT=matchMedia('(max-width:760px)').matches?{biz:'Next: template →',tpl:'Next: style →',style:'Preview →'}:{biz:'Next: pick a template →',tpl:'Next: make it yours →',style:'Preview →'};
 function setTab(m){
  const shell=$('#studioShell');
  shell.dataset.m=m;
@@ -264,7 +264,7 @@ function ease(){
 function fitStage(){
  const w=scene.clientWidth, h=scene.clientHeight; if(!w||!h) return;
  const narrow=w<700;
- const bw=viewMode==='phone'?310:viewMode==='desk'?1150:(narrow?1180:1440), bh=viewMode==='phone'?570:viewMode==='desk'?740:(narrow?780:860);
+ const bw=viewMode==='phone'?310:viewMode==='desk'?1150:(narrow?1100:1440), bh=viewMode==='phone'?570:viewMode==='desk'?740:(narrow?800:860);
  const s=Math.min(w/bw, h/bh);
  fit.style.transform='scale('+s.toFixed(4)+')';
  stage.classList.toggle('narrow',narrow);

@@ -248,3 +248,7 @@
  .s3foot .gold{font-size:.84rem;padding:12px 10px;flex:1}
  .s3 .tplgrid{gap:10px}
 }
+
+/* narrow screens, 3D showcase: the phone stands in front of the laptop's right corner, so both devices are fully in view at an angle */
+.s3stage.narrow[data-view="show"] .ph{left:860px;top:190px;transform:translateZ(300px) rotateY(-16deg)}
+.s3stage.narrow[data-view="show"] .lap{left:190px}

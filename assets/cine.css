@@ -230,3 +230,5 @@ body.port.endcard #stage{background:#efe5d3}
 body.port.endcard #stage #v-opening-bg{opacity:0!important}
 body.port.endcard:not(.at-panel) #shade{background:linear-gradient(to bottom,rgba(20,12,6,.78),rgba(20,12,6,.35) 9%,transparent 16%)}
 body.port.endcard:not(.at-panel) #hint{color:#5a3a1c;text-shadow:none}
+/* the sound button belongs to the opening film only */
+body.at-panel #snd{display:none!important}
