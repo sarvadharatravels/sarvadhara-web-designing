@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="assets/studio-inline.css?v=2">
 <link rel="stylesheet" href="assets/templates-fx.css?v=1">
 <link rel="stylesheet" href="assets/dashboard.css?v=4">
-<link rel="stylesheet" href="assets/templates-plus.css?v=1">
-<link rel="stylesheet" href="assets/studio3d.css?v=2">
+<link rel="stylesheet" href="assets/templates-plus.css?v=2">
+<link rel="stylesheet" href="assets/studio3d.css?v=3">
 <link rel="stylesheet" href="assets/site.css?v=1">
 <link rel="stylesheet" href="assets/cine.css?v=15">
 </head>
@@ -77,7 +77,7 @@
         <a class="dashcard" href="#contact" data-go="contact"><span class="n">03</span><b>Contact form</b><small>Complete the website requirement form with your contact details and email. Any design you chose is sent with it.</small><span class="go">Fill the form &rarr;</span></a>
       </div>
       <button type="button" class="dashskip" id="skipDash">Skip the dashboard and fill the requirement form</button>
-      <div class="dashstats"><div><b>102</b><span>Business types</span></div><div><b>16</b><span>Ready-made templates</span></div><div><b id="dashN">1,632</b><span>Ready-made designs</span></div></div>
+      <div class="dashstats"><div><b>102</b><span>Business types</span></div><div><b>19</b><span>Ready-made templates</span></div><div><b id="dashN">1,938</b><span>Ready-made designs</span></div></div>
       <button type="button" class="dashreplay" data-go="opening">&#8635; Watch the opening film again</button>
     </div>
   </section>
@@ -123,13 +123,21 @@
           </div>
           <div class="s3pane" data-pane="tpl">
             <div class="s3head"><h2>Pick a template</h2><span id="tplcount"></span></div>
-            <div class="tfilter" id="tfilter"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="fx">Futuristic &amp; AR</button><button type="button" data-f="classic">Classic</button></div>
+            <p class="s3hint2">What style do you like?</p>
+            <div class="chips tchips" id="tfilter" role="group" aria-label="Template styles"></div>
             <div class="tplgrid" id="designs"></div>
           </div>
           <div class="s3pane" data-pane="style">
             <div class="s3head"><h2>Make it yours</h2></div>
             <div class="fld"><label for="bname">Business name</label><input id="bname" type="text" maxlength="40"></div>
             <div class="fld"><label for="btag">Tagline</label><input id="btag" type="text" maxlength="70"></div>
+            <div class="s3sub">Animation</div>
+            <div class="s3motion" id="motion" role="group" aria-label="Animation">
+              <button type="button" data-mo="static"><b>Static</b><small>No movement, loads fastest</small></button>
+              <button type="button" data-mo="subtle"><b>Subtle</b><small>Gentle fades as you scroll</small></button>
+              <button type="button" data-mo="lively"><b>Lively</b><small>Moving photos, pops and glows</small></button>
+            </div>
+            <button type="button" class="s3auto" id="motionAuto" hidden>Use the template's own animation</button>
             <div class="s3sub">Colour mood <span id="moodname"></span></div>
             <div class="pal" id="pal"></div>
             <button class="s3rand" id="rand" type="button">&#10022; Surprise me with a design</button>
@@ -191,7 +199,7 @@
             </div>
             <div class="s3hint" id="s3hint">Drag to turn &middot; scroll the screens to explore</div>
             <div class="flash" id="flash">Updated &#10003;</div>
-            <div class="s3shuffle" id="s3shuffle" aria-live="polite"><i></i><span id="s3shufTxt">Shuffling 1,632 designs…</span></div>
+            <div class="s3shuffle" id="s3shuffle" aria-live="polite"><i></i><span id="s3shufTxt">Shuffling 1,938 designs…</span></div>
             <div class="s3burst" id="s3burst" aria-hidden="true"></div>
             <div class="s3reveal" id="s3reveal" role="dialog" aria-label="Your surprise design" hidden>
               <small>&#10022; Your surprise design</small>
@@ -249,9 +257,9 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/templates-fx.js?v=2"></script>
-<script src="assets/templates-plus.js?v=1"></script>
+<script src="assets/templates-plus.js?v=2"></script>
 <script src="assets/enquiry-mail.js?v=1"></script>
-<script src="assets/studio.js?v=6"></script>
+<script src="assets/studio.js?v=7"></script>
 <script>
 /* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
 (function(){})();
