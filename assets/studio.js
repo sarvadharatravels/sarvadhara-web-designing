@@ -13,6 +13,7 @@ function altPhoto(b,i){ return svcPic(b,(i||0)-1+0); }
 const picUrl=p=>(window.__picUrl&&window.__picUrl(p))||(P+p+(p.indexOf('biz/')===0?'.webp':'.jpg'));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,18)||'yourbusiness';
 const isShop=b=>b[2]==='Shops & Products'||b[2]==='Food & Grocery';
+const thumbUrl=b=>picUrl('biz/t/'+b[0]);
 const img=(p,cls)=>'<img '+(cls?'class="'+cls+'" ':'')+'src="'+picUrl(p)+'" alt="" loading="lazy" decoding="async">';
 
 function footer(b,name){
@@ -143,7 +144,10 @@ function wantHref(){
  ['#want','#want2'].forEach(q=>{const a=$(q); if(a){a.href=h; a.removeAttribute('target');}});
 }
 /* paint one screen: the template at its natural width, zoomed to fit the device screen */
+const PHONE=matchMedia('(max-width:900px)');
 function paint(scr, mob, natural){
+ if(PHONE.matches && $('#studioShell') && $('#studioShell').dataset.m!=='preview'){ scr.dataset.dirty='1'; return; }
+ scr.dataset.dirty='';
  const b=S.biz, d=TPLS[S.dz], p=PAL[S.pal], name=S.name||b[5], fx=d.k in FX;
  const keep=scr.scrollTop/(scr.scrollHeight-scr.clientHeight||1);
  scr.innerHTML='<div class="S '+d.k+(fx?' FX':'')+(mob?' m':'')+' mo-'+motionOf(d.k)+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,name)+'</div>';
@@ -159,7 +163,7 @@ function render(animate){
  paint(scr,false,1280); paint(ps,true,390);
  if(animate){ scr.scrollTop=0; ps.scrollTop=0; }
  $('#url').textContent='www.'+slug(name)+'.in';
- $('#now').innerHTML='<img src="'+picUrl(b[3])+'" alt=""><div><b>'+esc(name)+'</b><span>'+esc(b[1])+' · '+esc(d.name)+' · '+esc(p.n)+'</span></div>';
+ $('#now').innerHTML='<img src="'+thumbUrl(b)+'" alt=""><div><b>'+esc(name)+'</b><span>'+esc(b[1])+' · '+esc(d.name)+' · '+esc(p.n)+'</span></div>';
  const st=$('#s3stage'); st.style.setProperty('--glow',p.pri); st.style.setProperty('--glow2',p.pri2);
  wantHref();
  if(animate){
@@ -174,19 +178,35 @@ function fitThumbs(){
 let group='All', query='';
 function drawBiz(){
  const list=B.filter(b=>(group==='All'||b[2]===group)&&(!query||(b[1]+' '+b[5]).toLowerCase().includes(query)));
- $('#bizgrid').innerHTML=list.map(b=>'<button type="button" class="biz'+(b===S.biz?' on':'')+'" data-id="'+b[0]+'" title="'+esc(b[1])+'" aria-pressed="'+(b===S.biz)+'"><img loading="lazy" src="'+picUrl(b[3])+'" alt=""><span>'+b[4]+' '+esc(b[1])+'</span></button>').join('')||'<div class="none">No match. Try another word.</div>';
+ $('#bizgrid').innerHTML=list.map(b=>'<button type="button" class="biz'+(b===S.biz?' on':'')+'" data-id="'+b[0]+'" title="'+esc(b[1])+'" aria-pressed="'+(b===S.biz)+'"><img loading="lazy" decoding="async" src="'+thumbUrl(b)+'" alt=""><span>'+b[4]+' '+esc(b[1])+'</span></button>').join('')||'<div class="none">No match. Try another word.</div>';
  $('#bizcount').textContent=B.length+' types';
 }
 function drawChips(){ $('#chips').innerHTML=['All',...GROUPS].map(g=>'<button type="button" class="chip'+(g===group?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join(''); }
 let tplFilter2='all';
+/* template cards: each mini website is built only while its card is on screen, and cleared when far away, so phones (iPhone Safari) stay within memory */
+let miniIO=null;
+function fillMini(m){
+ if(m.firstChild) return;
+ const d=TPLS[+m.dataset.i], b=S.biz, p=PAL[S.pal], fx=d.k in FX;
+ m.innerHTML='<div class="S '+d.k+(fx?' FX':'')+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,S.name||b[5]).split(picUrl(b[3])).join(thumbUrl(b))+'</div>';
+ m.querySelectorAll('img').forEach(im=>{im.decoding='async';});
+}
+function watchMinis(){
+ if(miniIO) miniIO.disconnect();
+ const minis=document.querySelectorAll('#designs .mini');
+ if(!window.IntersectionObserver){ minis.forEach(fillMini); return; }
+ const root=document.querySelector('.s3pane[data-pane="tpl"]');
+ miniIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) fillMini(e.target); else if(PHONE.matches) e.target.innerHTML=''; }),{root:root,rootMargin:'500px 0px'});
+ minis.forEach(m=>miniIO.observe(m));
+}
 function drawDesigns(){
  const b=S.biz, name=S.name||b[5], p=PAL[S.pal];
  $('#designs').innerHTML=TPLS.map((d,i)=>{
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th"><div class="mini"><div class="S '+d.k+(fx?' FX':'')+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,name)+'</div></div><span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(d.fx?'<span class="fxb">FUTURISTIC</span>':'')+(i===S.dz?'<span class="pick">✓ Selected</span>':'')+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th"><div class="mini" data-i="'+i+'"></div><span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(d.fx?'<span class="fxb">FUTURISTIC</span>':'')+(i===S.dz?'<span class="pick">✓ Selected</span>':'')+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
  }).join('');
- $('#designs').querySelectorAll('.mini img').forEach(im=>{im.loading='lazy';});
+ watchMinis();
  const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
  fitThumbs();
 }
