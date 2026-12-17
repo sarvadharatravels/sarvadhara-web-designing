@@ -115,13 +115,17 @@ const TPLS=DESIGNS.concat([
  {k:'L9',name:'Command HUD',desc:'Futuristic control dashboard',pal:1,fx:1},
  {k:'L10',name:'Liquid Chrome',desc:'Glossy chrome · liquid light',pal:3,fx:1},
  {k:'L11',name:'Spatial Depth',desc:'Layered depth · spatial cards',pal:0,fx:1},
- {k:'L12',name:'Data Stream',desc:'Light streams · digital type',pal:4,fx:1}
+ {k:'L12',name:'Data Stream',desc:'Light streams · digital type',pal:4,fx:1},
+ {k:'L20',name:'Glass Dock',desc:'Frosted glass · floating sidebar',pal:4,fx:1},
+ {k:'L21',name:'Exploded Layers',desc:'3D layers spread as you scroll',pal:2,fx:1},
+ {k:'L22',name:'Agency Studio',desc:'Huge type · glass navbar · scroll reveals',pal:0,fx:1},
+ {k:'L23',name:'3D Carousel',desc:'A ring of photos turning in 3D',pal:5,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
 /* style tags: what each template is good for */
 const FXT=['futuristic','animated'];
-const TAGS={L1:['luxury','animated','booking'],L2:FXT,L3:['shop','bold','static'],L4:['minimal','static'],L5:FXT,L6:FXT,L7:FXT,L8:FXT,L9:FXT,L10:FXT,L11:FXT,L12:FXT,
+const TAGS={L1:['luxury','animated','booking'],L2:['animated','luxury'],L3:['shop','bold','static'],L4:['minimal','static'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L20:FXT,L21:FXT,L22:FXT,L23:FXT,
  L13:['minimal','animated'],L14:['indian','luxury','static'],L15:['bold','minimal','static'],L16:['booking','luxury','animated'],L17:['bold','animated'],L18:['minimal','static'],L19:['shop','static']};
 const CATS=[['all','All'],['animated','Animated'],['futuristic','Futuristic & 3D'],['static','Static & fast'],['minimal','Minimal'],['luxury','Luxury'],['bold','Bold & playful'],['indian','Indian heritage'],['shop','Online shop'],['booking','Bookings']];
 const CATN=Object.fromEntries(CATS);
@@ -215,7 +219,7 @@ function drawDesigns(){
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
   const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(d.fx?'<span class="fxb">FUTURISTIC</span>':'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+((TAGS[d.k]||[]).includes('futuristic')?'<span class="fxb">FUTURISTIC 3D</span>':(d.fx?'<span class="fxb anim">ANIMATED</span>':''))+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
  }).join('');
  if(!PHONE.matches) watchMinis();
  const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
@@ -445,4 +449,5 @@ function openBuy(e){
 }
 ['#want','#want2'].forEach(q=>{ const a=$(q); if(a) a.addEventListener('click', openBuy); });
 window.STUDIO={S,B,TPLS,render:(a)=>{fitStage();render(a);},redraw:()=>{drawBiz();drawDesigns();render(false);},fitThumbs,setView,startTour,stopTour,setTab};
+window.STUDIO.LAYOUT=LAYOUT; window.STUDIO.tplStyle=tplStyle; window.STUDIO.FX=FX; window.STUDIO.PAL=PAL; window.STUDIO.BIZPAL=BIZPAL;
 })();

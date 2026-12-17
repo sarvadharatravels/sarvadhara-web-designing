@@ -1,6 +1,6 @@
 /* Dhara 3D designer: choose on the left, live 3D laptop + phone preview on the right */
 .s3app{--line:rgba(217,179,106,.2);--soft:rgba(244,236,223,.6)}
-.s3{flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"tabs stage" "side stage";background:#0b0908}
+.s3:not(.floaty){flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"tabs stage" "side stage";background:#0b0908}
 
 /* ---------- step tabs ---------- */
 .s3tabs{grid-area:tabs;display:flex;gap:4px;padding:10px 12px 0;background:#100c0a;border-right:1px solid var(--line)}
@@ -97,7 +97,7 @@
 .b-r{left:980px;transform:rotateY(-90deg)}
 
 /* phone: 18px thick, standing to the right, clear of the laptop */
-.ph{position:absolute;left:1110px;top:80px;width:250px;height:520px;transform-style:preserve-3d;transform:translateZ(230px) rotateY(-20deg);transition:transform 1s cubic-bezier(.22,.61,.36,1),opacity .8s}
+.dph{position:absolute;left:1110px;top:80px;width:250px;height:520px;transform-style:preserve-3d;transform:translateZ(230px) rotateY(-20deg);transition:transform 1s cubic-bezier(.22,.61,.36,1),opacity .8s}
 .ph-face{position:absolute;inset:0;border-radius:40px;background:#050505;padding:11px;box-shadow:inset 0 0 0 2px #3a3835;transform:translateZ(9px);backface-visibility:hidden;overflow:hidden}
 .ph-back{position:absolute;inset:0;border-radius:40px;transform:rotateY(180deg) translateZ(9px);backface-visibility:hidden;background:linear-gradient(135deg,#3b3936,#1d1c1a 60%,#33312e)}
 .ph-cam{position:absolute;left:22px;top:22px;width:70px;height:70px;border-radius:20px;background:#121212;box-shadow:inset 0 0 0 2px #444}
@@ -138,9 +138,9 @@
 .lap-front{position:absolute;left:-60px;top:584px;width:1020px;height:24px;border-radius:2px 2px 18px 18px;background:linear-gradient(180deg,#e2dfda,#b9b6b1 55%,#8f8c88);box-shadow:0 26px 50px rgba(0,0,0,.55);display:none}
 .lap-front:before{content:"";position:absolute;left:50%;top:0;width:150px;height:9px;margin-left:-75px;border-radius:0 0 9px 9px;background:#a9a6a1}
 .s3stage[data-view="desk"] .lap-front{display:block}
-.s3stage[data-view="desk"] .ph{transform:translateX(300px);opacity:0;pointer-events:none}
+.s3stage[data-view="desk"] .dph{transform:translateX(300px);opacity:0;pointer-events:none}
 .s3stage[data-view="phone"] .lap{transform:translateX(-300px);opacity:0;pointer-events:none}
-.s3stage[data-view="phone"] .ph{transform:translate(-525px,70px)}
+.s3stage[data-view="phone"] .dph{transform:translate(-525px,70px)}
 .s3stage[data-view="phone"] .ph-e{display:none}
 .s3stage:not([data-view="show"]) .s3hint{display:none}
 .s3hint{display:none}
@@ -250,7 +250,7 @@
 }
 
 /* narrow screens, 3D showcase: the phone stands in front of the laptop's right corner, so both devices are fully in view at an angle */
-.s3stage.narrow[data-view="show"] .ph{left:860px;top:190px;transform:translateZ(300px) rotateY(-16deg)}
+.s3stage.narrow[data-view="show"] .dph{left:860px;top:190px;transform:translateZ(300px) rotateY(-16deg)}
 .s3stage.narrow[data-view="show"] .lap{left:190px}
 
 /* completed steps show a tick; recommended templates carry a badge */
@@ -276,9 +276,9 @@
 .s3rand small{display:block;margin-top:3px;font:500 .72rem Poppins,sans-serif;color:var(--soft,#b6a994);letter-spacing:0}
 .s3rev-row{flex-wrap:wrap}
 /* Browser view shows the site at real size: photo tilts from the Lively style stay flat here so photos never drift out of their cards */
-.s3bscreen .ph{transform:none!important}
 /* Back button beside Next */
 .s3back{flex:none;width:46px;border-radius:12px;border:1px solid rgba(217,179,106,.4);background:none;color:var(--gold2);font:600 1.1rem Poppins,sans-serif;cursor:pointer}
 .s3back:hover{background:rgba(217,179,106,.1)}
 /* phones: template cards are pictures, not live websites */
 .s3 .dz .th .tshot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.s3 .dz .th .fxb.anim{background:rgba(20,16,10,.8);color:#f3dfa8;border-color:rgba(217,179,106,.55)}

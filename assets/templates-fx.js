@@ -8,9 +8,31 @@ const T=(b)=>tag()||esc(b[6]);
 function cards(b,g,cls){ const o=b[8];
  return o.map((x,i)=>'<div class="fxcard reveal"><div class="ph">'+fill(img(svcPic(b,i)))+'<span class="ic">'+b[9][i]+'</span></div><div class="bd"><h3>'+esc(x)+'</h3><p>'+esc(x)+' at '+esc(S.name||b[5])+'.</p></div></div>').join(''); }
 
+
+
+/* glassy floating icon bar (stays in view while the page scrolls) */
+function dock(b){
+ const it=[['⌂','Home'],[b[9][0],'Services'],['▦','Gallery'],['★','Reviews'],['✆','Contact']];
+ return '<div class="fxm-dockwrap"><nav class="fxm-dock">'+it.map((x,i)=>'<span class="fxm-di'+(i===0?' on':'')+'"><i>'+x[0]+'</i><em>'+x[1]+'</em></span>').join('')+'<span class="fxm-av">'+esc((S.name||b[5]).trim().slice(0,1).toUpperCase())+'</span></nav></div>';
+}
+
+/* shared closing sections for every futuristic template: numbers, story, moving gallery, reviews, call to action */
+function more(b,name){ const o=b[8];
+ const stat=(n,suf,lbl)=>'<div class="fxm-stat reveal"><b><span class="fxm-n" style="--to:'+n+'">'+n+'</span>'+suf+'</b><small>'+lbl+'</small></div>';
+ const pics=[0,1,2,3,4,5].map(i=>'<div class="fxm-g">'+fill(img(svcPic(b,i)))+'<span>'+esc(o[i])+'</span></div>').join('');
+ const rv=[['Priya S.','Lovely experience from start to finish. Very professional.'],['Karthik R.','Quick replies on WhatsApp and great quality. Highly recommended.'],['Meena V.','Friendly people and exactly what we wanted. We will be back.']];
+ return '<section class="fxm-stats"><div class="wrap fxm-row">'+stat(49,'','★ customer rating').replace('>49<','>4.9<')+stat(1200,'+','happy customers')+stat(7,' days','open every week')+stat(15,' min','reply on WhatsApp')+'</div></section>'
+ +'<section class="sec fxm-story"><div class="wrap fxm-split"><div class="fxm-pic reveal">'+fill(img(svcPic(b,3)))+'<i class="fxm-ring"></i></div>'
+ +'<div class="fxm-txt reveal"><div class="kick">Our story</div><h2>Why people choose '+esc(name)+'</h2><p>'+esc(name)+' brings '+esc(o[0]).toLowerCase()+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+' together in one place, with honest prices and a team that cares about every detail.</p>'
+ +'<ul><li>Trusted by local families and businesses</li><li>Quick, friendly replies on WhatsApp</li><li>Clear prices, no surprises</li></ul></div></div></section>'
+ +'<section class="fxm-gal"><div class="wrap"><div class="kick">Gallery</div><h2>A look inside</h2></div><div class="fxm-track"><div class="fxm-belt">'+pics+pics+'</div></div></section>'
+ +'<section class="sec fxm-rev"><div class="wrap"><div class="kick">Reviews</div><h2>What customers say</h2><div class="fxm-cards">'+rv.map(r=>'<div class="fxm-q reveal"><div class="st">★★★★★</div><p>“'+r[1]+'”</p><b>'+r[0]+'</b></div>').join('')+'</div></div></section>'
+ +'<section class="fxm-cta"><div class="wrap fxm-ctain reveal"><div><div class="kick">'+esc(b[1])+'</div><h2>Ready when you are</h2><p>'+esc(name)+' · call or WhatsApp us, we reply quickly.</p></div><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Chat on WhatsApp</span></div></div></section>';
+}
+
 /* L5 Hologram AR: camera-viewfinder hero with AR markers */
 function L5(b,name){ const o=b[8], g=b[3];
- return '<div class="fxnav">'+nav(b,name)+'</div>'
+ return dock(b)+'<div class="fxnav">'+nav(b,name)+'</div>'
  +'<div class="hero ar"><div class="view reveal"><div class="feed">'+fill(img(g,'kb'))+'</div><div class="grid"></div>'
  +'<i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i><div class="scan"></div>'
  +'<div class="rec">● AR LIVE</div>'
@@ -20,53 +42,53 @@ function L5(b,name){ const o=b[8], g=b[3];
  +'<div class="cap"><div class="kick">Augmented reality experience · '+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">View in AR</span></div></div>'
  +'</div></div>'
  +'<section class="sec"><div class="wrap"><div class="kick">Explore</div><h2 style="margin:8px 0 24px">Point, look and choose</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
- +footer(b,name); }
+ +more(b,name)+footer(b,name); }
 
 /* L6 Neon Grid: cyber grid floor, glowing outlines */
 function L6(b,name){ const o=b[8], g=b[3];
- return '<div class="fxnav">'+nav(b,name)+'</div>'
+ return dock(b)+'<div class="fxnav">'+nav(b,name)+'</div>'
  +'<div class="hero neon"><div class="floor"></div><div class="sun"></div>'
  +'<div class="tx reveal"><div class="kick">// '+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(name)+' brings '+esc(o[0]).toLowerCase()+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">WhatsApp us</span></div></div>'
  +'<div class="pic reveal"><div class="frame">'+fill(img(g,'kb'))+'</div></div></div>'
  +'<div class="neonstrip">'+o.concat(o).map(x=>'<span>'+esc(x)+'</span>').join('<i>◆</i>')+'</div>'
  +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">What we offer</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
- +footer(b,name); }
+ +more(b,name)+footer(b,name); }
 
 /* L7 Orbit Portal: circular portal photo with orbiting rings and satellites */
 function L7(b,name){ const o=b[8], g=b[3];
- return '<div class="fxnav">'+nav(b,name)+'</div>'
+ return dock(b)+'<div class="fxnav">'+nav(b,name)+'</div>'
  +'<div class="hero orbit"><div class="tx reveal"><div class="kick">'+esc(b[1])+' · A new dimension</div><h1>'+T(b)+'</h1><p>Welcome to '+esc(name)+'. '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta"><span class="btn">'+esc(b[7])+' →</span></div></div>'
  +'<div class="portal reveal"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core">'+fill(img(g,'kb'))+'</div>'
  +'<div class="sat s1 floaty"><i>'+b[9][0]+'</i>'+esc(o[0])+'</div><div class="sat s2 floaty" style="animation-delay:-1.6s"><i>'+b[9][1]+'</i>'+esc(o[1])+'</div><div class="sat s3 floaty" style="animation-delay:-3s"><i>'+b[9][2]+'</i>'+esc(o[2])+'</div></div></div>'
  +'<section class="sec"><div class="wrap"><div class="kick">Around you</div><h2 style="margin:8px 0 24px">Everything in one orbit</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
- +footer(b,name); }
+ +more(b,name)+footer(b,name); }
 
 /* L8 Holo Panels: stacked floating glass panels in 3D perspective */
 function L8(b,name){ const o=b[8], g=b[3];
- return '<div class="fxnav">'+nav(b,name)+'</div>'
+ return dock(b)+'<div class="fxnav">'+nav(b,name)+'</div>'
  +'<div class="hero holo"><div class="tx reveal"><div class="kick">Holographic · '+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">See more</span></div></div>'
  +'<div class="deck reveal"><div class="pnl a">'+fill(img(g,'kb'))+'<span>'+esc(o[0])+'</span></div><div class="pnl bb">'+fill(img(altPhoto(b,1)))+'<span>'+esc(o[1])+'</span></div><div class="pnl c">'+fill(img(altPhoto(b,2)))+'<span>'+esc(o[2])+'</span></div><div class="glow"></div></div></div>'
  +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">Choose what you need</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
- +footer(b,name); }
+ +more(b,name)+footer(b,name); }
 
 /* L9 Command HUD: dashboard-style hero with gauges and data panels */
 function L9(b,name){ const o=b[8], g=b[3];
- return '<div class="fxnav">'+nav(b,name)+'</div>'
+ return dock(b)+'<div class="fxnav">'+nav(b,name)+'</div>'
  +'<div class="hero hud"><div class="top reveal"><div><div class="kick">▸ '+esc(b[1])+' · Online</div><h1>'+T(b)+'</h1></div><div class="cta"><span class="btn">'+esc(b[7])+'</span></div></div>'
  +'<div class="panels reveal"><div class="main">'+fill(img(g,'kb'))+'<div class="cross"></div><div class="lbl">'+esc(name)+'</div></div>'
  +'<div class="side">'+o.slice(0,4).map((x,i)=>'<div class="row"><i>'+b[9][i]+'</i><div><b>'+esc(x)+'</b><div class="bar"><u style="width:'+(92-i*13)+'%"></u></div></div></div>').join('')+'</div>'
  +'<div class="gauge"><div class="dial"><b>★ 4.9</b><span>Rating</span></div><div class="dial d2"><b>24/7</b><span>Enquiries</span></div></div></div></div>'
  +'<section class="sec"><div class="wrap"><div class="kick">Modules</div><h2 style="margin:8px 0 24px">All services</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
- +footer(b,name); }
+ +more(b,name)+footer(b,name); }
 
 /* L10 Liquid Chrome: glossy metallic curves, iridescent light */
 function L10(b,name){ const o=b[8], g=b[3];
- return '<div class="fxnav">'+nav(b,name)+'</div>'
+ return dock(b)+'<div class="fxnav">'+nav(b,name)+'</div>'
  +'<div class="hero chrome"><div class="blob b1"></div><div class="blob b2"></div>'
  +'<div class="tx reveal"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Contact</span></div></div>'
  +'<div class="lens reveal"><div class="l l1">'+fill(img(g,'kb'))+'</div><div class="l l2 floaty">'+fill(img(altPhoto(b,1)))+'</div></div></div>'
  +'<section class="sec"><div class="wrap"><div class="kick">Highlights</div><h2 style="margin:8px 0 24px">Made to shine</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
- +footer(b,name); }
+ +more(b,name)+footer(b,name); }
 
 /* L11 Spatial Depth: full photo with layered depth cards and parallax */
 function L11(b,name){ const o=b[8], g=b[3];
@@ -75,17 +97,65 @@ function L11(b,name){ const o=b[8], g=b[3];
  +'<div class="tx reveal"><div class="kick">Spatial · '+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(name)+'</p><span class="btn">'+esc(b[7])+'</span></div>'
  +'<div class="layers reveal">'+o.slice(0,3).map((x,i)=>'<div class="lay l'+(i+1)+' floaty" style="animation-delay:-'+(i*1.4)+'s"><div class="im">'+fill(img(i?altPhoto(b,i):g))+'</div><b>'+b[9][i]+' '+esc(x)+'</b></div>').join('')+'</div></div>'
  +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">Explore '+esc(name)+'</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
- +footer(b,name); }
+ +more(b,name)+footer(b,name); }
 
 /* L12 Data Stream: vertical light streams, split type, mosaic tiles */
 function L12(b,name){ const o=b[8], g=b[3];
  const t=T(b), w=t.split(' '); const half=Math.ceil(w.length/2);
- return '<div class="fxnav">'+nav(b,name)+'</div>'
+ return dock(b)+'<div class="fxnav">'+nav(b,name)+'</div>'
  +'<div class="hero stream"><div class="lines">'+Array.from({length:14},(_,i)=>'<i style="left:'+(i*7+2)+'%;animation-delay:-'+(i*0.37).toFixed(2)+'s"></i>').join('')+'</div>'
  +'<div class="tx reveal"><div class="kick">'+esc(b[1])+' // digital</div><h1><span>'+w.slice(0,half).join(' ')+'</span><span class="o">'+w.slice(half).join(' ')+'</span></h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span></div></div>'
  +'<div class="mosaic reveal"><div class="m m1">'+fill(img(g,'kb'))+'</div><div class="m m2">'+fill(img(altPhoto(b,1)))+'</div><div class="m m3">'+fill(img(altPhoto(b,3)))+'</div><div class="m m4"><b>'+b[9][0]+'</b>'+esc(o[0])+'</div></div></div>'
  +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">What we do</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
- +footer(b,name); }
+ +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12};
+/* ===== L20 Glass Dock: frosted-glass app-style site with a floating glass sidebar ===== */
+function L20(b,name){ const o=b[8], g=b[3];
+ const items=[['⌂','Home'],[b[9][0],'Services'],['▦','Gallery'],['★','Reviews'],['✆','Contact']];
+ return '<div class="gd-bg">'+fill(img(g))+'</div>'
+ +'<div class="gd"><aside class="gd-side"><div class="gd-logo">'+esc(name.trim().slice(0,1).toUpperCase())+'</div>'
+ +items.map((x,i)=>'<span class="gd-it'+(i===0?' on':'')+'"><i>'+x[0]+'</i><em>'+x[1]+'</em></span>').join('')
+ +'<span class="gd-book">'+esc(b[7])+'</span></aside>'
+ +'<div class="gd-main"><header class="gd-top"><b>'+esc(name)+'</b><span class="gd-pill">● Open today</span></header>'
+ +'<div class="gd-hero glass reveal"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">WhatsApp us</span></div>'
+ +'<div class="gd-chips"><span class="glass">★ 4.9 rating</span><span class="glass">⚡ Replies in 15 min</span><span class="glass">✓ Trusted locally</span></div></div>'
+ +'<div class="gd-tiles">'+o.map((x,i)=>'<div class="gd-tile reveal">'+fill(img(svcPic(b,i)))+'<div class="glass"><i>'+b[9][i]+'</i><b>'+esc(x)+'</b><small>Enquire →</small></div></div>').join('')+'</div>'
+ +'</div></div>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L21 Exploded Layers: photo layers in 3D that spread apart as you scroll ===== */
+function L21(b,name){ const o=b[8], g=b[3];
+ const ls=[g,svcPic(b,0),svcPic(b,1),svcPic(b,2)];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero ex"><div class="ex-txt reveal"><div class="kick">'+esc(b[1])+' · built in layers</div><h1>'+T(b)+'</h1><p>Every part of '+esc(name)+', one layer at a time: '+esc(o[0]).toLowerCase()+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Explore</span></div></div>'
+ +'<div class="ex-stage"><div class="ex-stack">'+ls.map((p,i)=>'<div class="ex-l ex-l'+i+'">'+fill(img(p))+'<span>0'+(i+1)+' · '+esc(i?o[i-1]:name)+'</span></div>').join('')+'</div><div class="ex-shadow"></div><div class="ex-cap">Exploded view</div></div></div>'
+ +'<section class="sec ex-list"><div class="wrap"><div class="kick">Layer by layer</div><h2>Everything you get</h2><div class="ex-rows">'
+ +o.map((x,i)=>'<div class="ex-row reveal"><b>0'+(i+1)+'</b><div><h3>'+b[9][i]+' '+esc(x)+'</h3><p>'+esc(x)+' at '+esc(name)+', planned with care and delivered on time.</p></div><div class="ex-th">'+fill(img(svcPic(b,i)))+'</div></div>').join('')
+ +'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L22 Agency Studio: huge type, a glassy pill navbar, scrolling headline and scroll-revealed work ===== */
+function L22(b,name){ const o=b[8], g=b[3];
+ const w=name.trim().split(/\s+/); const last=w.pop(); const first=w.join(' ')||last;
+ return '<div class="ag-navwrap"><nav class="ag-nav"><b>'+esc(name)+'</b><span>Home</span><span>Services</span><span>Work</span><span>Contact</span><i class="btn">'+esc(b[7])+'</i></nav></div>'
+ +'<div class="hero ag"><div class="kick">'+esc(b[1])+' — since day one</div>'
+ +'<h1 class="ag-big"><span>'+esc(first)+'</span><span class="ag-pic">'+fill(img(g))+'</span><br><span class="ag-out">'+esc(w.length?last:'& co.')+'</span> <span>✦</span></h1>'
+ +'<div class="ag-sub"><p>'+T(b)+'. '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more, done beautifully.</p><span class="ag-scroll">Scroll ↓</span></div></div>'
+ +'<div class="ag-marq"><div>'+[0,1].map(()=>o.map(x=>'<span>'+esc(x)+'</span><i>✦</i>').join('')).join('')+'</div></div>'
+ +'<section class="sec ag-work"><div class="wrap"><div class="kick">Selected work</div><h2>What we are known for</h2>'
+ +o.slice(0,4).map((x,i)=>'<div class="ag-item'+(i%2?' r':'')+'"><div class="ag-ph">'+fill(img(svcPic(b,i)))+'</div><div class="ag-t reveal"><small>0'+(i+1)+' / 04</small><h3>'+esc(x)+'</h3><p>'+esc(x)+' at '+esc(name)+': thoughtful, quick and made for you.</p><span class="btn o">Enquire →</span></div></div>').join('')
+ +'</div></section>'
+ +'<section class="sec ag-list"><div class="wrap"><div class="kick">Services</div>'+o.map((x,i)=>'<div class="ag-li"><span>0'+(i+1)+'</span><b>'+esc(x)+'</b><i>→</i></div>').join('')+'</div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L23 3D Carousel: a ring of photos turning in 3D ===== */
+function L23(b,name){ const o=b[8], g=b[3];
+ const ph=[g].concat([0,1,2,3,4,5].map(i=>svcPic(b,i))).concat([svcPic(b,0)]);
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero cr"><div class="cr-txt reveal"><div class="kick">'+esc(b[1])+' · in 3D</div><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">See all</span></div></div>'
+ +'<div class="cr-stage"><div class="cr-ring">'+ph.map((p,i)=>'<div class="cr-it" style="--i:'+i+'">'+fill(img(p))+'<span>'+esc(i===0?name:o[(i-1)%6])+'</span></div>').join('')+'</div><div class="cr-floor"></div></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">Spin through what we offer</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23};
 };
