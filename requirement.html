@@ -459,7 +459,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </form>
 </main>
 
-<script src="assets/enquiry-mail.js?v=2"></script>
+<script src="assets/enquiry-mail.js?v=3"></script>
 <script>
 (function(){
   var KEY='sswd-requirement-v1';
@@ -527,9 +527,9 @@ button.gold:disabled{opacity:.65;cursor:wait}
 
   /* a compact brief so the website can be built straight from this email (by our team or an AI builder) */
   function brief(){
-    if(!DESIGN||!DESIGN.design) return '\n*BUILD BRIEF*\nNo template chosen. Suggest a template from the answers below.\n';
+    if(!DESIGN||!DESIGN.design) return '\n*DESIGN SUMMARY*\nNo template chosen. Our team will suggest one from the answers below.\n';
     var D=DESIGN, link='https://web.sarvadharasai.in/?'+(D.bid?'biz='+encodeURIComponent(D.bid)+'&':'')+((D.dz!==''&&D.dz!=null)?'design='+D.dz+'&':(D.tpl!=null?'design='+D.tpl+'&':''))+(D.pal!==''&&D.pal!=null?'pal='+D.pal+'&':'')+(D.mo?'mo='+D.mo:'')+'#studio';
-    return ['', '*BUILD BRIEF (for our designer or an AI builder)*',
+    return ['', '*DESIGN SUMMARY (for our design team)*',
       'Build a responsive, mobile-first website for this customer in the chosen template\'s layout, using their answers below for all text, services, contact details and photos.',
       'Template: '+D.design+(D.tk?' (key '+D.tk+')':''),
       'Business type: '+(D.biz||'-')+(D.bid?' (id '+D.bid+')':''),

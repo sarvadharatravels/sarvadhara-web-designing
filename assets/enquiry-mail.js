@@ -41,10 +41,13 @@
       _template: 'box',
       _replyto: fields.email || ''
     };
-    if(fields.email) payload._autoresponse = customerCopy(fields);
+    /* FormSubmit does not allow _autoresponse on forms sent from a page script, so the customer
+       is copied in (_cc) instead; the email opens with a thank-you note and their number. */
+    if(fields.email && fields.email.toLowerCase() !== INBOX) payload._cc = fields.email;
     ['reference', 'name', 'phone', 'email', 'product', 'message'].forEach(function(k){
       if(fields[k]) payload[k] = String(fields[k]);
     });
+    if(fields.email && payload.message) payload.message = customerCopy(fields) + '\n\n----------------------------------------\nYOUR REQUEST\n\n' + payload.message;
     var extra = fields.extra || {};
     Object.keys(extra).forEach(function(k){
       if(extra[k]) payload[k] = String(extra[k]);
@@ -76,7 +79,7 @@
    + 'background:radial-gradient(ellipse at 50% 0%,rgba(217,179,106,.22),transparent 60%),linear-gradient(160deg,#211910,#0e0a07);border:1px solid rgba(217,179,106,.55);box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(217,179,106,.18);animation:sswPop .55s cubic-bezier(.2,1.4,.4,1)}'
    + '#sswAck .tick{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f3dfa8,#d9b36a);box-shadow:0 0 0 8px rgba(217,179,106,.15),0 0 40px rgba(217,179,106,.45)}'
    + '#sswAck .tick svg{width:38px;height:38px}#sswAck .tick path{stroke:#1a130b;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:sswDraw .6s .25s ease forwards}'
-   + '#sswAck.fail .tick{background:linear-gradient(135deg,#f3c9a8,#c9784a)}'
+   + '#sswAck.fail .tick{background:linear-gradient(135deg,#f3c9a8,#c9784a)}#sswAck.fail .tick path{stroke-dasharray:none;stroke-dashoffset:0;animation:none}'
    + '#sswAck h2{margin:0 0 6px;font:500 1.6rem/1.2 Playfair,Georgia,serif;color:#fff}'
    + '#sswAck p{margin:0 0 12px;font-size:.92rem;line-height:1.55;color:#d9cdb8}'
    + '#sswAck .ref{margin:14px 0;padding:12px;border-radius:14px;background:rgba(0,0,0,.35);border:1px dashed rgba(217,179,106,.6)}'
@@ -101,7 +104,7 @@
       ? 'Thank you! Your ' + esc(o.service || 'request') + ' has been submitted successfully. One of our team at Sarvadhara Sai will be in touch with you soon.'
         + (o.email ? ' A confirmation has been sent to <b>' + esc(o.email) + '</b>.' : '')
       : 'We could not send your request from this page. Please email it to us and quote this number, and we will take it from there.';
-    w.innerHTML = '<div class="bx"><div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (o.ok ? 'M5 12.5l4.2 4.2L19 7' : 'M12 6v8M12 18h.01') + '"/></svg></div>'
+    w.innerHTML = '<div class="bx"><div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (o.ok ? 'M5 12.5l4.2 4.2L19 7' : 'M12 6v7M12 17.5v.5') + '"/></svg></div>'
       + '<h2 id="sswAckT">' + (o.ok ? 'Request received' : 'Almost there') + '</h2>'
       + '<p>' + lead + '</p>'
       + '<div class="ref"><small>Your acknowledgement number</small><b>' + esc(o.reference) + '</b></div>'
