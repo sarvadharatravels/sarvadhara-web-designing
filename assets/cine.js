@@ -98,7 +98,7 @@ function fitFilms(){
     const t=o.currentTime||0, wasPlaying=!o.paused && !o.ended, wasEnded=o.ended;
     o.dataset.port=port?'1':'0';
     o.poster='assets/film/'+(port?'opening-portrait-first.jpg':'opening-first.jpg');
-    o.src='assets/film/'+(port?'opening-portrait.mp4':'opening.mp4')+'?v=4';
+    o.src='assets/film/'+(port?'opening-portrait.mp4':'opening.mp4')+'?v=5';
     o.addEventListener('loadedmetadata',function f(){ o.removeEventListener('loadedmetadata',f); try{ o.currentTime=wasEnded?Math.max(0,o.duration-0.05):t; }catch(e){} if(wasPlaying) o.play().catch(()=>{ o.muted=true; o.play().catch(()=>{}); }); });
   }
   const ar=innerWidth/innerHeight;
