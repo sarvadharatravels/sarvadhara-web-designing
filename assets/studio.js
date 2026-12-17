@@ -232,7 +232,7 @@ $('#s3next').addEventListener('click',()=>{
 
 /* ---------- 3D stage ---------- */
 const stage=$('#s3stage'), scene=$('#s3scene'), fit=$('#s3fit'), rig=$('#s3rig');
-const VIEWS={show:{rx:15,ry:-20},desk:{rx:0,ry:0},phone:{rx:0,ry:0}};
+const VIEWS={show:{rx:14,ry:-24},desk:{rx:0,ry:0},phone:{rx:0,ry:0}};
 let rx=VIEWS.show.rx, ry=VIEWS.show.ry, trx=rx, try_=ry, anim=0;
 function applyRig(){ rig.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)'; }
 function ease(){
@@ -244,7 +244,7 @@ function ease(){
 function fitStage(){
  const w=scene.clientWidth, h=scene.clientHeight; if(!w||!h) return;
  const narrow=w<700;
- const bw=viewMode==='phone'?310:viewMode==='desk'?1150:(narrow?1120:1360), bh=viewMode==='phone'?570:viewMode==='desk'?740:(narrow?760:820);
+ const bw=viewMode==='phone'?310:viewMode==='desk'?1150:(narrow?1180:1440), bh=viewMode==='phone'?570:viewMode==='desk'?740:(narrow?780:860);
  const s=Math.min(w/bw, h/bh);
  fit.style.transform='scale('+s.toFixed(4)+')';
  stage.classList.toggle('narrow',narrow);
@@ -270,7 +270,7 @@ scene.addEventListener('pointermove',e=>{
  try_=Math.max(-55,Math.min(55,sry+dx*0.25)); trx=Math.max(-8,Math.min(28,srx-dy*0.18)); ease();
  $('#s3hint').classList.add('gone');
 });
-const endDrag=()=>{ if(!dragging) return; dragging=false; scene.classList.remove('grab'); };
+const endDrag=()=>{ if(!dragging) return; dragging=false; scene.classList.remove('grab'); idlePause=performance.now()+6000; };
 scene.addEventListener('pointerup',endDrag); scene.addEventListener('pointercancel',endDrag);
 /* gentle parallax when the mouse moves over the stage */
 scene.addEventListener('mousemove',e=>{
@@ -298,6 +298,21 @@ function startTour(){
 function stopTour(){ if(!tourOn) return; tourOn=false; cancelAnimationFrame(tourRAF); const btn=$('#s3tour'); btn.classList.remove('on'); btn.setAttribute('aria-pressed','false'); btn.innerHTML='&#9654; Tour the site'; }
 $('#s3tour').addEventListener('click',()=>tourOn?stopTour():startTour());
 
+
+/* gentle turntable while idle in the 3D showcase, and a fly-in the first time it appears */
+let idleT0=performance.now(), idleRAF=0, idlePause=0;
+function idle(now){
+ idleRAF=requestAnimationFrame(idle);
+ if(viewMode!=='show'||dragging||tourOn||shuffling||now<idlePause||document.hidden||!scene.clientWidth) return;
+ const t=(now-idleT0)/1000;
+ try_=VIEWS.show.ry+Math.sin(t*0.22)*14; trx=VIEWS.show.rx+Math.sin(t*0.17)*3.5;
+ rx+=(trx-rx)*0.04; ry+=(try_-ry)*0.04; applyRig();
+}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches) idleRAF=requestAnimationFrame(idle);
+['pointerdown','wheel','touchstart'].forEach(ev=>scene.addEventListener(ev,()=>{idlePause=performance.now()+6000;},{passive:true}));
+let flown=false;
+function flyIn(){ if(flown||viewMode!=='show'||!scene.clientWidth) return; flown=true; rx=38; ry=-70; applyRig(); idlePause=performance.now()+1600; trx=VIEWS.show.rx; try_=VIEWS.show.ry; ease(); }
+if(window.IntersectionObserver) new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)) flyIn(); }).observe(scene); else flyIn();
 
 /* ---------- surprise me: shuffle through designs while the devices spin, then reveal ---------- */
 let shuffling=false;

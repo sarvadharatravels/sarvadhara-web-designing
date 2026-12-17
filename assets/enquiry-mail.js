@@ -52,11 +52,13 @@
     Object.keys(extra).forEach(function(k){
       if(extra[k]) payload[k] = String(extra[k]);
     });
+    window.__sswLastError = 'network: could not reach the mail service';
     return fetch('https://formsubmit.co/ajax/' + INBOX, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function(r){
+      window.__sswLastError = '';
       return r.text().then(function(t){
         var j = {};
         try { j = JSON.parse(t); } catch(e) {}
@@ -64,6 +66,7 @@
         var success = j && (j.success === true || j.success === 'true');
         var activation = /activat/i.test(String(message));
         if(!r.ok || !success || activation){
+          window.__sswLastError = (r.status ? 'HTTP ' + r.status + ' ' : '') + (message || 'no reply');
           var err = new Error(message || 'send failed');
           err.activation = activation;
           throw err;
@@ -110,7 +113,8 @@
       + '<div class="ref"><small>Your acknowledgement number</small><b>' + esc(o.reference) + '</b></div>'
       + '<p>For anything in future, write to <a class="em" href="mailto:' + INBOX + '">' + INBOX + '</a> and quote this number.</p>'
       + '<div class="row"><button type="button" class="cp">Copy number</button>'
-      + (o.ok ? '<button type="button" class="ok">Done</button>' : '<a class="ok" href="' + esc(o.mailHref || ('mailto:' + INBOX)) + '">Email us</a>') + '</div></div>';
+      + (o.ok ? '<button type="button" class="ok">Done</button>' : '<a class="ok" href="' + esc(o.mailHref || ('mailto:' + INBOX)) + '">Email us</a>') + '</div>'
+      + (o.ok || !window.__sswLastError ? '' : '<small class="why" style="display:block;margin-top:12px;font-size:.7rem;opacity:.55">Reason: ' + esc(window.__sswLastError) + '</small>') + '</div>';
     document.body.appendChild(w);
     var bx = w.querySelector('.bx');
     if(o.ok) for(var i = 0; i < 18; i++){ var s = document.createElement('i'); s.className = 'spark'; var a = Math.random() * 6.28, d = 60 + Math.random() * 70;

@@ -105,6 +105,15 @@ button.gold:disabled{opacity:.65;cursor:wait}
 .chosen-none{margin:0;color:var(--muted);font-size:.9rem}
 @media (max-width:640px){.chosen{align-items:flex-start;gap:12px}.chosen-prev{width:104px;height:72px}}
 #ackWrite a{color:var(--gold2)}
+
+details.more{margin:22px 0;border:1px solid rgba(217,179,106,.45);border-radius:18px;background:rgba(217,179,106,.05)}
+details.more>summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;position:relative}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary b{display:block;font-size:1.02rem;color:#d9b36a}
+details.more>summary small{display:block;margin-top:4px;opacity:.75;line-height:1.5}
+details.more>summary:after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(217,179,106,.6);color:#d9b36a;font-size:1.2rem;transition:transform .3s}
+details.more[open]>summary:after{transform:translateY(-50%) rotate(45deg)}
+details.more>fieldset{margin:0 14px 14px}
 </style>
 </head>
 <body>
@@ -136,23 +145,13 @@ button.gold:disabled{opacity:.65;cursor:wait}
   <form id="reqForm" novalidate autocomplete="on">
 
   <fieldset data-sec="1. Your business">
-    <legend><span>01</span>Your business</legend>
-    <p class="note">Use the exact name and wording you want on the website.</p>
+    <legend><span>01</span>About you</legend>
+    <p class="note">Just the basics. It takes about a minute.</p>
     <div class="grid">
       <div class="full"><label class="f req" for="biz">Business name</label><input type="text" id="biz" name="biz" required></div>
-      <div class="full"><label class="f" for="tagline">Tagline / one-line description</label><input type="text" id="tagline" name="tagline"></div>
-      <div><label class="f req" for="person">Contact person / owner</label><input type="text" id="person" name="person" required></div>
-      <div><label class="f" for="desig">Designation</label><input type="text" id="desig" name="desig"></div>
-      <div><label class="f req" for="phone">Your phone / WhatsApp (for this project)</label><input type="tel" id="phone" name="phone" inputmode="tel" required></div>
-      <div><label class="f req" for="email">Your email (for this project)</label><input type="email" id="email" name="email" inputmode="email" required autocomplete="email"></div>
-      <div><label class="f" for="year">Year established</label><input type="text" id="year" name="year" inputmode="numeric"></div>
-      <div><label class="f" for="gstin">GSTIN (optional)</label><input type="text" id="gstin" name="gstin"></div>
-      <div class="full"><label class="f" for="existing">Existing website (if any)</label><input type="text" id="existing" name="existing" placeholder="https://"></div>
-      <div class="full"><label class="f" for="areas">Areas you serve</label><input type="text" id="areas" name="areas" placeholder="e.g. Chennai, Tambaram, all over Tamil Nadu"></div>
-      <div class="full"><label class="f">Domain name</label>
-        <div class="opts"><label class="opt"><input type="radio" name="domain" value="I already have a domain">I already have a domain</label><label class="opt"><input type="radio" name="domain" value="Please register a domain for me">Please register a domain for me</label><label class="opt"><input type="radio" name="domain" value="Not sure, please advise">Not sure, please advise</label></div>
-      </div>
-      <div class="full"><label class="f" for="domainName">Domain name you have, or would like</label><input type="text" id="domainName" name="domainName" placeholder="e.g. yourbusiness.in"></div>
+      <div><label class="f req" for="person">Your name</label><input type="text" id="person" name="person" required></div>
+      <div><label class="f req" for="phone">Mobile / WhatsApp</label><input type="tel" id="phone" name="phone" inputmode="tel" required></div>
+      <div><label class="f req" for="email">Email</label><input type="email" id="email" name="email" inputmode="email" required autocomplete="email"></div>
     </div>
   </fieldset>
 
@@ -170,25 +169,47 @@ button.gold:disabled{opacity:.65;cursor:wait}
 
   <fieldset data-sec="Goals, budget &amp; timeline">
     <legend><span>03</span>Goals, budget &amp; timeline</legend>
-    <p class="note">This helps us plan the right website for you and give an accurate quote.</p>
     <div class="grid">
       <div class="full"><label class="f">What should the website do for you? (tick all that apply)</label>
         <div class="opts"><label class="opt"><input type="checkbox" name="goal" value="Get more calls and WhatsApp enquiries">Get more calls and WhatsApp enquiries</label><label class="opt"><input type="checkbox" name="goal" value="Take bookings or appointments">Take bookings or appointments</label><label class="opt"><input type="checkbox" name="goal" value="Sell products online">Sell products online</label><label class="opt"><input type="checkbox" name="goal" value="Show our work / portfolio">Show our work / portfolio</label><label class="opt"><input type="checkbox" name="goal" value="Build trust and our brand">Build trust and our brand</label><label class="opt"><input type="checkbox" name="goal" value="Share information and updates">Share information and updates</label></div></div>
+      <div><label class="f" for="budget">Your budget</label><select id="budget" name="budget"><option value="">Not decided yet</option><option>Under ₹10,000</option><option>₹10,000 to ₹25,000</option><option>₹25,000 to ₹50,000</option><option>₹50,000 to ₹1,00,000</option><option>Above ₹1,00,000</option></select></div>
+      <div><label class="f" for="launch">When do you want it live?</label><input type="date" id="launch" name="launch"></div>
+      <div class="full"><label class="f" for="else">Tell us about your business and what you want (optional)</label><textarea id="else" name="else" rows="3" placeholder="What you do, offers to highlight, anything you have in mind"></textarea></div>
+    </div>
+  </fieldset>
+
+  <details class="more" id="moreDetails">
+    <summary><b>Add more details now</b><small>Optional. Pages, logo, photos, colours, address, social links and more. Skip this and we will collect them on a quick call.</small></summary>
+  <fieldset data-sec="1. More about your business">
+    <legend><span>A</span>More about your business</legend>
+    <div class="grid">
+      <div class="full"><label class="f" for="tagline">Tagline / one-line description</label><input type="text" id="tagline" name="tagline"></div>
+      <div><label class="f" for="desig">Designation</label><input type="text" id="desig" name="desig"></div>
+      <div><label class="f" for="year">Year established</label><input type="text" id="year" name="year" inputmode="numeric"></div>
+      <div><label class="f" for="gstin">GSTIN (optional)</label><input type="text" id="gstin" name="gstin"></div>
+      <div class="full"><label class="f" for="existing">Existing website (if any)</label><input type="text" id="existing" name="existing" placeholder="https://"></div>
+      <div class="full"><label class="f" for="areas">Areas you serve</label><input type="text" id="areas" name="areas" placeholder="e.g. Chennai, Tambaram, all over Tamil Nadu"></div>
+      <div class="full"><label class="f">Domain name</label>
+        <div class="opts"><label class="opt"><input type="radio" name="domain" value="I already have a domain">I already have a domain</label><label class="opt"><input type="radio" name="domain" value="Please register a domain for me">Please register a domain for me</label><label class="opt"><input type="radio" name="domain" value="Not sure, please advise">Not sure, please advise</label></div>
+      </div>
+      <div class="full"><label class="f" for="domainName">Domain name you have, or would like</label><input type="text" id="domainName" name="domainName" placeholder="e.g. yourbusiness.in"></div>
+    </div>
+  </fieldset>
+  <fieldset data-sec="Your customers & content">
+    <legend><span>B</span>Your customers &amp; content</legend>
+    <div class="grid">
       <div class="full"><label class="f" for="audience">Who are your customers?</label><textarea id="audience" name="audience" rows="2" placeholder="e.g. families in Chennai, college students, small businesses, tourists"></textarea></div>
       <div class="full"><label class="f" for="likes">Websites you like (1 to 3 links) and what you like about them</label><textarea id="likes" name="likes" rows="2" placeholder="https://... clean look, big photos"></textarea></div>
       <div class="full"><label class="f" for="keywords">Words your customers search on Google</label><input type="text" id="keywords" name="keywords" placeholder="e.g. best bakery in Tambaram, birthday cakes near me"></div>
       <div class="full"><label class="f">Website text</label>
         <div class="opts"><label class="opt"><input type="radio" name="content" value="I will send all the text">I will send all the text</label><label class="opt"><input type="radio" name="content" value="Please write the text for me (I will approve)">Please write it for me (I will approve)</label><label class="opt"><input type="radio" name="content" value="A mix of both">A mix of both</label></div></div>
-      <div><label class="f" for="budget">Your budget</label><select id="budget" name="budget"><option value="">Not decided yet</option><option>Under ₹10,000</option><option>₹10,000 to ₹25,000</option><option>₹25,000 to ₹50,000</option><option>₹50,000 to ₹1,00,000</option><option>Above ₹1,00,000</option></select></div>
-      <div><label class="f" for="launch">When do you want it live?</label><input type="date" id="launch" name="launch"></div>
       <div><label class="f">Best way to reach you</label>
         <div class="opts"><label class="opt"><input type="radio" name="reach" value="Phone call">Phone call</label><label class="opt"><input type="radio" name="reach" value="WhatsApp">WhatsApp</label><label class="opt"><input type="radio" name="reach" value="Email">Email</label></div></div>
       <div><label class="f" for="bestTime">Best time to contact you</label><input type="text" id="bestTime" name="bestTime" placeholder="e.g. weekdays after 6 pm"></div>
     </div>
   </fieldset>
-
   <fieldset data-sec="3. Pages">
-    <legend><span>04</span>Pages</legend>
+    <legend><span>C</span>Pages</legend>
     <p class="note">Number of pages required</p>
     <div class="opts" id="numPages">
       <label class="opt"><input type="radio" name="numPages" value="1">1</label>
@@ -215,7 +236,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset class="hide" data-sec="4. Other services required">
-    <legend><span>05</span>Other services required</legend>
+    <legend><span>D</span>Other services required</legend>
     <p class="note">Tick any other digital services you would like along with your website.</p>
     <p class="sub">A. Brand &amp; Design</p>
     <div class="opts">
@@ -268,7 +289,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset data-sec="4. Online payment on your website">
-    <legend><span>06</span>Online payment on your website</legend>
+    <legend><span>E</span>Online payment on your website</legend>
     <p class="note">Only if you want customers to pay online on your website.</p>
     <label class="f">Do you want online payment on your website?</label>
     <div class="opts">
@@ -292,26 +313,26 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset data-sec="5. About Us">
-    <legend><span>07</span>About Us</legend>
+    <legend><span>F</span>About Us</legend>
     <p class="note">Write the About Us text as it should appear on the website. We can tidy the wording if you wish.</p>
     <textarea id="about" name="about" aria-label="About Us text"></textarea>
   </fieldset>
 
   <fieldset data-sec="6. Services / products">
-    <legend><span>08</span>Services / products</legend>
+    <legend><span>G</span>Services / products</legend>
     <p class="note">List each service or product with a short description.</p>
     <div class="svcrows" id="svcRows"></div>
     <p><button type="button" class="small-add" id="addSvc">+ Add another</button></p>
   </fieldset>
 
   <fieldset data-sec="7. Business hours">
-    <legend><span>09</span>Business hours</legend>
+    <legend><span>H</span>Business hours</legend>
     <p class="note">Opening and closing times. Tick Closed if you are not open that day.</p>
     <table class="hrs"><thead><tr><th>Day</th><th>Opens</th><th>Closes</th><th>Notes</th><th>Closed</th></tr></thead><tbody id="hrsBody"></tbody></table>
   </fieldset>
 
   <fieldset data-sec="8. Address & map">
-    <legend><span>10</span>Address &amp; map</legend>
+    <legend><span>I</span>Address &amp; map</legend>
     <p class="note">Shown on the Contact page and in the footer.</p>
     <div class="grid">
       <div class="full"><label class="f" for="address">Full address</label><textarea id="address" name="address" style="min-height:72px"></textarea></div>
@@ -321,7 +342,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset data-sec="9. Contact details to show on the website">
-    <legend><span>11</span>Contact details to show on the website</legend>
+    <legend><span>J</span>Contact details to show on the website</legend>
     <p class="note">These appear on the site. They can be different from your project contact above.</p>
     <div class="grid">
       <div><label class="f" for="showPhone">Phone</label><input type="tel" id="showPhone" name="showPhone" inputmode="tel"></div>
@@ -332,7 +353,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset data-sec="10. Social media links">
-    <legend><span>12</span>Social media links</legend>
+    <legend><span>K</span>Social media links</legend>
     <p class="note">Paste the full profile link. Leave blank if you do not use that network.</p>
     <div class="grid">
       <div><label class="f" for="fb">Facebook</label><input type="url" id="fb" name="fb" inputmode="url"></div>
@@ -344,7 +365,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset data-sec="11. Preferred language(s)">
-    <legend><span>13</span>Preferred language(s) of the website</legend>
+    <legend><span>L</span>Preferred language(s) of the website</legend>
     <div class="opts" style="margin-top:14px">
       <label class="opt"><input type="checkbox" name="lang" value="English">English</label>
       <label class="opt"><input type="checkbox" name="lang" value="Tamil">Tamil</label>
@@ -354,7 +375,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset data-sec="12. Call-to-action wording">
-    <legend><span>14</span>Call-to-action wording</legend>
+    <legend><span>M</span>Call-to-action wording</legend>
     <p class="note">The main button text on the site (for example on the Home page). Tick one, or write your own.</p>
     <div class="opts">
       <label class="opt"><input type="radio" name="cta" value="Call now">Call now</label>
@@ -368,7 +389,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset data-sec="13. Brand colours & fonts">
-    <legend><span>15</span>Brand colours &amp; fonts</legend>
+    <legend><span>N</span>Brand colours &amp; fonts</legend>
     <p class="note">Give colour codes if you have them (for example #7A1F2B). If you are unsure, describe the look you want.</p>
     <div class="grid">
       <div><label class="f" for="col1">Primary colour</label><input type="text" id="col1" name="col1"></div>
@@ -379,7 +400,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset data-sec="14. Logo">
-    <legend><span>16</span>Logo</legend>
+    <legend><span>O</span>Logo</legend>
     <div class="opts" style="margin-top:14px">
       <label class="opt"><input type="radio" name="logo" value="I will send the logo separately on WhatsApp / email">I will send the logo separately on WhatsApp / email</label>
       <label class="opt"><input type="radio" name="logo" value="No logo yet, please use my business name as a text logo">No logo yet, please use my business name as a text logo</label>
@@ -387,7 +408,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset data-sec="15. Photos">
-    <legend><span>17</span>Photos</legend>
+    <legend><span>P</span>Photos</legend>
     <p class="note">Tick what you will send, and write how many of each. Send the files on WhatsApp or email.</p>
     <div class="grid">
       <div><label class="opt"><input type="checkbox" name="photo" value="Shop / office photos">Shop / office photos</label><input type="number" min="0" name="photoShop" aria-label="Number of shop or office photos" placeholder="How many?" style="margin-top:6px"></div>
@@ -399,44 +420,36 @@ button.gold:disabled{opacity:.65;cursor:wait}
   </fieldset>
 
   <fieldset data-sec="16. Enquiry form on the website">
-    <legend><span>18</span>Enquiry form on the website</legend>
+    <legend><span>Q</span>Enquiry form on the website</legend>
     <p class="note">Enquiries submitted on your site will be sent to this email address.</p>
     <label class="f" for="enqEmail">Recipient email for enquiries</label><input type="email" id="enqEmail" name="enqEmail" inputmode="email">
   </fieldset>
 
   <fieldset data-sec="17. Testimonials">
-    <legend><span>19</span>Testimonials</legend>
+    <legend><span>R</span>Testimonials</legend>
     <p class="note">Up to three short customer quotes.</p>
     <label class="opt"><input type="checkbox" id="noTesti" name="noTesti" value="I do not have testimonials yet">I do not have testimonials yet &mdash; please omit this section on the site for now</label>
     <div id="testiRows" class="svcrows" style="margin-top:12px"></div>
   </fieldset>
 
   <fieldset data-sec="18. FAQs">
-    <legend><span>20</span>FAQs</legend>
+    <legend><span>S</span>FAQs</legend>
     <p class="note">Questions and answers your customers often ask.</p>
     <label class="opt"><input type="checkbox" id="draftFaq" name="draftFaq" value="Please draft FAQs from my About Us and services">Please draft FAQs from my About Us and services if I leave these blank</label>
     <div id="faqRows" style="margin-top:12px"></div>
   </fieldset>
 
-  <fieldset data-sec="19. Anything else">
-    <legend><span>21</span>Anything else we should know</legend>
-    <p class="note">Special requests, offers to highlight, things to avoid, or any other instruction.</p>
-    <textarea id="else" name="else" aria-label="Anything else"></textarea>
-  </fieldset>
 
-  <fieldset data-sec="20. Confirmation">
-    <legend><span>22</span>Confirmation</legend>
-    <label class="opt" style="margin-top:14px"><input type="checkbox" id="confirm" name="confirm" required>I confirm the details on this form are correct and may be used to build my website.</label>
-    <div class="grid" style="margin-top:12px">
-      <div><label class="f req" for="signName">Name</label><input type="text" id="signName" name="signName" required></div>
-      <div><label class="f" for="signPlace">Place</label><input type="text" id="signPlace" name="signPlace"></div>
-      <div><label class="f" for="signDate">Date</label><input type="date" id="signDate" name="signDate"></div>
-    </div>
+  </details>
+
+  <fieldset data-sec="20. Confirmation" class="confirm">
+    <legend><span>04</span>Send</legend>
+    <label class="opt" style="margin-top:6px"><input type="checkbox" id="confirm" name="confirm" required>These details are correct and may be used to plan my website.</label>
     <p class="err hide" id="formErr" role="alert"></p>
   </fieldset>
 
   <div class="actions">
-    <button type="submit" class="gold" id="sendBtn">Submit requirement form</button>
+    <button type="submit" class="gold" id="sendBtn">Send my request</button>
     <button type="button" class="line" id="clearBtn">Clear form</button>
   </div>
 
@@ -586,7 +599,6 @@ button.gold:disabled{opacity:.65;cursor:wait}
     if(document.getElementById('draftFaq').checked || fs.length){ head('19. FAQs'); if(document.getElementById('draftFaq').checked) L.push('Please draft FAQs if left blank'); L=L.concat(fs); }
     if(val('else')){ head('20. Anything else'); L.push(val('else')); }
     head('21. Confirmation'); L.push(document.getElementById('confirm').checked?'I confirm the details are correct.':'Not confirmed');
-    add('Name',val('signName')); add('Place',val('signPlace')); add('Date',val('signDate'));
     return L.join('\n');
   }
 
@@ -616,12 +628,11 @@ button.gold:disabled{opacity:.65;cursor:wait}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var miss=[];
-    [['biz','Business name'],['person','Contact person'],['phone','Your phone']].forEach(function(f){ if(!val(f[0])) miss.push(f[1]); });
-    if(!val('email') || !emailOk(val('email'))) miss.push('Your email');
-    if(!val('signName')) miss.push('Name (confirmation)');
+    [['biz','Business name'],['person','Your name'],['phone','Mobile / WhatsApp']].forEach(function(f){ if(!val(f[0])) miss.push(f[1]); });
+    if(!val('email') || !emailOk(val('email'))) miss.push('Email');
     if(!document.getElementById('confirm').checked) miss.push('the confirmation tick');
     if(miss.length){ err.textContent='Please fill: '+miss.join(', ')+'.'; err.classList.remove('hide');
-      var first=!val('biz')?'biz':!val('person')?'person':!val('phone')?'phone':(!val('email')||!emailOk(val('email')))?'email':'signName';
+      var first=!val('biz')?'biz':!val('person')?'person':!val('phone')?'phone':(!val('email')||!emailOk(val('email')))?'email':'confirm';
       var el=document.getElementById(first); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'}); return; }
     err.classList.add('hide');
     if(!window.SSWMail){ err.textContent='This page could not prepare the email. Please write to info@sarvadharasai.in.'; err.classList.remove('hide'); return; }
@@ -633,7 +644,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
     SSWMail.send({
       subject:subject,
       email:val('email'),
-      name:val('person')||val('signName'),
+      name:val('person'),
       phone:val('phone'),
       reference:reference,
       product:'Website design',
@@ -655,7 +666,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
       }
     }).then(function(){ showAck(true, reference, msg); SSWMail.popup({ok:true,reference:reference,service:'website requirement',email:val('email')}); })
       .catch(function(){ showAck(false, reference, msg); SSWMail.popup({ok:false,reference:reference,mailHref:SSWMail.mailto(subject,msg)}); })
-      .then(function(){ sendBtn.disabled=false; sendBtn.textContent='Submit requirement form'; });
+      .then(function(){ sendBtn.disabled=false; sendBtn.textContent='Send my request'; });
   });
   document.getElementById('copyBtn').addEventListener('click',function(){
     var txt=document.getElementById('msgPreview').textContent, b=this;

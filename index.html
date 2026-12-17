@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="assets/templates-fx.css?v=1">
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/templates-plus.css?v=2">
-<link rel="stylesheet" href="assets/studio3d.css?v=3">
+<link rel="stylesheet" href="assets/studio3d.css?v=4">
 <link rel="stylesheet" href="assets/site.css?v=1">
 <link rel="stylesheet" href="assets/cine.css?v=15">
 </head>
@@ -172,6 +172,7 @@
                   <div class="lap" id="lap">
                     <div class="lap-lid">
                       <div class="lap-back" aria-hidden="true"><img src="assets/img/globe.png" alt=""></div>
+                      <i class="lid-e lid-top" aria-hidden="true"></i><i class="lid-e lid-l" aria-hidden="true"></i><i class="lid-e lid-r" aria-hidden="true"></i>
                       <div class="lap-face">
                         <i class="lap-cam" aria-hidden="true"></i>
                         <div class="lap-browser"><i></i><i></i><i></i><div class="url" id="url"></div></div>
@@ -181,11 +182,14 @@
                       </div>
                     </div>
                     <i class="lap-front" aria-hidden="true"></i>
-                    <div class="lap-base" aria-hidden="true"><i class="lap-pad"></i><i class="lap-lip"></i></div>
-                    <i class="lap-edge" aria-hidden="true"></i>
+                    <div class="lap-base" aria-hidden="true">
+                      <div class="b-top"><i class="lap-keys"></i><i class="lap-pad"></i><i class="lap-hinge"></i></div>
+                      <i class="b-front"></i><i class="b-side b-l"></i><i class="b-side b-r"></i>
+                    </div>
                   </div>
                   <div class="ph" id="phone">
-                    <div class="ph-side" aria-hidden="true"></div>
+                    <div class="ph-back" aria-hidden="true"><i class="ph-cam"></i></div>
+                    <i class="ph-e ph-l" aria-hidden="true"></i><i class="ph-e ph-r" aria-hidden="true"></i><i class="ph-e ph-t" aria-hidden="true"></i><i class="ph-e ph-b" aria-hidden="true"></i>
                     <div class="ph-face">
                       <div class="s3pscreen" id="pscreen" tabindex="0" aria-label="Website preview on a phone"></div>
                       <i class="ph-island" aria-hidden="true"></i>
@@ -264,7 +268,7 @@
 <script src="assets/templates-fx.js?v=2"></script>
 <script src="assets/templates-plus.js?v=2"></script>
 <script src="assets/enquiry-mail.js?v=3"></script>
-<script src="assets/studio.js?v=7"></script>
+<script src="assets/studio.js?v=8"></script>
 <script>
 /* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
 (function(){})();
