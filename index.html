@@ -38,16 +38,15 @@
 <link rel="stylesheet" href="assets/templates-plus.css?v=2">
 <link rel="stylesheet" href="assets/studio3d.css?v=4">
 <link rel="stylesheet" href="assets/site.css?v=1">
-<link rel="stylesheet" href="assets/cine.css?v=18">
+<link rel="stylesheet" href="assets/cine.css?v=19">
 </head>
 <body class="cine">
-<script>if(/[?&]pv=d(?:&|$)/.test(location.search))document.body.classList.add('pvD');</script>
 
 <div id="stage" aria-hidden="true">
   <div class="fill"></div>
   <video class="film bgfill" id="v-opening-bg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
   <video class="film show" id="v-opening" data-key="opening" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
-  <script>(function(){var pv=/[?&]pv=d(?:&|$)/.test(location.search);var src=pv?'assets/film/opening-crisp.mp4?v=1':'assets/film/opening.mp4?v=13';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg?v=13';v.src=src;v.muted=true;v.defaultMuted=true;if(b){b.poster=v.poster;b.src=src;b.muted=true;b.defaultMuted=true;}})();</script>
+  <script>(function(){var src='assets/film/opening.mp4?v=14';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg?v=14';v.src=src;v.muted=true;v.defaultMuted=true;if(b){b.poster=v.poster;b.src=src;b.muted=true;b.defaultMuted=true;}})();</script>
 </div>
 <div id="shade" aria-hidden="true"></div>
 
