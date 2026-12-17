@@ -29,7 +29,7 @@ vids.opening.addEventListener('timeupdate',()=>{ const v=vids.opening; if(v.dura
 
 /* phone: moving, blurred copy of the opening film fills the space above and below it */
 const obg=document.getElementById('v-opening-bg');
-if(obg){ obg.muted=true; obg.defaultMuted=true;
+if(obg && obg.tagName==='VIDEO'){ obg.muted=true; obg.defaultMuted=true;
   const syncBg=(force)=>{ const o=vids.opening; if(!document.body.classList.contains('port')){ if(!obg.paused) obg.pause(); return; } if(force||Math.abs(obg.currentTime-o.currentTime)>0.18){ try{ obg.currentTime=o.currentTime; }catch(e){} } if(!o.paused && obg.paused){ restoreVid(obg); obg.play().catch(()=>{}); } if(o.paused && !obg.paused) obg.pause(); };
   ['play','playing','seeked','pause','ended','timeupdate'].forEach(ev=>vids.opening.addEventListener(ev,()=>syncBg(ev!=='timeupdate')));
   obg._sync=syncBg;
@@ -164,9 +164,14 @@ const holdVids=()=>{ if(filmOn()) return; allVids().forEach(v=>{ if(!v.paused) v
 allVids().forEach(v=>v.addEventListener('play',()=>{ if(!filmOn()) setTimeout(holdVids,0); }));
 document.addEventListener('visibilitychange',holdVids);
 setInterval(holdVids,1500);
+/* phones: free the opening film's video memory BEFORE the designer (or any panel) is drawn, so iPhone Safari/Chrome has it free for the designer */
+function releaseVids(){
+  allVids().forEach(v=>{ if(v.tagName!=='VIDEO') return; if(!v.paused) v.pause(); if(SMALL.matches && v.getAttribute('src')){ v.dataset.keep=v.getAttribute('src'); v.dataset.t=v.currentTime||0; v.removeAttribute('src'); v.querySelectorAll('source').forEach(s=>s.remove()); try{ v.load(); }catch(e){} } });
+}
 function show(i,opt={}){
   i=Math.max(0,Math.min(SECTIONS.length-1,i));
   if(busy) return;
+  if(SECTIONS[i] && SECTIONS[i].kind!=='film' && SMALL.matches) releaseVids();
   if(i===cur && !opt.restart && !opt.instant) return;
   const p=SECTIONS[cur], n=SECTIONS[i], dir=i>=cur?1:-1;
   lockUntil=performance.now()+1150;

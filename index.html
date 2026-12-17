@@ -44,9 +44,9 @@
 
 <div id="stage" aria-hidden="true">
   <div class="fill"></div>
-  <video class="film bgfill" id="v-opening-bg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <img class="film bgfill" id="v-opening-bg" src="assets/film/opening-first.jpg?v=14" alt="" decoding="async" aria-hidden="true">
   <video class="film show" id="v-opening" data-key="opening" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
-  <script>(function(){var src='assets/film/opening.mp4?v=14';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg?v=14';var lazy=matchMedia('(max-width:900px)').matches&&location.hash&&location.hash!=='#opening';if(lazy){v.dataset.keep=src;}else{v.src=src;}v.muted=true;v.defaultMuted=true;if(b){b.poster=v.poster;if(lazy){b.dataset.keep=src;}else{b.src=src;}b.muted=true;b.defaultMuted=true;}})();</script>
+  <script>(function(){var src='assets/film/opening.mp4?v=14';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg?v=14';var lazy=matchMedia('(max-width:900px)').matches&&location.hash&&location.hash!=='#opening';if(lazy){v.dataset.keep=src;}else{v.src=src;}v.muted=true;v.defaultMuted=true;})();</script>
 </div>
 <div id="shade" aria-hidden="true"></div>
 
@@ -277,6 +277,6 @@
 /* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
 (function(){})();
 </script>
-<script src="assets/cine.js?v=19"></script>
+<script src="assets/cine.js?v=20"></script>
 </body>
 </html>
