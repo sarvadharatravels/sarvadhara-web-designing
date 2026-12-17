@@ -223,3 +223,28 @@
 .s3motion button.on b{color:var(--gold2)}
 .s3auto{margin-top:8px;border:0;background:none;color:var(--mut,#b6a994);font:500 .78rem Poppins,sans-serif;text-decoration:underline;cursor:pointer;padding:4px 0}
 .s3 .dz .meta{display:block}.s3 .dz .meta b,.s3 .dz .meta small{display:block}
+
+/* ---------- phones: the studio fills the screen exactly, compact header, filters in one sliding row, footer always fully visible ---------- */
+@media (max-width:760px){
+ .studio-scene,.panel.studio-scene{padding:0!important}
+ .studio-scene #app{height:100%;height:100dvh}
+ .studio-scene .top{flex-wrap:nowrap!important;gap:8px!important;padding:8px 10px!important}
+ .studio-scene .top .brand{flex:1 1 auto;min-width:0}
+ .studio-scene .top .brand b,.studio-scene .top .brand span,.studio-scene .top .brand strong{font-size:.98rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .studio-scene .top .brand img{width:32px!important;height:32px!important}
+ .studio-scene .top a,.studio-scene .top button{padding:7px 11px!important;font-size:.78rem!important;white-space:nowrap}
+ .s3pane{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:12px 12px 16px}
+ #studio .s3 #tfilter,#studio .s3 #bizChips,#studio .s3 .chips{display:flex;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -12px 10px;padding:0 12px 2px;touch-action:pan-x}
+ #studio .s3 .chips::-webkit-scrollbar{display:none}
+ #studio .s3 .chips button{flex:none;white-space:nowrap}
+ .s3head{margin-bottom:8px}
+ .s3head h2{font-size:1.12rem}
+ .s3foot{padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+ .s3now{margin-bottom:8px;min-height:34px}
+ .s3now img{width:34px;height:34px}
+ .s3now b{font-size:.84rem}.s3now span{font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .s3now>div{min-width:0}
+ .s3next{white-space:nowrap;font-size:.8rem;padding:12px 8px}
+ .s3foot .gold{font-size:.84rem;padding:12px 10px;flex:1}
+ .s3 .tplgrid{gap:10px}
+}

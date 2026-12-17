@@ -220,12 +220,10 @@ body.at-panel #shade{opacity:0}
 body.at-studio .bar{visibility:hidden}
 
 /* phone opening, option C: a larger centre band (about half the film's width), soft edges into the glow */
-body.port #stage #v-opening{object-fit:cover!important;width:200%!important;height:auto!important;aspect-ratio:1920/1056;left:-50%!important;top:50%!important;transform:translateY(-50%)!important;
+body.port #stage #v-opening{object-fit:cover!important;width:162%!important;height:auto!important;aspect-ratio:1920/1056;left:-31%!important;top:50%!important;transform:translateY(-50%)!important;
  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%)}
 /* phone: the logo card at the end widens so the full name fits, and the glow turns light to match it */
-body.port #stage #v-opening{transition:width 1.4s cubic-bezier(.4,0,.2,1),left 1.4s cubic-bezier(.4,0,.2,1)}
 body.port #stage #v-opening-bg{transition:filter 1.4s ease}
-body.port.endcard #stage #v-opening{width:116%!important;left:-8%!important}
 body.port #stage{transition:background-color 1.4s ease}
 body.port #stage #v-opening-bg{transition:opacity 1.4s ease}
 body.port.endcard #stage{background:#efe5d3}

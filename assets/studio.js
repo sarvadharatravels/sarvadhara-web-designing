@@ -212,7 +212,7 @@ $('#btag').addEventListener('input',e=>{S.tag=e.target.value;render(false);clear
 
 /* ---------- steps (tabs) ---------- */
 const ORDER=['biz','tpl','style'];
-const NEXT={biz:'Next: pick a template →',tpl:'Next: make it yours →',style:'See it in 3D →'};
+const NEXT=matchMedia('(max-width:760px)').matches?{biz:'Next: template →',tpl:'Next: style →',style:'See it in 3D →'}:{biz:'Next: pick a template →',tpl:'Next: make it yours →',style:'See it in 3D →'};
 function setTab(m){
  const shell=$('#studioShell');
  shell.dataset.m=m;
