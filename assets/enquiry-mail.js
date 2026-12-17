@@ -53,43 +53,46 @@
     Object.keys(extra).forEach(function(k){
       if(extra[k]) payload[k] = String(extra[k]);
     });
-    window.__sswLastError = 'network: could not reach the mail service';
-    var ctl = window.AbortController ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function(){ window.__sswLastError = 'timeout: the mail service did not answer'; ctl.abort(); }, 15000) : 0;
-    /* Web3Forms is used once its access key is set below; until then FormSubmit is used */
+    /* 1st choice: Web3Forms (free, 250 a month). If it refuses (monthly limit reached, error)
+       or does not answer in 12 seconds, the same request goes to FormSubmit (free, no monthly cap). */
     var W3 = window.SSW_W3_KEY || W3KEY;
-    var url = 'https://formsubmit.co/ajax/' + INBOX;
-    if(W3){
-      url = 'https://api.web3forms.com/submit';
-      payload.access_key = W3;
-      payload.subject = payload._subject; payload.from_name = 'Sarvadhara Sai website';
-      if(fields.email) payload.replyto = fields.email;
-      ['_subject','_captcha','_template','_replyto','_cc'].forEach(function(k){ delete payload[k]; });
-    }
+    var fs = {}; Object.keys(payload).forEach(function(k){ fs[k] = payload[k]; });
+    if(!W3) return post('https://formsubmit.co/ajax/' + INBOX, fs, 'FormSubmit');
+    var w3 = {}; Object.keys(payload).forEach(function(k){ if(k.charAt(0) !== '_') w3[k] = payload[k]; });
+    w3.access_key = W3; w3.subject = payload._subject; w3.from_name = 'Sarvadhara Sai website';
+    if(fields.email) w3.replyto = fields.email;
+    return post('https://api.web3forms.com/submit', w3, 'Web3Forms').catch(function(e){
+      try{ console.warn('Web3Forms failed, trying FormSubmit:', e && e.message); }catch(x){}
+      return post('https://formsubmit.co/ajax/' + INBOX, fs, 'FormSubmit');
+    });
+  }
+
+  function post(url, body, via){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 12000) : 0;
     return fetch(url, {
       method: 'POST',
       signal: ctl ? ctl.signal : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(body)
     }).then(function(r){
-      clearTimeout(timer);
-      window.__sswLastError = '';
       return r.text().then(function(t){
+        clearTimeout(timer);
         var j = {};
         try { j = JSON.parse(t); } catch(e) {}
         var message = (j && (j.message || j.error)) || '';
         var success = j && (j.success === true || j.success === 'true');
         var activation = /activat/i.test(String(message));
         if(!r.ok || !success || activation){
-          try{ console.warn('Enquiry not sent:', r.status, message); }catch(e){}
-          window.__sswLastError = (r.status ? 'HTTP ' + r.status + ' ' : '') + (message || 'no reply');
-          var err = new Error(message || 'send failed');
+          try{ console.warn('Enquiry not sent via ' + via + ':', r.status, message); }catch(e){}
+          var err = new Error(via + ': ' + (message || ('HTTP ' + r.status)));
           err.activation = activation;
           throw err;
         }
+        j.via = via;
         return j;
       });
-    });
+    }, function(e){ clearTimeout(timer); throw new Error(via + ': ' + (e && e.name === 'AbortError' ? 'no answer' : 'network')); });
   }
 
   /* acknowledgement pop-up: opts {ok, reference, service, email, mailHref} */
