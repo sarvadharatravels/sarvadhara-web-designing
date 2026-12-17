@@ -152,14 +152,14 @@
             <button type="button" class="s3skip" id="s3skip">Skip designing and fill the requirement form &rarr;</button>
           </div>
         </aside>
-        <main class="s3stage" id="s3stage" aria-label="Live 3D preview">
+        <main class="s3stage" id="s3stage" data-view="web" aria-label="Live preview">
           <div class="s3bar">
-            <div class="live"><i></i>Live 3D preview</div>
+            <div class="live"><i></i>Live preview</div>
             <div class="sp"></div>
             <div class="s3views" role="group" aria-label="Preview view">
-              <button type="button" data-view="show" class="on">3D showcase</button>
-              <button type="button" data-view="web">Browser</button>
-              <button type="button" data-view="phone">Phone</button>
+              <button type="button" data-view="web" class="on">Browser</button>
+              <button type="button" data-view="phone">Mobile</button>
+              <button type="button" data-view="show">3D view</button>
             </div>
             <button type="button" class="s3tour" id="s3tour" aria-pressed="false">&#9654; Tour the site</button>
             <button type="button" class="s3surp" id="s3surp" title="Keeps your business, tries a new template and colours">&#127922; Random look</button>
@@ -272,7 +272,7 @@
 <script src="assets/templates-fx.js?v=2"></script>
 <script src="assets/templates-plus.js?v=2"></script>
 <script src="assets/enquiry-mail.js?v=8"></script>
-<script src="assets/studio.js?v=18"></script>
+<script src="assets/studio.js?v=19"></script>
 <script>
 /* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
 (function(){})();

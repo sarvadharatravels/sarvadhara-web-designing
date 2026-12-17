@@ -131,7 +131,7 @@ const isDark=k=>!LIGHT[k];
 function tplStyle(p,k){return '--pri:'+p.pri+';--pri2:'+p.pri2+';--acc:'+p.acc+';'+(isDark(k)?'':'--card:'+p.card+';--bg:'+p.bg+';');}
 let tplFilter='all';
 
-let flashT, tourOn=false, tourRAF=0, viewMode='show';
+let flashT, tourOn=false, tourRAF=0, viewMode='web';
 function chosenNow(){
  const b=S.biz, d=TPLS[S.dz], p=PAL[S.pal];
  return {bid:b[0],tk:d.k,pal:S.pal,mo:motionOf(d.k),biz:b[1],design:d.name,style:(TAGS[d.k]||[]).map(t=>CATN[t]).join(', '),motion:MOTION[motionOf(d.k)],mood:p.n,name:S.name||'',tag:S.tag||'',photo:picUrl(b[3]),pri:p.pri,acc:p.acc,tpl:S.dz,at:Date.now()};
@@ -160,7 +160,9 @@ function render(animate){
  const b=S.biz, d=TPLS[S.dz], p=PAL[S.pal];
  const name=S.name||b[5];
  const scr=$('#screen'), ps=$('#pscreen');
- paint(scr,false,1280); paint(ps,true,390);
+ /* phones draw only the view on screen; computers draw all */
+ if(!PHONE.matches || viewMode==='show') paint(scr,false,1280);
+ if(!PHONE.matches || viewMode!=='web') paint(ps,true,390);
  const bs=$('#bscreen'); if(bs && viewMode==='web'){ const w=bs.clientWidth||1200; paint(bs,w<700,w<700?w:Math.max(w,1000)); }
  if(animate){ scr.scrollTop=0; ps.scrollTop=0; }
  $('#url').textContent='www.'+slug(name)+'.in'; if($('#burl')) $('#burl').textContent='www.'+slug(name)+'.in';
@@ -266,7 +268,7 @@ $('#s3next').addEventListener('click',()=>{
  const m=$('#studioShell').dataset.m, i=ORDER.indexOf(m);
  if(i<ORDER.length-1) setTab(ORDER[i+1]);
  else if(matchMedia('(max-width:900px)').matches) setTab('preview');
- else { setView('show'); startTour(); }
+ else { setView('web'); startTour(); }
 });
 
 /* ---------- 3D stage ---------- */
@@ -378,7 +380,6 @@ function surprise(){
  $('#s3reveal').hidden=true;
  if(!undoLook) undoLook={dz:S.dz,pal:S.pal,motion:S.motion};
  if(matchMedia('(max-width:900px)').matches) setTab('preview');
- if(viewMode!=='show') setView('show');
  const sh=$('#s3shuffle'); sh.classList.add('on'); stage.classList.add('shuffling');
  const b=S.biz, rec=REC[b[2]]||[];
  let finDz=S.dz; for(let k=0;k<12&&finDz===S.dz;k++) finDz=(Math.random()<0.5&&rec.length)?TPLS.findIndex(t=>t.k===rec[rnd(rec.length)]):rnd(TPLS.length);
@@ -429,7 +430,7 @@ if(qp.get('mo')&&MOTION[qp.get('mo')]) S.motion=qp.get('mo');
 if(qp.get('design')){ S.dz=(+qp.get('design'))%TPLS.length; if(qp.get('pal')) S.pal=(+qp.get('pal'))%PAL.length; }
 $('#bname').placeholder=S.biz[5];$('#btag').placeholder=S.biz[6];
 drawChips();drawBiz();drawDesigns();drawPal();drawMotion();
-setView(qp.get('view')&&VIEWS[qp.get('view')]?qp.get('view'):'show');
+setView(qp.get('view')&&VIEWS[qp.get('view')]?qp.get('view'):'web');
 render(false); applyRig();
 if(qp.get('m')) setTab(qp.get('m'));
 
