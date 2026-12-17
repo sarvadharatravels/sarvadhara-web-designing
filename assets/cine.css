@@ -220,5 +220,5 @@ body.at-panel #shade{opacity:0}
 body.at-studio .bar{visibility:hidden}
 
 /* phone opening, option C: a larger centre band (about half the film's width), soft edges into the glow */
-body.port.pvC #stage #v-opening{object-fit:cover!important;width:200%!important;height:auto!important;aspect-ratio:1920/1056;left:-50%!important;top:50%!important;transform:translateY(-50%)!important;
+body.port #stage #v-opening{object-fit:cover!important;width:200%!important;height:auto!important;aspect-ratio:1920/1056;left:-50%!important;top:50%!important;transform:translateY(-50%)!important;
  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%)}
