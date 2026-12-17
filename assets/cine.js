@@ -94,8 +94,7 @@ function fitFilms(){
   document.body.classList.remove('open-letterbox');
   document.body.classList.toggle('port',port);
   const o=vids.opening;
-  const ar=innerWidth/innerHeight;
-  if(o) o.classList.toggle('fitcover', !port && ar>1.3 && ar<1.95);
+  if(o) o.classList.add('fitcover');
   Object.values(vids).forEach(v=>v.classList.toggle('portrait',port && v.dataset.key!=='opening'));
   if(obg && obg._sync) obg._sync(true);
 }

@@ -179,12 +179,9 @@ body.open-letterbox #stage .film.bgfill{filter:blur(14px) brightness(.72) satura
 
 /* phone opening: the original film, full frame and full width. A soft copy fills the bands above and below. */
 #stage .film.tlstrip{display:none!important}
-#stage #v-opening{left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;clip-path:none!important;object-fit:contain!important;transform:none!important}
-body.port #stage #v-opening-bg{opacity:1;object-fit:cover;filter:blur(28px) brightness(.46) saturate(1.12);transform:scale(1.18);z-index:0}
-body.port #stage #v-opening{object-fit:contain!important;z-index:2}
-
-/* opening film fills the screen: landscape film on computers, portrait version on phones */
-#stage #v-opening.fitcover{object-fit:cover!important;object-position:50% 50%}
+#stage #v-opening{left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;clip-path:none!important;object-fit:cover!important;object-position:center center;transform:none!important;z-index:2}
+#stage #v-opening-bg{opacity:1;object-fit:cover;filter:blur(28px) brightness(.46) saturate(1.12);transform:scale(1.18);z-index:0}
+body.port #stage #v-opening{object-fit:cover!important;object-position:center center;z-index:2}
 body:not(.at-panel) .snd.wait{background:rgba(217,179,106,.18);box-shadow:0 0 0 0 rgba(243,223,168,.55);animation:sndPulse 1.8s ease-out infinite}
 @keyframes sndPulse{0%{box-shadow:0 0 0 0 rgba(243,223,168,.55)}100%{box-shadow:0 0 0 14px rgba(243,223,168,0)}}
 #playFallback{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;display:none;border:0;border-radius:999px;padding:16px 34px;font:600 15px Poppins,sans-serif;letter-spacing:.08em;color:#1a1208;background:linear-gradient(135deg,#f6e3ad,#c89a4c);box-shadow:0 10px 40px rgba(217,179,106,.35);cursor:pointer}
