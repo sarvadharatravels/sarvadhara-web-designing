@@ -19,3 +19,18 @@ loudness-normalised and encoded to 128 kbps MP3 for web playback.
 
 The compositions are in the public domain. No attribution is required, but
 credit is given in the site footer as a courtesy.
+
+The opening film keeps its own bang, then uses three CC0 pieces so the score
+moves from early civilisation to the modern scenes:
+
+- Tribal, by Of Far Different Nature (CC0)
+  https://opengameart.org/content/tribal
+  Ancient hall through the early-civilisation scenes.
+- A Clockwork, by Skrjablin (CC0)
+  https://opengameart.org/content/a-clockwork
+  The industrial scenes.
+- synthwave_type, by G_P (CC0)
+  https://opengameart.org/content/synthwavetype
+  Computers, the modern scenes, and the final title.
+
+No attribution is required. Credit is recorded here.

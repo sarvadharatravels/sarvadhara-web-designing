@@ -25,6 +25,7 @@ function vid(k){
   stage.appendChild(v); vids[k]=v; fitFilms(); return v;
 }
 vids.opening.addEventListener('ended',()=>onEnd(vids.opening));
+vids.opening.addEventListener('timeupdate',()=>{ const v=vids.opening; if(v.duration && v.currentTime>=v.duration-0.08) hopDash(); });
 
 /* phone: moving, blurred copy of the opening film fills the space above and below it */
 const obg=document.getElementById('v-opening-bg');
@@ -102,7 +103,7 @@ function play(v){ if(v.playbackRate!==1) v.playbackRate=1; const p=v.play(); if(
 function filmTo(k,restart){
   const v=vid(k), old=front;
   if(v===old && !restart){ applySound(v); return; }
-  if(restart){ try{ v.currentTime=0; }catch(e){} }
+  if(restart){ try{ v.currentTime=0; }catch(e){} if(v.dataset.key==='opening') hopped=false; }
   if(v!==old){
     v.classList.add('snap'); v.classList.add('show'); void v.offsetWidth; v.classList.remove('snap');
     old.classList.add('snap'); old.classList.remove('show'); void old.offsetWidth; old.classList.remove('snap');
@@ -113,7 +114,9 @@ function filmTo(k,restart){
   else play(v);
   applySound(v);
 }
-function onEnd(v){ if(v!==front) return; if(SECTIONS[cur].key==='opening'){ show(idx('dashboard')); return; } B.classList.add('film-done'); }
+let hopped=false;
+function hopDash(){ if(hopped||SECTIONS[cur].key!=='opening') return; hopped=true; show(idx('dashboard')); }
+function onEnd(v){ if(v!==front) return; if(SECTIONS[cur].key==='opening'){ hopDash(); return; } B.classList.add('film-done'); }
 
 /* ---------- transition: plain fade (gold flash lines removed) ---------- */
 function sweep(dir,mid){ mid(); busy=false; return Promise.resolve(); }
@@ -164,7 +167,7 @@ function step(d){ const k=SECTIONS[cur].key; if(k==='studio'||k==='services'){ s
 function go(k){ const i=idx(k); if(i>=0) show(i,{restart:i===cur}); closeMenu(); }
 function websiteSrc(raw){
   const u=new URL(raw||'requirement.html?embed=1', location.href);
-  u.searchParams.set('v','2');
+  u.searchParams.set('v','4');
   if(!u.searchParams.has('embed')) u.searchParams.set('embed','1');
   return 'requirement.html?'+u.searchParams.toString();
 }

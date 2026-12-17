@@ -163,9 +163,6 @@ button.gold:disabled{opacity:.65;cursor:wait}
       <label class="card"><input type="checkbox" name="type" value="Catalogue / ordering site"><b>Catalogue / ordering</b><small>Show products; customers order on WhatsApp or UPI</small></label>
       <label class="card"><input type="checkbox" name="type" value="Booking / enquiry site"><b>Booking / enquiry site</b><small>Appointment, booking or enquiry forms</small></label>
       <label class="card"><input type="checkbox" name="type" value="Website redesign"><b>Website redesign</b><small>A new look for a website you already have</small></label>
-      <label class="card"><input type="checkbox" name="type" value="Digital e-card / invitation"><b>Digital e-card / invitation</b><small>Visiting cards and e-invitations with WhatsApp RSVP</small></label>
-      <label class="card"><input type="checkbox" name="type" value="Wedding / event / memorial page"><b>Wedding, event or memorial page</b><small>A page for a special occasion</small></label>
-      <label class="card"><input type="checkbox" name="type" value="Portfolio / resume / link-in-bio"><b>Portfolio, resume or link-in-bio</b><small>A personal page</small></label>
       <label class="card"><input type="checkbox" name="type" value="Not sure, please advise"><b>Not sure, please advise</b><small>We will recommend from your answers</small></label>
     </div>
   </fieldset>
@@ -197,7 +194,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
     <div style="margin-top:12px"><label class="f" for="pagesOther">Other pages</label><input type="text" id="pagesOther" name="pagesOther"></div>
   </fieldset>
 
-  <fieldset data-sec="4. Other services required">
+  <fieldset class="hide" data-sec="4. Other services required">
     <legend><span>04</span>Other services required</legend>
     <p class="note">Tick any other digital services you would like along with your website.</p>
     <p class="sub">A. Brand &amp; Design</p>
@@ -250,8 +247,8 @@ button.gold:disabled{opacity:.65;cursor:wait}
     </div>
   </fieldset>
 
-  <fieldset data-sec="5. Online payment on your website">
-    <legend><span>05</span>Online payment on your website</legend>
+  <fieldset data-sec="4. Online payment on your website">
+    <legend><span>04</span>Online payment on your website</legend>
     <p class="note">Only if you want customers to pay online on your website.</p>
     <label class="f">Do you want online payment on your website?</label>
     <div class="opts">
@@ -274,27 +271,27 @@ button.gold:disabled{opacity:.65;cursor:wait}
     </div>
   </fieldset>
 
-  <fieldset data-sec="6. About Us">
-    <legend><span>06</span>About Us</legend>
+  <fieldset data-sec="5. About Us">
+    <legend><span>05</span>About Us</legend>
     <p class="note">Write the About Us text as it should appear on the website. We can tidy the wording if you wish.</p>
     <textarea id="about" name="about" aria-label="About Us text"></textarea>
   </fieldset>
 
-  <fieldset data-sec="7. Services / products">
-    <legend><span>07</span>Services / products</legend>
+  <fieldset data-sec="6. Services / products">
+    <legend><span>06</span>Services / products</legend>
     <p class="note">List each service or product with a short description.</p>
     <div class="svcrows" id="svcRows"></div>
     <p><button type="button" class="small-add" id="addSvc">+ Add another</button></p>
   </fieldset>
 
-  <fieldset data-sec="8. Business hours">
-    <legend><span>08</span>Business hours</legend>
+  <fieldset data-sec="7. Business hours">
+    <legend><span>07</span>Business hours</legend>
     <p class="note">Opening and closing times. Tick Closed if you are not open that day.</p>
     <table class="hrs"><thead><tr><th>Day</th><th>Opens</th><th>Closes</th><th>Notes</th><th>Closed</th></tr></thead><tbody id="hrsBody"></tbody></table>
   </fieldset>
 
-  <fieldset data-sec="9. Address & map">
-    <legend><span>09</span>Address &amp; map</legend>
+  <fieldset data-sec="8. Address & map">
+    <legend><span>08</span>Address &amp; map</legend>
     <p class="note">Shown on the Contact page and in the footer.</p>
     <div class="grid">
       <div class="full"><label class="f" for="address">Full address</label><textarea id="address" name="address" style="min-height:72px"></textarea></div>
@@ -303,8 +300,8 @@ button.gold:disabled{opacity:.65;cursor:wait}
     </div>
   </fieldset>
 
-  <fieldset data-sec="10. Contact details to show on the website">
-    <legend><span>10</span>Contact details to show on the website</legend>
+  <fieldset data-sec="9. Contact details to show on the website">
+    <legend><span>09</span>Contact details to show on the website</legend>
     <p class="note">These appear on the site. They can be different from your project contact above.</p>
     <div class="grid">
       <div><label class="f" for="showPhone">Phone</label><input type="tel" id="showPhone" name="showPhone" inputmode="tel"></div>
@@ -314,8 +311,8 @@ button.gold:disabled{opacity:.65;cursor:wait}
     </div>
   </fieldset>
 
-  <fieldset data-sec="11. Social media links">
-    <legend><span>11</span>Social media links</legend>
+  <fieldset data-sec="10. Social media links">
+    <legend><span>10</span>Social media links</legend>
     <p class="note">Paste the full profile link. Leave blank if you do not use that network.</p>
     <div class="grid">
       <div><label class="f" for="fb">Facebook</label><input type="url" id="fb" name="fb" inputmode="url"></div>
@@ -326,8 +323,8 @@ button.gold:disabled{opacity:.65;cursor:wait}
     </div>
   </fieldset>
 
-  <fieldset data-sec="12. Preferred language(s)">
-    <legend><span>12</span>Preferred language(s) of the website</legend>
+  <fieldset data-sec="11. Preferred language(s)">
+    <legend><span>11</span>Preferred language(s) of the website</legend>
     <div class="opts" style="margin-top:14px">
       <label class="opt"><input type="checkbox" name="lang" value="English">English</label>
       <label class="opt"><input type="checkbox" name="lang" value="Tamil">Tamil</label>
@@ -336,8 +333,8 @@ button.gold:disabled{opacity:.65;cursor:wait}
     <div style="margin-top:12px"><label class="f" for="langOther">Other language</label><input type="text" id="langOther" name="langOther"></div>
   </fieldset>
 
-  <fieldset data-sec="13. Call-to-action wording">
-    <legend><span>13</span>Call-to-action wording</legend>
+  <fieldset data-sec="12. Call-to-action wording">
+    <legend><span>12</span>Call-to-action wording</legend>
     <p class="note">The main button text on the site (for example on the Home page). Tick one, or write your own.</p>
     <div class="opts">
       <label class="opt"><input type="radio" name="cta" value="Call now">Call now</label>
@@ -350,8 +347,8 @@ button.gold:disabled{opacity:.65;cursor:wait}
     <div style="margin-top:12px"><label class="f" for="ctaOther">Or write your own wording</label><input type="text" id="ctaOther" name="ctaOther"></div>
   </fieldset>
 
-  <fieldset data-sec="14. Brand colours & fonts">
-    <legend><span>14</span>Brand colours &amp; fonts</legend>
+  <fieldset data-sec="13. Brand colours & fonts">
+    <legend><span>13</span>Brand colours &amp; fonts</legend>
     <p class="note">Give colour codes if you have them (for example #7A1F2B). If you are unsure, describe the look you want.</p>
     <div class="grid">
       <div><label class="f" for="col1">Primary colour</label><input type="text" id="col1" name="col1"></div>
@@ -361,16 +358,16 @@ button.gold:disabled{opacity:.65;cursor:wait}
     </div>
   </fieldset>
 
-  <fieldset data-sec="15. Logo">
-    <legend><span>15</span>Logo</legend>
+  <fieldset data-sec="14. Logo">
+    <legend><span>14</span>Logo</legend>
     <div class="opts" style="margin-top:14px">
       <label class="opt"><input type="radio" name="logo" value="I will send the logo separately on WhatsApp / email">I will send the logo separately on WhatsApp / email</label>
       <label class="opt"><input type="radio" name="logo" value="No logo yet, please use my business name as a text logo">No logo yet, please use my business name as a text logo</label>
     </div>
   </fieldset>
 
-  <fieldset data-sec="16. Photos">
-    <legend><span>16</span>Photos</legend>
+  <fieldset data-sec="15. Photos">
+    <legend><span>15</span>Photos</legend>
     <p class="note">Tick what you will send, and write how many of each. Send the files on WhatsApp or email.</p>
     <div class="grid">
       <div><label class="opt"><input type="checkbox" name="photo" value="Shop / office photos">Shop / office photos</label><input type="number" min="0" name="photoShop" aria-label="Number of shop or office photos" placeholder="How many?" style="margin-top:6px"></div>
@@ -381,34 +378,34 @@ button.gold:disabled{opacity:.65;cursor:wait}
     </div>
   </fieldset>
 
-  <fieldset data-sec="17. Enquiry form on the website">
-    <legend><span>17</span>Enquiry form on the website</legend>
+  <fieldset data-sec="16. Enquiry form on the website">
+    <legend><span>16</span>Enquiry form on the website</legend>
     <p class="note">Enquiries submitted on your site will be sent to this email address.</p>
     <label class="f" for="enqEmail">Recipient email for enquiries</label><input type="email" id="enqEmail" name="enqEmail" inputmode="email">
   </fieldset>
 
-  <fieldset data-sec="18. Testimonials">
-    <legend><span>18</span>Testimonials</legend>
+  <fieldset data-sec="17. Testimonials">
+    <legend><span>17</span>Testimonials</legend>
     <p class="note">Up to three short customer quotes.</p>
     <label class="opt"><input type="checkbox" id="noTesti" name="noTesti" value="I do not have testimonials yet">I do not have testimonials yet &mdash; please omit this section on the site for now</label>
     <div id="testiRows" class="svcrows" style="margin-top:12px"></div>
   </fieldset>
 
-  <fieldset data-sec="19. FAQs">
-    <legend><span>19</span>FAQs</legend>
+  <fieldset data-sec="18. FAQs">
+    <legend><span>18</span>FAQs</legend>
     <p class="note">Questions and answers your customers often ask.</p>
     <label class="opt"><input type="checkbox" id="draftFaq" name="draftFaq" value="Please draft FAQs from my About Us and services">Please draft FAQs from my About Us and services if I leave these blank</label>
     <div id="faqRows" style="margin-top:12px"></div>
   </fieldset>
 
-  <fieldset data-sec="20. Anything else">
-    <legend><span>20</span>Anything else we should know</legend>
+  <fieldset data-sec="19. Anything else">
+    <legend><span>19</span>Anything else we should know</legend>
     <p class="note">Special requests, offers to highlight, things to avoid, or any other instruction.</p>
     <textarea id="else" name="else" aria-label="Anything else"></textarea>
   </fieldset>
 
-  <fieldset data-sec="21. Confirmation">
-    <legend><span>21</span>Confirmation</legend>
+  <fieldset data-sec="20. Confirmation">
+    <legend><span>20</span>Confirmation</legend>
     <label class="opt" style="margin-top:14px"><input type="checkbox" id="confirm" name="confirm" required>I confirm the details on this form are correct and may be used to build my website.</label>
     <div class="grid" style="margin-top:12px">
       <div><label class="f req" for="signName">Name</label><input type="text" id="signName" name="signName" required></div>
@@ -630,7 +627,7 @@ button.gold:disabled{opacity:.65;cursor:wait}
       if(el.type==='checkbox'||el.type==='radio'){ var v=data[el.name+'|'+el.value+'|'+(el.id||'')]; if(typeof v==='boolean') el.checked=v; }
       else if(Array.isArray(data[el.name])){ var i=cnt[el.name]||0; while(el.name==='svcName' && i>=svcRows.children.length) addSvc(); if(data[el.name][i]!=null) el.value=data[el.name][i]; cnt[el.name]=i+1; }
       else if(data[el.name]!=null) el.value=data[el.name]; }); }catch(x){} }
-  function progress(){ var fs=form.querySelectorAll('fieldset[data-sec]'), n=0; fs.forEach(function(f){ var filled=Array.prototype.some.call(f.querySelectorAll('input,textarea'),function(el){ return (el.type==='checkbox'||el.type==='radio')?el.checked:(el.value&&el.value.trim()); }); if(filled) n++; });
+  function progress(){ var fs=form.querySelectorAll('fieldset[data-sec]:not(.hide)'), n=0; fs.forEach(function(f){ var filled=Array.prototype.some.call(f.querySelectorAll('input,textarea'),function(el){ return (el.type==='checkbox'||el.type==='radio')?el.checked:(el.value&&el.value.trim()); }); if(filled) n++; });
     document.getElementById('progBar').style.width=Math.round(n/fs.length*100)+'%'; }
   load(); payUI(); progress();
   form.addEventListener('input',save); form.addEventListener('change',save);
