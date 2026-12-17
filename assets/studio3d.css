@@ -1,6 +1,6 @@
 /* Dhara 3D designer: choose on the left, live 3D laptop + phone preview on the right */
 .s3app{--line:rgba(217,179,106,.2);--soft:rgba(244,236,223,.6)}
-.s3:not(.floaty){flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"tabs stage" "side stage";background:#0b0908}
+.s3:where(:not(.floaty)){flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"tabs stage" "side stage";background:#0b0908}
 
 /* ---------- step tabs ---------- */
 .s3tabs{grid-area:tabs;display:flex;gap:4px;padding:10px 12px 0;background:#100c0a;border-right:1px solid var(--line)}
