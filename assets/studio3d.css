@@ -252,3 +252,8 @@
 /* narrow screens, 3D showcase: the phone stands in front of the laptop's right corner, so both devices are fully in view at an angle */
 .s3stage.narrow[data-view="show"] .ph{left:860px;top:190px;transform:translateZ(300px) rotateY(-16deg)}
 .s3stage.narrow[data-view="show"] .lap{left:190px}
+
+/* completed steps show a tick; recommended templates carry a badge */
+.s3tabs button.done i{font-size:0;background:rgba(217,179,106,.18);border-color:var(--gold)}
+.s3tabs button.done i:after{content:"✓";font-size:.72rem;color:var(--gold2)}
+.s3 .dz .th .best{position:absolute;left:8px;bottom:8px;z-index:3;max-width:calc(100% - 16px);padding:4px 9px;border-radius:999px;background:rgba(14,10,6,.86);border:1px solid rgba(217,179,106,.6);color:#f3dfa8;font:600 .64rem/1.2 Poppins,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(6px)}

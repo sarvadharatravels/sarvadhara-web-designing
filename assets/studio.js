@@ -199,12 +199,18 @@ function watchMinis(){
  miniIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) fillMini(e.target); else if(PHONE.matches) e.target.innerHTML=''; }),{root:root,rootMargin:'500px 0px'});
  minis.forEach(m=>miniIO.observe(m));
 }
+/* the three templates that suit each kind of business best are shown first, with a badge */
+const REC={'Stay & Travel':['L1','L16','L14'],'Food & Grocery':['L3','L17','L19'],'Shops & Products':['L19','L3','L13'],'Build & Property':['L4','L15','L18'],
+ 'Education':['L17','L15','L3'],'Health & Care':['L18','L4','L16'],'Beauty & Fitness':['L16','L1','L13'],'Services':['L15','L18','L13']};
 function drawDesigns(){
  const b=S.biz, name=S.name||b[5], p=PAL[S.pal];
- $('#designs').innerHTML=TPLS.map((d,i)=>{
+ const rec=REC[b[2]]||[];
+ const order=TPLS.map((d,i)=>i).sort((x,y)=>{ const a=rec.indexOf(TPLS[x].k), c=rec.indexOf(TPLS[y].k); return (a<0?99:a)-(c<0?99:c) || x-y; });
+ $('#designs').innerHTML=order.map(i=>{ const d=TPLS[i];
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
+  const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th"><div class="mini" data-i="'+i+'"></div><span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(d.fx?'<span class="fxb">FUTURISTIC</span>':'')+(i===S.dz?'<span class="pick">✓ Selected</span>':'')+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th"><div class="mini" data-i="'+i+'"></div><span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(d.fx?'<span class="fxb">FUTURISTIC</span>':'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
  }).join('');
  watchMinis();
  const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
@@ -236,6 +242,8 @@ const NEXT=matchMedia('(max-width:760px)').matches?{biz:'Next: template →',tpl
 function setTab(m){
  const shell=$('#studioShell');
  shell.dataset.m=m;
+ const at=m==='preview'?3:ORDER.indexOf(m);
+ document.querySelectorAll('.s3tabs button').forEach(x=>{ const k=ORDER.indexOf(x.dataset.m); x.classList.toggle('done',k>=0&&k<at); });
  document.querySelectorAll('.s3tabs button').forEach(x=>{x.classList.toggle('on',x.dataset.m===m);x.setAttribute('aria-selected',String(x.dataset.m===m));});
  const nx=$('#s3next'); if(ORDER.includes(m)) nx.textContent=NEXT[m];
  if(m==='tpl'){ requestAnimationFrame(()=>{fitThumbs();const on=$('#designs .dz.on');if(on)on.scrollIntoView({block:'nearest'});}); }
@@ -264,7 +272,7 @@ function ease(){
 function fitStage(){
  const w=scene.clientWidth, h=scene.clientHeight; if(!w||!h) return;
  const narrow=w<700;
- const bw=viewMode==='phone'?310:viewMode==='desk'?1150:(narrow?1100:1440), bh=viewMode==='phone'?570:viewMode==='desk'?740:(narrow?800:860);
+ const bw=viewMode==='phone'?310:viewMode==='desk'?1150:(narrow?1100:1700), bh=viewMode==='phone'?570:viewMode==='desk'?740:(narrow?800:1000);
  const s=Math.min(w/bw, h/bh);
  fit.style.transform='scale('+s.toFixed(4)+')';
  stage.classList.toggle('narrow',narrow);
