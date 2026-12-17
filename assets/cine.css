@@ -177,12 +177,11 @@ body.open-letterbox #stage .film.tlstrip.on{opacity:1}
 body.open-letterbox #stage #v-opening{object-fit:fill;z-index:2}
 body.open-letterbox #stage .film.bgfill{filter:blur(14px) brightness(.72) saturate(1.2)}
 
-/* phone opening: the film fills the glass. A tall screen uses cover so the picture is not a small strip with black bars. */
+/* phone opening: the original film, full frame and full width. A soft copy fills the bands above and below. */
 #stage .film.tlstrip{display:none!important}
 #stage #v-opening{left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;clip-path:none!important;object-fit:contain!important;transform:none!important}
-@media (max-aspect-ratio: 4/5){
-  #stage #v-opening{object-fit:cover!important;object-position:center center}
-}
+body.port #stage #v-opening-bg{opacity:1;object-fit:cover;filter:blur(28px) brightness(.46) saturate(1.12);transform:scale(1.18);z-index:0}
+body.port #stage #v-opening{object-fit:contain!important;z-index:2}
 
 /* opening film fills the screen: landscape film on computers, portrait version on phones */
 #stage #v-opening.fitcover{object-fit:cover!important;object-position:50% 50%}

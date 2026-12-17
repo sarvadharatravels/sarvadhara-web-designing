@@ -36,14 +36,15 @@
 <link rel="stylesheet" href="assets/templates-fx.css?v=1">
 <link rel="stylesheet" href="assets/dashboard.css?v=3">
 <link rel="stylesheet" href="assets/site.css?v=1">
-<link rel="stylesheet" href="assets/cine.css?v=12">
+<link rel="stylesheet" href="assets/cine.css?v=13">
 </head>
 <body class="cine">
 
 <div id="stage" aria-hidden="true">
   <div class="fill"></div>
+  <video class="film bgfill" id="v-opening-bg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
   <video class="film show" id="v-opening" data-key="opening" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
-  <script>(function(){var v=document.getElementById('v-opening');var port=innerWidth/innerHeight<0.85;v.dataset.port=port?'1':'0';v.poster='assets/film/'+(port?'opening-portrait-first.jpg':'opening-first.jpg');v.src='assets/film/'+(port?'opening-portrait.mp4':'opening.mp4')+'?v=5';v.muted=true;v.defaultMuted=true;})();</script>
+  <script>(function(){var src='assets/film/opening.mp4?v=6';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg';v.src=src;v.muted=true;v.defaultMuted=true;if(b){b.poster=v.poster;b.src=src;b.muted=true;b.defaultMuted=true;}})();</script>
 </div>
 <div id="shade" aria-hidden="true"></div>
 
@@ -174,6 +175,6 @@
 /* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
 (function(){})();
 </script>
-<script src="assets/cine.js?v=8"></script>
+<script src="assets/cine.js?v=9"></script>
 </body>
 </html>

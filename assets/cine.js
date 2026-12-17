@@ -29,7 +29,7 @@ vids.opening.addEventListener('ended',()=>onEnd(vids.opening));
 /* phone: moving, blurred copy of the opening film fills the space above and below it */
 const obg=document.getElementById('v-opening-bg');
 if(obg){ obg.muted=true; obg.defaultMuted=true;
-  const syncBg=(force)=>{ if(!obg.classList.contains('on')) return; const o=vids.opening; if(force||Math.abs(obg.currentTime-o.currentTime)>0.18){ try{ obg.currentTime=o.currentTime; }catch(e){} } if(!o.paused && obg.paused) obg.play().catch(()=>{}); if(o.paused && !obg.paused) obg.pause(); };
+  const syncBg=(force)=>{ const o=vids.opening; if(!document.body.classList.contains('port')){ if(!obg.paused) obg.pause(); return; } if(force||Math.abs(obg.currentTime-o.currentTime)>0.18){ try{ obg.currentTime=o.currentTime; }catch(e){} } if(!o.paused && obg.paused) obg.play().catch(()=>{}); if(o.paused && !obg.paused) obg.pause(); };
   ['play','playing','seeked','pause','ended','timeupdate'].forEach(ev=>vids.opening.addEventListener(ev,()=>syncBg(ev!=='timeupdate')));
   obg._sync=syncBg;
 }
@@ -94,16 +94,10 @@ function fitFilms(){
   document.body.classList.remove('open-letterbox');
   document.body.classList.toggle('port',port);
   const o=vids.opening;
-  if(o && o.dataset.port!==(port?'1':'0')){            /* turned the phone: swap to the matching film, same moment, same sound */
-    const t=o.currentTime||0, wasPlaying=!o.paused && !o.ended, wasEnded=o.ended;
-    o.dataset.port=port?'1':'0';
-    o.poster='assets/film/'+(port?'opening-portrait-first.jpg':'opening-first.jpg');
-    o.src='assets/film/'+(port?'opening-portrait.mp4':'opening.mp4')+'?v=5';
-    o.addEventListener('loadedmetadata',function f(){ o.removeEventListener('loadedmetadata',f); try{ o.currentTime=wasEnded?Math.max(0,o.duration-0.05):t; }catch(e){} if(wasPlaying) o.play().catch(()=>{ o.muted=true; o.play().catch(()=>{}); }); });
-  }
   const ar=innerWidth/innerHeight;
-  if(o) o.classList.toggle('fitcover', port || (ar>1.3 && ar<1.95));
+  if(o) o.classList.toggle('fitcover', !port && ar>1.3 && ar<1.95);
   Object.values(vids).forEach(v=>v.classList.toggle('portrait',port && v.dataset.key!=='opening'));
+  if(obg && obg._sync) obg._sync(true);
 }
 function play(v){ if(v.playbackRate!==1) v.playbackRate=1; const p=v.play(); if(p&&p.catch) p.catch(()=>{ if(!v.muted){ v.muted=true; soundOn=false; sndUI(); } v.play().catch(()=>{}); }); }
 function filmTo(k,restart){
