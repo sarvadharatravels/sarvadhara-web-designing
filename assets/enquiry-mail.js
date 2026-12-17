@@ -33,6 +33,7 @@
       + 'Warm regards,\nSarvadhara Sai Web Designing\nhttps://web.sarvadharasai.in';
   }
 
+  var W3KEY = 'a07e5e28-f1b8-428a-83e3-fac807c51c32';
   function send(fields){
     fields = fields || {};
     var payload = {
@@ -55,7 +56,17 @@
     window.__sswLastError = 'network: could not reach the mail service';
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = ctl ? setTimeout(function(){ window.__sswLastError = 'timeout: the mail service did not answer'; ctl.abort(); }, 15000) : 0;
-    return fetch('https://formsubmit.co/ajax/' + INBOX, {
+    /* Web3Forms is used once its access key is set below; until then FormSubmit is used */
+    var W3 = window.SSW_W3_KEY || W3KEY;
+    var url = 'https://formsubmit.co/ajax/' + INBOX;
+    if(W3){
+      url = 'https://api.web3forms.com/submit';
+      payload.access_key = W3;
+      payload.subject = payload._subject; payload.from_name = 'Sarvadhara Sai website';
+      if(fields.email) payload.replyto = fields.email;
+      ['_subject','_captcha','_template','_replyto','_cc'].forEach(function(k){ delete payload[k]; });
+    }
+    return fetch(url, {
       method: 'POST',
       signal: ctl ? ctl.signal : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -70,6 +81,7 @@
         var success = j && (j.success === true || j.success === 'true');
         var activation = /activat/i.test(String(message));
         if(!r.ok || !success || activation){
+          try{ console.warn('Enquiry not sent:', r.status, message); }catch(e){}
           window.__sswLastError = (r.status ? 'HTTP ' + r.status + ' ' : '') + (message || 'no reply');
           var err = new Error(message || 'send failed');
           err.activation = activation;
@@ -118,7 +130,7 @@
       + '<p>For anything in future, write to <a class="em" href="mailto:' + INBOX + '">' + INBOX + '</a> and quote this number.</p>'
       + '<div class="row"><button type="button" class="cp">Copy number</button>'
       + (o.ok ? '<button type="button" class="ok">Done</button>' : '<a class="ok" href="' + esc(o.mailHref || ('mailto:' + INBOX)) + '">Email us</a>') + '</div>'
-      + (o.ok || !window.__sswLastError ? '' : '<small class="why" style="display:block;margin-top:12px;font-size:.7rem;opacity:.55">Reason: ' + esc(window.__sswLastError) + '</small>') + '</div>';
+      + '</div>';
     document.body.appendChild(w);
     var bx = w.querySelector('.bx');
     if(o.ok) for(var i = 0; i < 18; i++){ var s = document.createElement('i'); s.className = 'spark'; var a = Math.random() * 6.28, d = 60 + Math.random() * 70;
