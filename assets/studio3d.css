@@ -111,13 +111,21 @@
  linear-gradient(90deg,rgba(217,179,106,.09) 1px,transparent 1px) 0 0/80px 80px;
  mask-image:radial-gradient(ellipse 50% 45% at 50% 30%,#000 40%,transparent 75%)}
 
-/* views */
-.s3stage[data-view="desk"] .lap{transform:translateX(40px) translateZ(80px)}
-.s3stage[data-view="desk"] .ph{transform:translateX(420px) translateZ(-200px) rotateY(-30deg);opacity:0;pointer-events:none}
-.s3stage[data-view="phone"] .lap{transform:translateX(-120px) translateZ(-700px);opacity:.18;pointer-events:none}
-.s3stage[data-view="phone"] .ph{transform:translateX(-445px) translateY(-110px) translateZ(300px) rotateY(0deg)}
-.s3stage[data-view="phone"] .s3floor{opacity:.6}
-
+/* views: 3D only in the showcase; Laptop and Phone are flat, straight-on and fill the stage */
+.s3stage[data-view="desk"] .s3scene,.s3stage[data-view="phone"] .s3scene{perspective:none;cursor:default}
+.s3stage[data-view="desk"] .s3float,.s3stage[data-view="phone"] .s3float{animation:none}
+.s3stage[data-view="desk"] .s3floor,.s3stage[data-view="phone"] .s3floor{opacity:0}
+.s3stage[data-view="desk"] .lap{transform:translate(60px,60px)}
+.s3stage[data-view="desk"] .lap-lid{transform:none}
+.s3stage[data-view="desk"] .lap-base,.s3stage[data-view="desk"] .lap-edge{display:none}
+.lap-front{position:absolute;left:-60px;top:584px;width:1020px;height:24px;border-radius:2px 2px 18px 18px;background:linear-gradient(180deg,#e2dfda,#b9b6b1 55%,#8f8c88);box-shadow:0 26px 50px rgba(0,0,0,.55);opacity:0;transition:opacity .5s}
+.lap-front:before{content:"";position:absolute;left:50%;top:0;width:150px;height:9px;margin-left:-75px;border-radius:0 0 9px 9px;background:#a9a6a1}
+.s3stage[data-view="desk"] .lap-front{opacity:1}
+.s3stage[data-view="desk"] .ph{transform:translateX(300px);opacity:0;pointer-events:none}
+.s3stage[data-view="phone"] .lap{transform:translateX(-300px);opacity:0;pointer-events:none}
+.s3stage[data-view="phone"] .ph{transform:translate(-445px,-100px)}
+.s3stage[data-view="phone"] .ph-side{transform:none;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.s3stage:not([data-view="show"]) .s3hint{display:none}
 .s3hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 16px;border-radius:30px;background:rgba(0,0,0,.45);border:1px solid var(--line);color:var(--soft);font:500 .78rem Poppins,sans-serif;pointer-events:none;transition:opacity .6s}
 .s3hint.gone{opacity:0}
 .s3stage .flash{position:absolute;top:66px;left:50%;transform:translateX(-50%) translateY(-8px);z-index:6;padding:8px 16px;border-radius:30px;background:rgba(61,220,132,.16);border:1px solid rgba(61,220,132,.5);color:#bff3d3;font:600 .8rem Poppins,sans-serif;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}

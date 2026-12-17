@@ -218,7 +218,7 @@ $('#s3next').addEventListener('click',()=>{
 
 /* ---------- 3D stage ---------- */
 const stage=$('#s3stage'), scene=$('#s3scene'), fit=$('#s3fit'), rig=$('#s3rig');
-const VIEWS={show:{rx:15,ry:-20},desk:{rx:9,ry:0},phone:{rx:3,ry:0}};
+const VIEWS={show:{rx:15,ry:-20},desk:{rx:0,ry:0},phone:{rx:0,ry:0}};
 let rx=VIEWS.show.rx, ry=VIEWS.show.ry, trx=rx, try_=ry, anim=0;
 function applyRig(){ rig.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)'; }
 function ease(){
@@ -230,7 +230,7 @@ function ease(){
 function fitStage(){
  const w=scene.clientWidth, h=scene.clientHeight; if(!w||!h) return;
  const narrow=w<700;
- const bw=viewMode==='phone'?520:(narrow?1120:1360), bh=viewMode==='phone'?980:(narrow?760:820);
+ const bw=viewMode==='phone'?310:viewMode==='desk'?1150:(narrow?1120:1360), bh=viewMode==='phone'?570:viewMode==='desk'?740:(narrow?760:820);
  const s=Math.min(w/bw, h/bh);
  fit.style.transform='scale('+s.toFixed(4)+')';
  stage.classList.toggle('narrow',narrow);
@@ -238,16 +238,16 @@ function fitStage(){
 function setView(v){
  viewMode=v; stage.dataset.view=v;
  document.querySelectorAll('.s3views button').forEach(x=>{x.classList.toggle('on',x.dataset.view===v);x.setAttribute('aria-pressed',String(x.dataset.view===v));});
- trx=VIEWS[v].rx; try_=VIEWS[v].ry; ease(); fitStage();
+ trx=VIEWS[v].rx; try_=VIEWS[v].ry; if(v!=='show'){ cancelAnimationFrame(anim); rx=trx; ry=try_; applyRig(); } else ease(); fitStage(); render(false);
 }
 document.querySelectorAll('.s3views button').forEach(b=>b.addEventListener('click',()=>{stopTour();setView(b.dataset.view);}));
 function nudge(){ /* a small turn when the design changes, then settle back */
- if(dragging) return; const base=try_; try_=base+(viewMode==='show'?8:4); ease(); setTimeout(()=>{try_=base;ease();},420);
+ if(dragging||viewMode!=='show') return; const base=try_; try_=base+(viewMode==='show'?8:4); ease(); setTimeout(()=>{try_=base;ease();},420);
 }
 /* drag to turn (outside the screens; on the screens a drag scrolls the website) */
 let dragging=false, sx=0, sy=0, srx=0, sry=0, moved=false;
 scene.addEventListener('pointerdown',e=>{
- if(e.target.closest('.s3screen,.s3pscreen')) return;
+ if(viewMode!=='show'||e.target.closest('.s3screen,.s3pscreen')) return;
  if(e.pointerType==='mouse'&&e.button!==0) return;
  dragging=true; moved=false; sx=e.clientX; sy=e.clientY; srx=trx; sry=try_; scene.setPointerCapture(e.pointerId); scene.classList.add('grab'); stopTour();
 });
