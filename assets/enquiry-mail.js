@@ -53,11 +53,15 @@
       if(extra[k]) payload[k] = String(extra[k]);
     });
     window.__sswLastError = 'network: could not reach the mail service';
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ window.__sswLastError = 'timeout: the mail service did not answer'; ctl.abort(); }, 15000) : 0;
     return fetch('https://formsubmit.co/ajax/' + INBOX, {
       method: 'POST',
+      signal: ctl ? ctl.signal : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function(r){
+      clearTimeout(timer);
       window.__sswLastError = '';
       return r.text().then(function(t){
         var j = {};
