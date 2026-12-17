@@ -213,9 +213,9 @@ function drawDesigns(){
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
   const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th"><div class="mini" data-i="'+i+'"></div><span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(d.fx?'<span class="fxb">FUTURISTIC</span>':'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(d.fx?'<span class="fxb">FUTURISTIC</span>':'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
  }).join('');
- watchMinis();
+ if(!PHONE.matches) watchMinis();
  const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
  fitThumbs();
 }
@@ -245,7 +245,6 @@ const NEXT=matchMedia('(max-width:760px)').matches?{biz:'Next: template →',tpl
 function setTab(m){
  const shell=$('#studioShell');
  shell.dataset.m=m;
- if(PHONE.matches){ if(m==='tpl') setTimeout(watchMinis,60); else document.querySelectorAll('#designs .mini').forEach(x=>{ x.innerHTML=''; }); }
  const at=m==='preview'?3:ORDER.indexOf(m);
  document.querySelectorAll('.s3tabs button').forEach(x=>{ const k=ORDER.indexOf(x.dataset.m); x.classList.toggle('done',k>=0&&k<at); });
  document.querySelectorAll('.s3tabs button').forEach(x=>{x.classList.toggle('on',x.dataset.m===m);x.setAttribute('aria-selected',String(x.dataset.m===m));});
