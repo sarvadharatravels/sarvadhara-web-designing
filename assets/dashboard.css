@@ -111,3 +111,29 @@ body.at-panel #playFallback{display:none!important}
 .prodack a{color:#f3dfa8}
 .prodack .linebtn{display:inline-block;margin-top:8px}
 
+
+/* ===== service form: premium look ===== */
+.prodform{position:relative;padding:28px 26px 26px;border-radius:26px;border:1px solid rgba(217,179,106,.4);
+ background:radial-gradient(ellipse at 0% 0%,rgba(217,179,106,.16),transparent 55%),linear-gradient(165deg,#1d150d,#0c0907);
+ box-shadow:0 30px 80px -30px #000,0 0 0 1px rgba(255,255,255,.03) inset;animation:pfIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes pfIn{from{opacity:0;transform:translateY(18px)}}
+.prodform:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(243,223,168,.7),transparent 40%,transparent 60%,rgba(217,179,106,.5));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.pf-head{display:flex;align-items:center;gap:14px}
+.pf-ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#f3dfa8,#b8893f);color:#1a130b;box-shadow:0 10px 30px rgba(217,179,106,.3)}
+.pf-head h2{margin:2px 0 0!important}
+.prodform select{width:100%;box-sizing:border-box;appearance:none;-webkit-appearance:none;border:1px solid rgba(217,179,106,.45);border-radius:12px;background:rgba(0,0,0,.35);color:#f6e3ad;font:500 16px Poppins,sans-serif;padding:12px 40px 12px 14px;cursor:pointer}
+.prodform select option,.prodform select optgroup{background:#15100b;color:#f4ecdf}
+.pf-sel{position:relative}.pf-sel:after{content:"▾";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#d9b36a;pointer-events:none}
+.prodform input:focus,.prodform textarea:focus,.prodform select:focus{outline:none;border-color:#f3dfa8;box-shadow:0 0 0 3px rgba(217,179,106,.2)}
+.pf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.pf-two{grid-template-columns:1fr;gap:0}.prodform{padding:22px 16px}}
+.pf-note{margin:8px 0 0;color:#a99b84;font-size:.8rem}
+.pf-send{width:100%;justify-content:center;padding:15px!important;font-size:1rem!important;position:relative;overflow:hidden}
+.pf-send:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:pfShine 3.4s ease-in-out infinite}
+@keyframes pfShine{60%,100%{transform:translateX(120%)}}
+.pf-trust{margin:10px 0 0;text-align:center;color:#8f836f;font-size:.76rem}
+/* services menu groups */
+.menu .menu-g{margin:12px 8px 4px;font:600 .64rem Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d9b36a}
+.menu button.web:after{content:" →";color:#d9b36a}
+@media (prefers-reduced-motion:reduce){.prodform,.pf-send:after{animation:none}}

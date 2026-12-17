@@ -177,10 +177,10 @@ function applyContact(intent){
     if(prod) prod.hidden=false;
     if(form) form.hidden=false;
     if(ack) ack.hidden=true;
-    const n=$('#prodName'); if(n) n.value=intent.arg||'';
+    fillServices(intent.arg||'');
     ['#prodNeed','#prodPerson','#prodPhone','#prodEmail'].forEach(s=>{ const el=$(s); if(el) el.value=''; });
     const err=$('#prodErr'); if(err){ err.hidden=true; err.textContent=''; }
-    const btn=$('#prodSend'); if(btn){ btn.disabled=false; btn.textContent='Submit'; }
+    const btn=$('#prodSend'); if(btn){ btn.disabled=false; btn.textContent='Send my request'; }
     const sc=$('#contact'); if(sc) sc.scrollTop=0;
     return;
   }
@@ -214,29 +214,34 @@ function toggleMenu(e){ e.stopPropagation(); const o=menu.classList.toggle('open
 menuBtn.addEventListener('click',toggleMenu);
 const studioMenu=$('#studioMenu'); if(studioMenu) studioMenu.addEventListener('click',toggleMenu);
 document.addEventListener('click',e=>{ if(!menu.contains(e.target)) closeMenu(); });
+const SVC=window.SSW_SERVICES||[], SVCN=window.SSW_SVC_BY_NAME||{};
+function pickService(name){ const it=SVCN[name]; if(it&&it.web){ closeMenu(); openForm('website','requirement.html?embed=1&nodesign=1'); } else { closeMenu(); openForm('product', name); } }
+function fillServices(sel){
+  const box=$('#prodName'); if(!box) return;
+  if(!box.options.length) box.innerHTML='<option value="">Choose a service</option>'+SVC.map(g=>'<optgroup label="'+g.g+'">'+g.items.filter(it=>!it[2]).map(it=>'<option value="'+it[0].replace(/"/g,'&quot;')+'">'+it[0].replace(/&/g,'&amp;')+'</option>').join('')+'</optgroup>').join('');
+  box.value=sel&&SVCN[sel]&&!SVCN[sel].web?sel:''; svcHead();
+}
+function svcHead(){
+  const v=$('#prodName')&&$('#prodName').value, it=SVCN[v], g=it&&SVC.find(x=>x.g===it.group);
+  const ic=$('#pfIcon'), gr=$('#pfGroup'), t=$('#pfTitle');
+  if(ic) ic.textContent=g?g.i:'✦'; if(gr) gr.textContent=it?it.group:'Sarvadhara Sai';
+  if(t) t.innerHTML=it?it.name.replace(/&/g,'&amp;'):'Tell us what you <em>need</em>';
+}
 (function buildServiceMenu(){
   const list=$('#menuList'); if(!list) return;
-  const seen=new Set();
-  $$('.svcgroup li').forEach(li=>{
-    const name=li.textContent.replace(/\s+/g,' ').trim();
-    if(!name) return;
-    const key=name.toLowerCase();
-    if(!seen.has(key)){
-      seen.add(key);
-      const b=document.createElement('button');
-      b.type='button';
-      b.textContent=name;
-      b.addEventListener('click',()=>openForm('product', name));
-      list.appendChild(b);
-    }
-    li.textContent='';
-    const pick=document.createElement('button');
-    pick.type='button';
-    pick.className='svcpick';
-    pick.textContent=name;
-    pick.addEventListener('click',()=>openForm('product', name));
-    li.appendChild(pick);
+  list.innerHTML='';
+  SVC.forEach(g=>{
+    const h=document.createElement('p'); h.className='menu-g'; h.textContent=g.i+'  '+g.g; list.appendChild(h);
+    g.items.forEach(it=>{ const b=document.createElement('button'); b.type='button'; b.textContent=it[0]; if(it[2]) b.className='web';
+      b.addEventListener('click',()=>pickService(it[0])); list.appendChild(b); });
   });
+  $$('.svcgroup li').forEach(li=>{
+    const name=li.textContent.replace(/\s+/g,' ').trim(); if(!name) return;
+    li.textContent='';
+    const pick=document.createElement('button'); pick.type='button'; pick.className='svcpick'; pick.textContent=name;
+    pick.addEventListener('click',()=>pickService(name)); li.appendChild(pick);
+  });
+  const sel=$('#prodName'); if(sel) sel.addEventListener('change',svcHead);
 })();
 const skip=$('#skipDash');
 if(skip) skip.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); openForm('website','requirement.html?embed=1&nodesign=1'); });
@@ -248,40 +253,26 @@ if(prodForm) prodForm.addEventListener('submit',e=>{
   const name=$('#prodPerson').value.trim(), phone=$('#prodPhone').value.trim(), email=$('#prodEmail').value.trim(), details=$('#prodNeed').value.trim(), product=$('#prodName').value.trim();
   const err=$('#prodErr'), miss=[];
   if(!product) miss.push('the service');
-  if(!details) miss.push('what you need');
+  if(!details) miss.push('a short description');
   if(!name) miss.push('your name');
-  if(!phone) miss.push('your phone');
-  if(!email||!emailOk(email)) miss.push('your email');
+  if(!phone&&!email) miss.push('your mobile number or email');
+  if(email&&!emailOk(email)) miss.push('a valid email address');
+  if(phone&&phone.replace(/\D/g,'').length<10) miss.push('a valid mobile number');
   if(miss.length){ err.hidden=false; err.textContent='Please add '+miss.join(', ')+'.'; return; }
   err.hidden=true;
-  const reference=window.SSWMail?SSWMail.ref():('SSW-'+Date.now().toString(36).toUpperCase());
-  const message=['Reference: '+reference,'Service: '+product,'What you need: '+details,'Name: '+name,'Phone: '+phone,'Email: '+email].join('\n');
+  const it=SVCN[product]||{code:'SVC',group:''};
+  const reference=window.SSWMail?SSWMail.ref(it.code):(it.code+'-'+Date.now().toString(36).toUpperCase());
+  const message=['Acknowledgement number: '+reference,'Service: '+product+(it.group?' ('+it.group+')':''),'Service code: '+it.code,'','What they need:',details,'','Name: '+name,'Mobile: '+(phone||'not given'),'Email: '+(email||'not given')].join('\n');
+  const subject='['+it.code+'] '+product+' – '+name+' – '+reference;
   const btn=$('#prodSend');
   btn.disabled=true; btn.textContent='Sending...';
   const done=ok=>{
-    btn.disabled=false; btn.textContent='Submit';
-    prodForm.hidden=true;
-    const ack=$('#prodAck'); ack.hidden=false;
-    $('#prodRef').textContent='Your reference number is '+reference;
-    const fail=$('#prodFail'), lead=$('#prodLead'), mail=$('#prodMail'), title=$('#prodAckTitle');
-    if(ok){
-      title.innerHTML='Enquiry <em>received</em>';
-      lead.hidden=false;
-      lead.textContent='Thank you. We have received your enquiry. Our team at Sarvadhara Sai will contact you shortly.';
-      fail.hidden=true;
-      mail.hidden=true;
-    }else{
-      title.textContent='Please write to us';
-      lead.hidden=true;
-      fail.hidden=false;
-      fail.textContent='We could not send the email from this page. Please write to info@sarvadharasai.in and quote this reference.';
-      mail.hidden=false;
-      mail.href=window.SSWMail?SSWMail.mailto('Service enquiry '+reference+' - '+product, message):('mailto:info@sarvadharasai.in?subject='+encodeURIComponent('Service enquiry '+reference));
-    }
-    const sc=$('#contact'); if(sc) sc.scrollTop=0;
+    btn.disabled=false; btn.textContent='Send my request';
+    if(ok){ prodForm.reset(); fillServices(product); }
+    if(window.SSWMail&&SSWMail.popup) SSWMail.popup({ok, reference, service:product+' request', email:ok?email:'', mailHref:SSWMail.mailto(subject, message)});
   };
   if(!window.SSWMail){ done(false); return; }
-  SSWMail.send({subject:'Service enquiry '+reference+' - '+product, email, name, phone, reference, product, message}).then(()=>done(true)).catch(()=>done(false));
+  SSWMail.send({subject, email, name, phone, reference, product, message, extra:{service_code:it.code, service_group:it.group}}).then(()=>done(true)).catch(()=>done(false));
 });
 
 /* wheel: one gesture = one section */

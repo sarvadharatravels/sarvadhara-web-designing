@@ -133,12 +133,12 @@ let tplFilter='all';
 let flashT, tourOn=false, tourRAF=0, viewMode='show';
 function chosenNow(){
  const b=S.biz, d=TPLS[S.dz], p=PAL[S.pal];
- return {biz:b[1],design:d.name,style:(TAGS[d.k]||[]).map(t=>CATN[t]).join(', '),motion:MOTION[motionOf(d.k)],mood:p.n,name:S.name||'',tag:S.tag||'',photo:picUrl(b[3]),pri:p.pri,acc:p.acc,tpl:S.dz,at:Date.now()};
+ return {bid:b[0],tk:d.k,pal:S.pal,mo:motionOf(d.k),biz:b[1],design:d.name,style:(TAGS[d.k]||[]).map(t=>CATN[t]).join(', '),motion:MOTION[motionOf(d.k)],mood:p.n,name:S.name||'',tag:S.tag||'',photo:picUrl(b[3]),pri:p.pri,acc:p.acc,tpl:S.dz,at:Date.now()};
 }
 function wantHref(){
  const chosen=chosenNow();
  try{localStorage.setItem('sswd-chosen-design',JSON.stringify(chosen));}catch(e){}
- const qp=new URLSearchParams({biz:chosen.biz,design:chosen.design,mood:chosen.mood,style:chosen.style,motion:chosen.motion}); if(chosen.name) qp.set('name',chosen.name); if(chosen.tag) qp.set('tag',chosen.tag);
+ const qp=new URLSearchParams({biz:chosen.biz,design:chosen.design,mood:chosen.mood,style:chosen.style,motion:chosen.motion,bid:chosen.bid,tk:chosen.tk,dz:String(chosen.tpl),pal:String(chosen.pal),mo:chosen.mo,pri:chosen.pri,acc:chosen.acc}); if(chosen.name) qp.set('name',chosen.name); if(chosen.tag) qp.set('tag',chosen.tag);
  const h='requirement.html?'+qp.toString();
  ['#want','#want2'].forEach(q=>{const a=$(q); if(a){a.href=h; a.removeAttribute('target');}});
 }
@@ -365,6 +365,7 @@ $('#nbiz').textContent=B.length; $('#ndz').textContent=B.length*TPLS.length;
 
 const qp=new URLSearchParams(location.search);
 if(qp.get('biz')){ const b=B.find(x=>x[0]===qp.get('biz')); if(b){S.biz=b;S.pal=bizPal(b);} }
+if(qp.get('mo')&&MOTION[qp.get('mo')]) S.motion=qp.get('mo');
 if(qp.get('design')){ S.dz=(+qp.get('design'))%TPLS.length; if(qp.get('pal')) S.pal=(+qp.get('pal'))%PAL.length; }
 $('#bname').placeholder=S.biz[5];$('#btag').placeholder=S.biz[6];
 drawChips();drawBiz();drawDesigns();drawPal();drawMotion();

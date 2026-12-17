@@ -34,7 +34,7 @@
 </style>
 <link rel="stylesheet" href="assets/studio-inline.css?v=2">
 <link rel="stylesheet" href="assets/templates-fx.css?v=1">
-<link rel="stylesheet" href="assets/dashboard.css?v=4">
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/templates-plus.css?v=2">
 <link rel="stylesheet" href="assets/studio3d.css?v=3">
 <link rel="stylesheet" href="assets/site.css?v=1">
@@ -218,21 +218,25 @@
     <iframe id="contactFrame" title="Website requirement form" data-src="requirement.html?v=4&amp;embed=1"></iframe>
     <div id="productForm" class="prodwrap" hidden>
       <form id="prodForm" class="prodform" novalidate>
-        <p class="eyebrow">Sarvadhara Sai Web Designing</p>
-        <h2>Correspondence <em>form</em></h2>
-        <p class="plead">This form is only for the service you chose. Tell us what you need, and how we should reach you.</p>
+        <div class="pf-head">
+          <span class="pf-ic" id="pfIcon" aria-hidden="true">✦</span>
+          <div><p class="eyebrow" id="pfGroup">Sarvadhara Sai</p><h2 id="pfTitle">Tell us what you <em>need</em></h2></div>
+        </div>
+        <p class="plead">A short form for the service you chose. We reply within one working day.</p>
         <label for="prodName">Service</label>
-        <input id="prodName" name="product" readonly>
-        <label for="prodNeed">What you need</label>
-        <textarea id="prodNeed" name="details" required></textarea>
+        <div class="pf-sel"><select id="prodName" name="product" required></select></div>
+        <label for="prodNeed">Describe what you need</label>
+        <textarea id="prodNeed" name="details" required placeholder="For example: a logo for my bakery in gold and maroon, ready by next week"></textarea>
         <label for="prodPerson">Your name</label>
         <input id="prodPerson" name="name" required autocomplete="name">
-        <label for="prodPhone">Phone</label>
-        <input id="prodPhone" name="phone" type="tel" inputmode="tel" required autocomplete="tel">
-        <label for="prodEmail">Email</label>
-        <input id="prodEmail" name="email" type="email" inputmode="email" required autocomplete="email">
+        <div class="pf-two">
+          <div><label for="prodPhone">Mobile number</label><input id="prodPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91"></div>
+          <div><label for="prodEmail">Email address</label><input id="prodEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
+        </div>
+        <p class="pf-note">Add at least one way to reach you. Add your email to receive a confirmation copy.</p>
         <p id="prodErr" class="perr" hidden></p>
-        <button type="submit" class="goldbtn" id="prodSend">Submit</button>
+        <button type="submit" class="goldbtn pf-send" id="prodSend">Send my request</button>
+        <p class="pf-trust">🔒 Your details are only used to reply to you.</p>
       </form>
       <div id="prodAck" class="prodack" hidden>
         <p class="eyebrow">Sarvadhara Sai</p>
@@ -255,15 +259,16 @@
 <nav class="dots" id="dots" aria-label="Sections"></nav>
 
 
+<script src="assets/services.js?v=1"></script>
 <script src="assets/data.js"></script>
 <script src="assets/templates-fx.js?v=2"></script>
 <script src="assets/templates-plus.js?v=2"></script>
-<script src="assets/enquiry-mail.js?v=1"></script>
+<script src="assets/enquiry-mail.js?v=2"></script>
 <script src="assets/studio.js?v=7"></script>
 <script>
 /* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
 (function(){})();
 </script>
-<script src="assets/cine.js?v=14"></script>
+<script src="assets/cine.js?v=15"></script>
 </body>
 </html>
