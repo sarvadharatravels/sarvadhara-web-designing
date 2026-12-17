@@ -1,15 +1,14 @@
-<style>
-@font-face{font-family:Cinzel;src:url(assets/fonts/Cinzel-VariableFont_wght.ttf);font-weight:400 900}
-@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Regular.ttf);font-weight:400}
-@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Medium.ttf);font-weight:500}
-@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-SemiBold.ttf);font-weight:600}
-@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Bold.ttf);font-weight:700}
-@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-VariableFont_wght.ttf);font-weight:400 900}
-@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf);font-weight:400 900;font-style:italic}
-@font-face{font-family:Orbitron;src:url(assets/fonts/Orbitron-VariableFont_wght.ttf);font-weight:400 900}
-@font-face{font-family:Grotesk;src:url(assets/fonts/SpaceGrotesk-VariableFont_wght.ttf);font-weight:300 700}
-@font-face{font-family:Montserrat;src:url(assets/fonts/Montserrat-VariableFont_wght.ttf);font-weight:100 900}
-@font-face{font-family:Inter;src:url(assets/fonts/Inter-VariableFont_opsz,wght.ttf);font-weight:100 900}
+@font-face{font-family:Cinzel;src:url(fonts/Cinzel-VariableFont_wght.ttf);font-weight:400 900}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:Playfair;src:url(fonts/PlayfairDisplay-VariableFont_wght.ttf);font-weight:400 900}
+@font-face{font-family:Playfair;src:url(fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf);font-weight:400 900;font-style:italic}
+@font-face{font-family:Orbitron;src:url(fonts/Orbitron-VariableFont_wght.ttf);font-weight:400 900}
+@font-face{font-family:Grotesk;src:url(fonts/SpaceGrotesk-VariableFont_wght.ttf);font-weight:300 700}
+@font-face{font-family:Montserrat;src:url(fonts/Montserrat-VariableFont_wght.ttf);font-weight:100 900}
+@font-face{font-family:Inter;src:url(fonts/Inter-VariableFont_opsz,wght.ttf);font-weight:100 900}
 :root{--gold:#d9b36a;--gold2:#f3dfa8;--ink:#0b0908;--panel:#120f0d;--line:rgba(217,179,106,.22);--txt:#f4ecdf;--mut:#b6a994}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--ink);color:var(--txt);font-family:Poppins,Inter,sans-serif}
@@ -136,4 +135,4 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0 12px}
   .pill{display:none}
   .brand b{font-size:14px}
 }
-</style>
+

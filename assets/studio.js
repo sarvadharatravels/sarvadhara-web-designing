@@ -1,15 +1,19 @@
 /* Sarvadhara Sai Web Designing - Studio logic (local preview only) */
 (function(){
-const {B,GROUPS,DESIGNS,PAL}=window.__DATA;
+const {B,GROUPS,DESIGNS,PAL,BIZPAL}=window.__DATA;
+const bizPal=b=>((BIZPAL&&BIZPAL[b[0]])||[0])[0];
 const P='assets/photos/';
 const S={biz:B[0],dz:0,pal:0,name:'',tag:'',dev:'desk'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ALT=['interior','office','event','flowers','coffee','beach','mountain','city','pool','hotelroom'];
-function altPhoto(b,i){let k=(B.indexOf(b)*3+i)%ALT.length;let a=ALT[k];if(a===b[3])a=ALT[(k+1)%ALT.length];return a;}
+/* every business has its own matched photos: biz/<id>-0 is the main photo, -1 to -6 match its six services */
+B.forEach(b=>{ b[3]='biz/'+b[0]+'-0'; });
+const svcPic=(b,i)=>'biz/'+b[0]+'-'+(((i%6)+6)%6+1);
+function altPhoto(b,i){ return svcPic(b,(i||0)-1+0); }
+const picUrl=p=>(window.__picUrl&&window.__picUrl(p))||(P+p+(p.indexOf('biz/')===0?'.webp':'.jpg'));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,18)||'yourbusiness';
 const isShop=b=>b[2]==='Shops & Products'||b[2]==='Food & Grocery';
-const img=(p,cls)=>'<img '+(cls?'class="'+cls+'" ':'')+'src="'+P+p+'.jpg" alt="">';
+const img=(p,cls)=>'<img '+(cls?'class="'+cls+'" ':'')+'src="'+picUrl(p)+'" alt="" loading="lazy" decoding="async">';
 
 function footer(b,name){
  return '<footer class="ft"><div class="wrap"><div class="cols">'
@@ -32,7 +36,7 @@ function L1(b,name){
  +'<div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Explore more</span></div></div></div>'
  +'<div class="book reveal"><div class="f"><label>I am looking for</label><select><option>'+esc(o[0])+'</option><option>'+esc(o[1])+'</option></select></div><div class="f"><label>Preferred date</label><input type="text" value="Choose a date"></div><div class="f"><label>Your name</label><input type="text" placeholder="Your name"></div><span class="btn">'+esc(b[7])+'</span></div>'
  +'<section class="sec"><div class="wrap"><div style="text-align:center;margin-bottom:30px"><div class="kick">What we offer</div><h2>Our '+(isShop(b)?'specialities':'services')+'</h2></div>'
- +'<div class="grid3">'+o.map((x,i)=>'<div class="card reveal"><div class="ph">'+img(i%2?altPhoto(b,i):g)+'<span class="tag">'+b[9][i]+'</span></div><div class="bd"><h3>'+esc(x)+'</h3><p>Thoughtfully planned '+esc(x).toLowerCase()+' with quality and care at '+esc(name)+'.</p></div></div>').join('')+'</div></div></section>'
+ +'<div class="grid3">'+o.map((x,i)=>'<div class="card reveal"><div class="ph">'+img(svcPic(b,i))+'<span class="tag">'+b[9][i]+'</span></div><div class="bd"><h3>'+esc(x)+'</h3><p>Thoughtfully planned '+esc(x).toLowerCase()+' with quality and care at '+esc(name)+'.</p></div></div>').join('')+'</div></div></section>'
  +'<section class="sec" style="background:var(--card)"><div class="wrap about"><div class="im">'+img(altPhoto(b,2))+'</div><div><div class="kick">About us</div><h2 style="margin:8px 0 14px">A name built on trust</h2><p class="lead">'+esc(name)+' brings experience, honest service and attention to detail to every customer. We believe every visit should feel personal.</p>'
  +'<div class="stats" style="margin-top:22px"><div><b>100%</b><span>Customer focus</span></div><div><b>★ 4.9</b><span>Happy reviews</span></div><div><b>7 days</b><span>Here for you</span></div></div></div></div></section>'
  +'<section class="sec"><div class="wrap"><div style="margin-bottom:22px"><div class="kick">Gallery</div><h2>Take a look inside</h2></div>'
@@ -53,7 +57,7 @@ function L2(b,name){
  +'<div class="chip glass c2 floaty" style="animation-delay:-2s"><i>💬</i><div><b>Live chat</b><br><span style="color:var(--mut)">We reply fast</span></div></div></div></div>'
  +'<div class="mq"><div>'+words+'</div></div>'
  +'<section class="sec"><div class="wrap"><div class="kick">What we offer</div><h2 style="margin:8px 0 26px">Designed around you</h2>'
- +'<div class="grid3">'+o.map((x,i)=>'<div class="card reveal"><div class="ph">'+img(i%2?altPhoto(b,i):g)+'</div><div class="bd"><div style="font-size:22px">'+b[9][i]+'</div><h3>'+esc(x)+'</h3><p>'+esc(x)+' at '+esc(name)+', delivered with care and modern convenience.</p></div></div>').join('')+'</div></div></section>'
+ +'<div class="grid3">'+o.map((x,i)=>'<div class="card reveal"><div class="ph">'+img(svcPic(b,i))+'</div><div class="bd"><div style="font-size:22px">'+b[9][i]+'</div><h3>'+esc(x)+'</h3><p>'+esc(x)+' at '+esc(name)+', delivered with care and modern convenience.</p></div></div>').join('')+'</div></div></section>'
  +'<section class="sec" style="padding-top:10px"><div class="wrap"><div class="glass stack2" style="display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden"><div style="min-height:300px">'+img(altPhoto(b,2)).replace('<img ','<img style="width:100%;height:100%;object-fit:cover" ')+'</div>'
  +'<div style="padding:40px"><div class="kick">Why '+esc(name)+'</div><h2 style="margin:8px 0 14px">Smart, simple and personal</h2><p style="color:var(--mut)">'+esc(name)+' combines trusted service with a modern online experience, so customers can find, enquire and book in a few taps.</p>'
  +'<div style="display:grid;gap:10px;margin-top:18px">'+['Easy online enquiry','Mobile friendly design','Quick WhatsApp replies'].map(x=>'<div class="glass" style="padding:10px 14px;border-radius:12px">✦ '+x+'</div>').join('')+'</div></div></div></div></section>'
@@ -71,7 +75,7 @@ function L3(b,name){
  +'<div class="im">'+img(g,'kb')+'<div class="badge floaty"><b>★ 4.9 / 5</b>Loved by customers</div></div></div></div>'
  +'<section class="sec" style="padding-bottom:20px"><div class="wrap"><div class="cats">'+o.map((x,i)=>'<div><i>'+b[9][i]+'</i>'+esc(x)+'</div>').join('')+'</div></div></section>'
  +'<section class="sec" style="padding-top:24px"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:20px"><div><div class="kick">'+(shop?'Popular picks':'Popular services')+'</div><h2>'+(shop?'Bestsellers this week':'Most booked this week')+'</h2></div><span class="btn o" style="color:var(--pri)">See all</span></div>'
- +'<div class="grid4">'+o.slice(0,4).map((x,i)=>'<div class="card reveal"><div class="ph">'+img(i%2?altPhoto(b,i):g)+(i===0?'<span class="tag">Popular</span>':'')+'</div><div class="bd"><h3 style="font-size:17px">'+esc(x)+'</h3><p>'+esc(x)+' from '+esc(name)+'.</p><div class="pr" style="margin-top:6px">Enquire for details</div><span class="add">'+(shop?'+ Add enquiry':'Book now')+'</span></div></div>').join('')+'</div></div></section>'
+ +'<div class="grid4">'+o.slice(0,4).map((x,i)=>'<div class="card reveal"><div class="ph">'+img(svcPic(b,i))+(i===0?'<span class="tag">Popular</span>':'')+'</div><div class="bd"><h3 style="font-size:17px">'+esc(x)+'</h3><p>'+esc(x)+' from '+esc(name)+'.</p><div class="pr" style="margin-top:6px">Enquire for details</div><span class="add">'+(shop?'+ Add enquiry':'Book now')+'</span></div></div>').join('')+'</div></div></section>'
  +'<section class="sec" style="background:var(--card)"><div class="wrap stack2" style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center"><div><div class="kick">About '+esc(name)+'</div><h2 style="margin:8px 0 12px">Friendly service, every time</h2><p class="lead">From the first enquiry to the final step, '+esc(name)+' keeps things simple, quick and reliable.</p>'
  +'<div class="stats" style="margin-top:18px"><div><b>Fast</b><span>Quick replies</span></div><div><b>Trusted</b><span>Local business</span></div><div><b>Easy</b><span>Online enquiry</span></div></div></div>'
  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+[altPhoto(b,1),altPhoto(b,2),altPhoto(b,3),g].map(x=>'<div style="height:150px;border-radius:16px;overflow:hidden">'+fill(img(x))+'</div>').join('')+'</div></div></section>'
@@ -92,9 +96,14 @@ function L4(b,name){
  +'<section class="sec" style="background:var(--acc);color:#fff;text-align:center"><div class="wrap"><h2 style="font-style:italic">“'+t+'”</h2><p style="opacity:.8;margin:14px 0 22px">We would love to hear from you.</p><span class="btn">'+esc(b[7])+'</span></div></section>'
  +footer(b,name);
 }
-const FX=window.__FXBUILD?window.__FXBUILD({esc,img,altPhoto,nav,footer,isShop,S}):{};
-const LAYOUT=Object.assign({L1,L2,L3,L4},FX);
+const FX=window.__FXBUILD?window.__FXBUILD({esc,img,altPhoto,svcPic,nav,footer,isShop,S}):{};
+const PLUS=window.__PLUSBUILD?window.__PLUSBUILD({esc,img,svcPic,nav,footer,isShop,S}):{};
+const LAYOUT=Object.assign({L1,L2,L3,L4},PLUS,FX);
 const TPLS=DESIGNS.concat([
+ {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
+ {k:'L14',name:'Heritage',desc:'Indian motifs · arched photos',pal:14,fx:0},
+ {k:'L15',name:'Split Showcase',desc:'Colour panel · numbered services',pal:2,fx:0},
+ {k:'L16',name:'Photo Story',desc:'Big photos · booking card',pal:8,fx:0},
  {k:'L5',name:'Hologram AR',desc:'AR viewfinder · live markers',pal:2,fx:1},
  {k:'L6',name:'Neon Grid',desc:'Cyber grid · glowing neon',pal:4,fx:1},
  {k:'L7',name:'Orbit Portal',desc:'Glowing portal · orbit rings',pal:5,fx:1},
@@ -105,14 +114,15 @@ const TPLS=DESIGNS.concat([
  {k:'L12',name:'Data Stream',desc:'Light streams · digital type',pal:4,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
-const isDark=k=>k!=='L1'&&k!=='L3'&&k!=='L4';
+const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1};
+const isDark=k=>!LIGHT[k];
 function tplStyle(p,k){return '--pri:'+p.pri+';--pri2:'+p.pri2+';--acc:'+p.acc+';'+(isDark(k)?'':'--card:'+p.card+';--bg:'+p.bg+';');}
 let tplFilter='all';
 
-let flashT, fxT;
+let flashT, tourOn=false, tourRAF=0, viewMode='show';
 function chosenNow(){
  const b=S.biz, d=TPLS[S.dz], p=PAL[S.pal];
- return {biz:b[1],design:d.name,mood:p.n,name:S.name||'',tag:S.tag||'',photo:P+b[3]+'.jpg',pri:p.pri,acc:p.acc,tpl:S.dz,at:Date.now()};
+ return {biz:b[1],design:d.name,mood:p.n,name:S.name||'',tag:S.tag||'',photo:picUrl(b[3]),pri:p.pri,acc:p.acc,tpl:S.dz,at:Date.now()};
 }
 function wantHref(){
  const chosen=chosenNow();
@@ -121,25 +131,30 @@ function wantHref(){
  const h='requirement.html?'+qp.toString();
  ['#want','#want2'].forEach(q=>{const a=$(q); if(a){a.href=h; a.removeAttribute('target');}});
 }
+/* paint one screen: the template at its natural width, zoomed to fit the device screen */
+function paint(scr, mob, natural){
+ const b=S.biz, d=TPLS[S.dz], p=PAL[S.pal], name=S.name||b[5], fx=d.k in FX;
+ const keep=scr.scrollTop/(scr.scrollHeight-scr.clientHeight||1);
+ scr.innerHTML='<div class="S '+d.k+(fx?' FX':'')+(mob?' m':'')+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,name)+'</div>';
+ const root=scr.firstChild, W=scr.clientWidth||natural;
+ const z=W/natural; root.style.width=natural+'px'; root.style.zoom=z;
+ if(mob) scr.querySelectorAll('.stack2,.about').forEach(e=>e.style.gridTemplateColumns='1fr');
+ return keep;
+}
 function render(animate){
  const b=S.biz, d=TPLS[S.dz], p=PAL[S.pal];
  const name=S.name||b[5];
- const scr=$('#screen');
- const mob=S.dev==='phone';
- const fx=d.k in FX;
- scr.innerHTML='<div class="S '+d.k+(fx?' FX':'')+(mob?' m':'')+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,name)+'</div>';
- const W=scr.clientWidth, root=scr.firstChild;
- if(W>=700 && !mob){ const z=Math.min(W/1280,1.15); root.style.width=(W/z)+'px'; root.style.zoom=z; }
- else if(W>0 && W<700){ root.classList.add('m'); scr.querySelectorAll('.stack2,.about').forEach(e=>e.style.gridTemplateColumns='1fr'); }
- scr.scrollTop=0;
+ const scr=$('#screen'), ps=$('#pscreen');
+ paint(scr,false,1280); paint(ps,true,390);
+ if(animate){ scr.scrollTop=0; ps.scrollTop=0; }
  $('#url').textContent='www.'+slug(name)+'.in';
- $('#now').innerHTML='<b>'+esc(name)+'</b> · '+esc(b[1])+' · '+esc(d.name)+' · '+esc(p.n);
+ $('#now').innerHTML='<img src="'+picUrl(b[3])+'" alt=""><div><b>'+esc(name)+'</b><span>'+esc(b[1])+' · '+esc(d.name)+' · '+esc(p.n)+'</span></div>';
+ const st=$('#s3stage'); st.style.setProperty('--glow',p.pri); st.style.setProperty('--glow2',p.pri2);
  wantHref();
  if(animate){
   const f=$('#flash');f.classList.add('show');clearTimeout(flashT);flashT=setTimeout(()=>f.classList.remove('show'),900);
-  const x=$('#pvfx'), dev=$('#device');
-  if(x){ x.classList.remove('go'); void x.offsetWidth; x.classList.add('go'); clearTimeout(fxT); fxT=setTimeout(()=>x.classList.remove('go'),1100); }
-  if(dev){ dev.classList.remove('swap'); void dev.offsetWidth; dev.classList.add('swap'); }
+  ['#lap','#phone'].forEach((q,i)=>{const el=$(q); el.classList.remove('swap'); void el.offsetWidth; setTimeout(()=>el.classList.add('swap'),i*140);});
+  nudge();
  }
 }
 function fitThumbs(){
@@ -148,56 +163,201 @@ function fitThumbs(){
 let group='All', query='';
 function drawBiz(){
  const list=B.filter(b=>(group==='All'||b[2]===group)&&(!query||(b[1]+' '+b[5]).toLowerCase().includes(query)));
- $('#bizgrid').innerHTML=list.map(b=>'<button type="button" class="biz'+(b===S.biz?' on':'')+'" data-id="'+b[0]+'" title="'+esc(b[1])+'"><img loading="lazy" src="'+P+b[3]+'.jpg" alt=""><span>'+b[4]+' '+esc(b[1])+'</span></button>').join('')||'<div class="none">No match. Try another word.</div>';
+ $('#bizgrid').innerHTML=list.map(b=>'<button type="button" class="biz'+(b===S.biz?' on':'')+'" data-id="'+b[0]+'" title="'+esc(b[1])+'" aria-pressed="'+(b===S.biz)+'"><img loading="lazy" src="'+picUrl(b[3])+'" alt=""><span>'+b[4]+' '+esc(b[1])+'</span></button>').join('')||'<div class="none">No match. Try another word.</div>';
  $('#bizcount').textContent=B.length+' types';
 }
 function drawChips(){ $('#chips').innerHTML=['All',...GROUPS].map(g=>'<button type="button" class="chip'+(g===group?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join(''); }
+let tplFilter2='all';
 function drawDesigns(){
  const b=S.biz, name=S.name||b[5], p=PAL[S.pal];
- const idx=B.indexOf(b);
  $('#designs').innerHTML=TPLS.map((d,i)=>{
-  if(tplFilter==='fx'&&!d.fx) return '';
-  if(tplFilter==='classic'&&d.fx) return '';
+  if(tplFilter2==='fx'&&!d.fx) return '';
+  if(tplFilter2==='classic'&&d.fx) return '';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th"><div class="mini"><div class="S '+d.k+(fx?' FX':'')+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,name)+'</div></div><span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(d.fx?'<span class="fxb">FUTURISTIC</span>':'')+(i===S.dz?'<span class="pick">✓ Selected</span>':'')+'</div><div class="meta"><b>'+esc(d.name)+'</b><span>'+esc(d.desc)+'</span></div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th"><div class="mini"><div class="S '+d.k+(fx?' FX':'')+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,name)+'</div></div><span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(d.fx?'<span class="fxb">FUTURISTIC</span>':'')+(i===S.dz?'<span class="pick">✓ Selected</span>':'')+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small></div></button>';
  }).join('');
  $('#designs').querySelectorAll('.mini img').forEach(im=>{im.loading='lazy';});
- const tc=$('#tplcount'); if(tc) tc.textContent=TPLS.length+' templates · '+(B.length*TPLS.length)+' designs';
+ const tc=$('#tplcount'); if(tc) tc.textContent=TPLS.length+' templates';
  fitThumbs();
 }
-function drawPal(){ const mn=$('#moodname'); if(mn) mn.textContent=PAL[S.pal].n; $('#pal').innerHTML=PAL.map((p,i)=>'<button type="button" class="'+(i===S.pal?'on':'')+'" data-p="'+i+'" title="'+esc(p.n)+'"><i style="background:linear-gradient(135deg,'+p.pri+' 0 55%,'+p.pri2+' 55% 80%,'+p.acc+' 80%)"></i></button>').join(''); }
+function drawPal(){ const mn=$('#moodname'); if(mn) mn.textContent=PAL[S.pal].n; $('#pal').innerHTML=PAL.map((p,i)=>'<button type="button" class="'+(i===S.pal?'on':'')+'" data-p="'+i+'" title="'+esc(p.n)+'" aria-label="'+esc(p.n)+'"><i style="background:linear-gradient(135deg,'+p.pri+' 0 55%,'+p.pri2+' 55% 80%,'+p.acc+' 80%)"></i></button>').join(''); }
 function selectBiz(b){
- S.biz=b; S.pal=TPLS[S.dz].pal;
+ S.biz=b; S.pal=bizPal(b);
  S.name='';S.tag='';$('#bname').value='';$('#btag').value='';$('#bname').placeholder=b[5];$('#btag').placeholder=b[6];
  drawBiz();drawDesigns();drawPal();render(true);
 }
 $('#bizgrid').addEventListener('click',e=>{const el=e.target.closest('.biz');if(!el)return;selectBiz(B.find(x=>x[0]===el.dataset.id));});
 $('#chips').addEventListener('click',e=>{const el=e.target.closest('.chip');if(!el)return;group=el.dataset.g;drawChips();drawBiz();});
 $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();drawBiz();});
-$('#designs').addEventListener('click',e=>{const el=e.target.closest('.dz');if(!el)return;S.dz=+el.dataset.d;S.pal=TPLS[S.dz].pal;drawDesigns();drawPal();render(true);});
-const tf=$('#tfilter'); if(tf) tf.addEventListener('click',e=>{const el=e.target.closest('[data-f]');if(!el)return;tplFilter=el.dataset.f;tf.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===el));drawDesigns();});
+$('#designs').addEventListener('click',e=>{const el=e.target.closest('.dz');if(!el)return;S.dz=+el.dataset.d;drawDesigns();drawPal();render(true);});
+$('#tfilter').addEventListener('click',e=>{const el=e.target.closest('[data-f]');if(!el)return;tplFilter2=el.dataset.f;$('#tfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===el));drawDesigns();});
 $('#pal').addEventListener('click',e=>{const el=e.target.closest('[data-p]');if(!el)return;S.pal=+el.dataset.p;drawPal();drawDesigns();render(true);});
+let thumbT;
 $('#bname').addEventListener('input',e=>{S.name=e.target.value.trim();render(false);clearTimeout(thumbT);thumbT=setTimeout(drawDesigns,350);});
 $('#btag').addEventListener('input',e=>{S.tag=e.target.value;render(false);clearTimeout(thumbT);thumbT=setTimeout(drawDesigns,350);});
-let thumbT;
-$('#rand').addEventListener('click',()=>{const b=B[Math.floor(Math.random()*B.length)];S.dz=Math.floor(Math.random()*TPLS.length);selectBiz(b);S.pal=Math.floor(Math.random()*PAL.length);drawPal();drawDesigns();render(true);const on=$('.biz.on');if(on)on.scrollIntoView({block:'nearest',behavior:'smooth'});});
-document.querySelectorAll('.seg button').forEach(btn=>btn.addEventListener('click',()=>{S.dev=btn.dataset.dev;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===btn));$('#device').className='device '+S.dev;render(false);}));
-function setTab(m){document.querySelectorAll('.mtabs button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));$('#studioShell').dataset.m=m;if(m==='preview')render(false);if(m==='tpl'){fitThumbs();const on=$('#designs .dz.on');if(on)on.scrollIntoView({block:'nearest'});}const c=m==='biz'?$('#ctrl'):m==='tpl'?$('#tplcol'):null;if(c)c.scrollTop=0;}
-document.querySelectorAll('.mtabs button, .nextm, .pvfoot [data-m]').forEach(btn=>btn.addEventListener('click',()=>setTab(btn.dataset.m)));
-window.addEventListener('resize',fitThumbs);
-window.addEventListener('resize',()=>render(false));
+
+/* ---------- steps (tabs) ---------- */
+const ORDER=['biz','tpl','style'];
+const NEXT={biz:'Next: pick a template →',tpl:'Next: make it yours →',style:'See it in 3D →'};
+function setTab(m){
+ const shell=$('#studioShell');
+ shell.dataset.m=m;
+ document.querySelectorAll('.s3tabs button').forEach(x=>{x.classList.toggle('on',x.dataset.m===m);x.setAttribute('aria-selected',String(x.dataset.m===m));});
+ const nx=$('#s3next'); if(ORDER.includes(m)) nx.textContent=NEXT[m];
+ if(m==='tpl'){ requestAnimationFrame(()=>{fitThumbs();const on=$('#designs .dz.on');if(on)on.scrollIntoView({block:'nearest'});}); }
+ if(m==='preview'){ requestAnimationFrame(()=>{fitStage();render(false);}); }
+ const pane=document.querySelector('.s3pane[data-pane="'+m+'"]'); if(pane) pane.scrollTop=0;
+}
+document.querySelectorAll('.s3tabs button, .s3pvfoot [data-m]').forEach(btn=>btn.addEventListener('click',()=>setTab(btn.dataset.m)));
+$('#s3next').addEventListener('click',()=>{
+ const m=$('#studioShell').dataset.m, i=ORDER.indexOf(m);
+ if(i<ORDER.length-1) setTab(ORDER[i+1]);
+ else if(matchMedia('(max-width:900px)').matches) setTab('preview');
+ else { setView('show'); startTour(); }
+});
+
+/* ---------- 3D stage ---------- */
+const stage=$('#s3stage'), scene=$('#s3scene'), fit=$('#s3fit'), rig=$('#s3rig');
+const VIEWS={show:{rx:15,ry:-20},desk:{rx:9,ry:0},phone:{rx:3,ry:0}};
+let rx=VIEWS.show.rx, ry=VIEWS.show.ry, trx=rx, try_=ry, anim=0;
+function applyRig(){ rig.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)'; }
+function ease(){
+ cancelAnimationFrame(anim);
+ const step=()=>{ rx+=(trx-rx)*0.09; ry+=(try_-ry)*0.09; applyRig();
+  if(Math.abs(trx-rx)>0.02||Math.abs(try_-ry)>0.02) anim=requestAnimationFrame(step); };
+ anim=requestAnimationFrame(step);
+}
+function fitStage(){
+ const w=scene.clientWidth, h=scene.clientHeight; if(!w||!h) return;
+ const narrow=w<700;
+ const bw=viewMode==='phone'?520:(narrow?1120:1360), bh=viewMode==='phone'?980:(narrow?760:820);
+ const s=Math.min(w/bw, h/bh);
+ fit.style.transform='scale('+s.toFixed(4)+')';
+ stage.classList.toggle('narrow',narrow);
+}
+function setView(v){
+ viewMode=v; stage.dataset.view=v;
+ document.querySelectorAll('.s3views button').forEach(x=>{x.classList.toggle('on',x.dataset.view===v);x.setAttribute('aria-pressed',String(x.dataset.view===v));});
+ trx=VIEWS[v].rx; try_=VIEWS[v].ry; ease(); fitStage();
+}
+document.querySelectorAll('.s3views button').forEach(b=>b.addEventListener('click',()=>{stopTour();setView(b.dataset.view);}));
+function nudge(){ /* a small turn when the design changes, then settle back */
+ if(dragging) return; const base=try_; try_=base+(viewMode==='show'?8:4); ease(); setTimeout(()=>{try_=base;ease();},420);
+}
+/* drag to turn (outside the screens; on the screens a drag scrolls the website) */
+let dragging=false, sx=0, sy=0, srx=0, sry=0, moved=false;
+scene.addEventListener('pointerdown',e=>{
+ if(e.target.closest('.s3screen,.s3pscreen')) return;
+ if(e.pointerType==='mouse'&&e.button!==0) return;
+ dragging=true; moved=false; sx=e.clientX; sy=e.clientY; srx=trx; sry=try_; scene.setPointerCapture(e.pointerId); scene.classList.add('grab'); stopTour();
+});
+scene.addEventListener('pointermove',e=>{
+ if(!dragging) return; const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)+Math.abs(dy)>3) moved=true;
+ try_=Math.max(-55,Math.min(55,sry+dx*0.25)); trx=Math.max(-8,Math.min(28,srx-dy*0.18)); ease();
+ $('#s3hint').classList.add('gone');
+});
+const endDrag=()=>{ if(!dragging) return; dragging=false; scene.classList.remove('grab'); };
+scene.addEventListener('pointerup',endDrag); scene.addEventListener('pointercancel',endDrag);
+/* gentle parallax when the mouse moves over the stage */
+scene.addEventListener('mousemove',e=>{
+ if(dragging) return; const r=scene.getBoundingClientRect();
+ const px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+ scene.style.setProperty('--px',px.toFixed(3)); scene.style.setProperty('--py',py.toFixed(3));
+});
+['#screen','#pscreen'].forEach(q=>$(q).addEventListener('wheel',()=>stopTour(),{passive:true}));
+['#screen','#pscreen'].forEach(q=>$(q).addEventListener('touchstart',()=>stopTour(),{passive:true}));
+
+/* tour: scroll both screens slowly from top to bottom and back, the camera drifting with it */
+function startTour(){
+ if(tourOn) return; tourOn=true; const btn=$('#s3tour'); btn.classList.add('on'); btn.setAttribute('aria-pressed','true'); btn.innerHTML='&#10073;&#10073; Pause tour';
+ const scr=$('#screen'), ps=$('#pscreen'); let t0=performance.now();
+ const base={rx:trx,ry:try_};
+ const step=now=>{
+  if(!tourOn) return;
+  const t=(now-t0)/1000, T=16, k=(t%T)/T, w=k<0.5?k*2:2-k*2, e=w<0.5?2*w*w:1-Math.pow(-2*w+2,2)/2;
+  scr.scrollTop=e*(scr.scrollHeight-scr.clientHeight); ps.scrollTop=e*(ps.scrollHeight-ps.clientHeight);
+  if(viewMode==='show'){ try_=base.ry+Math.sin(t*0.35)*9; trx=base.rx+Math.sin(t*0.27)*3; rx=trx; ry=try_; applyRig(); }
+  tourRAF=requestAnimationFrame(step);
+ };
+ tourRAF=requestAnimationFrame(step);
+}
+function stopTour(){ if(!tourOn) return; tourOn=false; cancelAnimationFrame(tourRAF); const btn=$('#s3tour'); btn.classList.remove('on'); btn.setAttribute('aria-pressed','false'); btn.innerHTML='&#9654; Tour the site'; }
+$('#s3tour').addEventListener('click',()=>tourOn?stopTour():startTour());
+
+
+/* ---------- surprise me: shuffle through designs while the devices spin, then reveal ---------- */
+let shuffling=false;
+const rnd=n=>Math.floor(Math.random()*n);
+function burst(){
+ const el=$('#s3burst'); el.innerHTML='';
+ const p=PAL[S.pal], cols=[p.pri,p.pri2,'#fff','#f3dfa8'];
+ for(let i=0;i<46;i++){
+  const s=document.createElement('i'), a=Math.random()*Math.PI*2, d=160+Math.random()*320;
+  s.style.setProperty('--x',(Math.cos(a)*d).toFixed(0)+'px'); s.style.setProperty('--y',(Math.sin(a)*d*0.7-60).toFixed(0)+'px');
+  s.style.setProperty('--r',rnd(720)+'deg'); s.style.background=cols[i%cols.length]; s.style.animationDelay=(Math.random()*0.12).toFixed(2)+'s';
+  if(i%3===0) s.className='st';
+  el.appendChild(s);
+ }
+ el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+}
+function surprise(){
+ if(shuffling) return; shuffling=true; stopTour();
+ $('#s3reveal').hidden=true;
+ if(matchMedia('(max-width:900px)').matches) setTab('preview');
+ if(viewMode!=='show') setView('show');
+ const sh=$('#s3shuffle'); sh.classList.add('on'); stage.classList.add('shuffling');
+ const oldGroup=S.biz[2];
+ let fin=B[rnd(B.length)]; for(let k=0;k<10&&fin[2]===oldGroup;k++) fin=B[rnd(B.length)];
+ const finDz=rnd(TPLS.length);
+ const fits=(BIZPAL&&BIZPAL[fin[0]])||[];
+ const finPal=Math.random()<0.75&&fits.length?fits[rnd(fits.length)]:rnd(PAL.length);
+ const t0=performance.now(), T=2300, base=try_;
+ cancelAnimationFrame(anim);
+ let next=0, gap=90;
+ const spin=now=>{
+  const k=Math.min(1,(now-t0)/T), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  ry=base+360*e; try_=ry; rx=VIEWS.show.rx+Math.sin(k*Math.PI)*8; trx=rx; applyRig();
+  if(now-t0>next && k<0.86){
+   const b=B[rnd(B.length)]; S.biz=b; S.dz=rnd(TPLS.length); S.pal=rnd(PAL.length); S.name=''; S.tag='';
+   $('#s3shufTxt').textContent=b[4]+'  '+b[1]+' · '+TPLS[S.dz].name;
+   render(false); next+=gap; gap*=1.16;
+  }
+  if(k<1){ anim=requestAnimationFrame(spin); return; }
+  ry=base; try_=base; applyRig();
+  S.biz=fin; S.dz=finDz; S.pal=finPal; S.name=''; S.tag='';
+  $('#bname').value='';$('#btag').value='';$('#bname').placeholder=fin[5];$('#btag').placeholder=fin[6];
+  group='All'; query=''; $('#q').value=''; drawChips(); drawBiz(); drawDesigns(); drawPal();
+  render(true); burst();
+  sh.classList.remove('on'); stage.classList.remove('shuffling');
+  $('#s3revName').textContent=fin[5];
+  $('#s3revMeta').textContent=fin[1]+' · '+TPLS[finDz].name+' template · '+PAL[finPal].n;
+  stage.classList.add('revealing'); const rv=$('#s3reveal'); rv.hidden=false; rv.classList.remove('in'); void rv.offsetWidth; rv.classList.add('in');
+  const on=$('.biz.on'); if(on) on.scrollIntoView({block:'nearest'});
+  shuffling=false;
+ };
+ anim=requestAnimationFrame(spin);
+}
+$('#rand').addEventListener('click',surprise);
+$('#s3surp').addEventListener('click',surprise);
+$('#s3again').addEventListener('click',surprise);
+$('#s3keep').addEventListener('click',()=>{ $('#s3reveal').hidden=true; stage.classList.remove('revealing'); startTour(); });
+/* skip: straight to the requirement form, without a chosen design */
+$('#s3skip').addEventListener('click',e=>{ e.preventDefault(); const src='requirement.html?embed=1&nodesign=1';
+ if(window.__cine && window.__cine.form) window.__cine.form('website',src); else location.href='requirement.html?nodesign=1'; });
+
+window.addEventListener('resize',()=>{fitStage();fitThumbs();render(false);});
+if(window.ResizeObserver) new ResizeObserver(()=>{fitStage();}).observe(scene);
 $('#nbiz').textContent=B.length; $('#ndz').textContent=B.length*TPLS.length;
-$('#bname').placeholder=S.biz[5];$('#btag').placeholder=S.biz[6];
 
 const qp=new URLSearchParams(location.search);
-if(qp.get('biz')){ const b=B.find(x=>x[0]===qp.get('biz')); if(b){S.biz=b;S.pal=DESIGNS[0].pal;} }
-if(qp.get('design')){ S.dz=(+qp.get('design'))%TPLS.length; S.pal=TPLS[S.dz].pal; if(qp.get('pal')) S.pal=(+qp.get('pal'))%PAL.length; }
-if(qp.get('dev')==='phone'){ S.dev='phone'; $('#device').className='device phone'; document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.dev==='phone')); }
-if(qp.get('m')==='preview'){ $('#studioShell').dataset.m='preview'; document.querySelectorAll('.mtabs button').forEach(x=>x.classList.toggle('on',x.dataset.m==='preview')); }
+if(qp.get('biz')){ const b=B.find(x=>x[0]===qp.get('biz')); if(b){S.biz=b;S.pal=bizPal(b);} }
+if(qp.get('design')){ S.dz=(+qp.get('design'))%TPLS.length; if(qp.get('pal')) S.pal=(+qp.get('pal'))%PAL.length; }
 $('#bname').placeholder=S.biz[5];$('#btag').placeholder=S.biz[6];
-drawChips();drawBiz();drawDesigns();drawPal();render(false);
+drawChips();drawBiz();drawDesigns();drawPal();
+setView(qp.get('view')&&VIEWS[qp.get('view')]?qp.get('view'):'show');
+render(false); applyRig();
+if(qp.get('m')) setTab(qp.get('m'));
 
-render(false);
 function openBuy(e){
  e.preventDefault();
  wantHref();
@@ -208,5 +368,5 @@ function openBuy(e){
  else location.href=h;
 }
 ['#want','#want2'].forEach(q=>{ const a=$(q); if(a) a.addEventListener('click', openBuy); });
-window.STUDIO={S,B,TPLS,render,fitThumbs};
+window.STUDIO={S,B,TPLS,render:(a)=>{fitStage();render(a);},redraw:()=>{drawBiz();drawDesigns();render(false);},fitThumbs,setView,startTour,stopTour,setTab};
 })();

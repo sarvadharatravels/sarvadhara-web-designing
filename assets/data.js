@@ -78,6 +78,32 @@ const B=[
 ['cleaning','Cleaning Services','Services','office','🧽','SparkleHome Cleaning','A cleaner space, a lighter mind','Book a cleaning',['Home Deep Clean','Office Cleaning','Sofa & Carpet','Water Tank','Pest Control','Move-in Clean'],['🏠','🏢','🛋️','🚰','🐜','📦']],
 ['mechanic','Automobile Service','Services','mechanic','🔧','Torque Auto Care','Expert service for every vehicle','Book a service',['Car Service','Bike Service','Denting & Paint','AC Service','Tyres','Pickup & Drop'],['🚗','🏍️','🎨','❄️','🛞','🚚']],
 ['temple','Temples & Trusts','Services','temple','🛕','Arulmigu Temple Trust','Tradition, devotion and community service','View pooja timings',['Daily Pooja','Festivals','Annadhanam','Online Donation','Hall Booking','History'],['🪔','🎉','🍛','🙏','🏛️','📜']],
+['pg','Hostels & PG','Stay & Travel','hotelroom','🛏️','Comfort Nest PG','Safe, clean stays close to work and college','Check rooms',['Single Rooms','Shared Rooms','Home-style Food','Wi-Fi & Laundry','24x7 Security','Monthly Plans'],['🛏️','👥','🍲','📶','🛡️','📅']],
+['tiffin','Tiffin & Home Food','Food & Grocery','food','🍱','Amma\u2019s Kitchen Tiffins','Home-cooked meals, delivered hot','Start a plan',['Veg Thali','Breakfast Tiffin','Lunch Box','Dinner Plans','Office Delivery','Festival Specials'],['🥗','🍳','🍱','🌙','🏢','🎉']],
+['dairy','Dairy & Milk','Food & Grocery','farm','🥛','PureDrop Dairy','Fresh milk at your door every morning','Subscribe now',['Fresh Milk','Curd & Buttermilk','Paneer','Ghee','Butter','Daily Subscription'],['🥛','🥣','🧀','🫙','🧈','📅']],
+['meat','Meat & Fish Shops','Food & Grocery','food','🐟','SeaCatch Fresh','Fresh catch, cleaned and cut your way','Order fresh',['Fresh Fish','Prawns & Crab','Chicken','Mutton','Ready to Cook','Home Delivery'],['🐟','🦐','🍗','🍖','🔪','🚚']],
+['optical','Opticals','Shops & Products','products','👓','ClearView Opticals','See better, look sharper','Book an eye test',['Eye Testing','Spectacle Frames','Sunglasses','Contact Lenses','Kids Eyewear','Repairs'],['👁️','👓','🕶️','🔵','🧒','🔧']],
+['tailor','Tailors & Boutiques','Shops & Products','fashion','🧵','Stitch & Style Boutique','Perfect fit, stitched with care','Book a fitting',['Blouse Stitching','Bridal Wear','Kurtis & Salwar','Men\u2019s Tailoring','Alterations','Embroidery'],['🧵','👰','👗','👔','✂️','🪡']],
+['bikes','Bike Showrooms','Shops & Products','mechanic','🏍️','RideOn Motors','Your next ride starts here','Book a test ride',['New Bikes','Electric Scooters','Test Rides','Easy Finance','Service Centre','Accessories'],['🏍️','🛵','🏁','💳','🔧','🪖']],
+['cars','Car Showrooms','Shops & Products','city','🚘','Velocity Cars','Drive home the car you deserve','Book a test drive',['New Cars','Pre-owned Cars','Test Drives','Car Loans','Insurance','Service Booking'],['🚘','🔄','🏁','💳','🛡️','🔧']],
+['perfume','Perfume & Attar','Shops & Products','products','🌸','Itr Mahal Fragrances','Fragrances that leave a memory','Shop scents',['Attars','Perfumes','Bakhoor','Gift Sets','Custom Blends','Wholesale'],['🌸','🧴','🔥','🎁','⚗️','📦']],
+['electrician','Electricians & Plumbers','Build & Property','construction','💡','FixRight Home Services','Quick, safe repairs at your doorstep','Book a technician',['Electrical Repairs','Wiring','Plumbing','Water Heaters','Fans & Lights','Emergency Visits'],['💡','🔌','🚰','🔥','🌀','🚨']],
+['landscape','Landscaping & Gardens','Build & Property','farm','🌳','GreenScape Gardens','Beautiful gardens, designed for living','Plan my garden',['Garden Design','Lawns','Terrace Gardens','Vertical Gardens','Irrigation','Maintenance'],['🌳','🌱','🏙️','🪴','💧','✂️']],
+['driving','Driving Schools','Education','city','🚦','SafeDrive Academy','Learn to drive with confidence','Book a lesson',['Car Training','Two-wheeler Training','Licence Help','Highway Driving','Women Instructors','Refresher Classes'],['🚗','🛵','🪪','🛣️','👩‍🏫','🔁']],
+['abroad','Study Abroad Consultants','Education','travel','🎓','GlobalPath Education','Your future, anywhere in the world','Free counselling',['Course Selection','University Applications','Visa Guidance','IELTS & PTE','Scholarships','Pre-departure'],['📚','🏛️','🛂','🗣️','🏅','✈️']],
+['academy','Sports Academies','Education','sports','🏏','Champions Sports Academy','Train hard, play smart, win together','Join a trial',['Cricket Coaching','Football','Badminton','Swimming','Fitness Training','Summer Camps'],['🏏','⚽','🏸','🏊','💪','☀️']],
+['physio','Physiotherapy','Health & Care','doctor','🦴','MoveWell Physio','Move freely, live fully','Book a session',['Back & Neck Pain','Sports Injuries','Post-surgery Rehab','Knee Care','Home Visits','Posture Correction'],['🦴','🏃','🩹','🦵','🏠','🧍']],
+['vet','Veterinary Clinics','Health & Care','pets','🐾','PawCare Vet Clinic','Gentle care for your best friend','Book a vet visit',['Check-ups','Vaccinations','Surgery','Dental Care','Grooming','Emergency Care'],['🩺','💉','🏥','🦷','🛁','🚨']],
+['eye','Eye Hospitals','Health & Care','hospital','👁️','BrightSight Eye Hospital','Expert care for every eye','Book an eye check',['Eye Check-ups','Cataract Surgery','LASIK','Retina Care','Kids Eye Care','Glaucoma'],['👁️','🔬','✨','🩺','🧒','💧']],
+['eldercare','Elder Care & Nursing','Health & Care','hospital','🧓','GoldenYears Care','Caring for your loved ones like family','Talk to us',['Home Nursing','Elder Companions','Physiotherapy','Medicine Support','Day Care','Doctor Visits'],['🩺','🤝','🦵','💊','🏡','👨‍⚕️']],
+['makeup','Bridal Makeup Artists','Beauty & Fitness','salon','💄','Glow by Meera','Your most beautiful day, perfected','Book a trial',['Bridal Makeup','Party Makeup','Hairstyling','Saree Draping','Engagement Looks','Pre-bridal Care'],['👰','✨','💇','🥻','💍','🌸']],
+['tattoo','Tattoo Studios','Beauty & Fitness','art','🖋️','InkSoul Tattoo Studio','Art that stays with you','Book a consult',['Custom Tattoos','Fine Line','Cover-ups','Piercing','Portrait Tattoos','Aftercare'],['🖋️','〰️','🔄','💎','🖼️','🧴']],
+['coworking','Co-working Spaces','Services','office','🏢','HiveWorks Co-working','Work better, together','Book a tour',['Hot Desks','Private Cabins','Meeting Rooms','Virtual Office','Event Space','High-speed Wi-Fi'],['💻','🚪','🗣️','📮','🎤','📶']],
+['banquet','Banquet & Marriage Halls','Services','wedding','🏛️','Grand Mahal Convention','Celebrations made grand','Check dates',['Wedding Hall','Reception','Dining Hall','Décor','Catering','Parking'],['💒','🎊','🍽️','🌸','🍛','🅿️']],
+['packers','Packers & Movers','Services','warehouse','📦','SafeShift Packers','Move home without the stress','Get a quote',['Home Shifting','Office Relocation','Packing','Car Transport','Storage','Insurance'],['🏠','🏢','📦','🚗','🏬','🛡️']],
+['security','Security Services','Services','office','🛡️','ShieldForce Security','Trained guards you can trust','Request a guard',['Security Guards','CCTV Installation','Event Security','Bouncers','Housekeeping','Facility Management'],['💂','📹','🎪','🕴️','🧹','🏢']],
+['ngo','NGOs & Charities','Services','kids','🤝','Hope Foundation','Small acts, big change','Donate now',['Education','Health Camps','Food Drives','Volunteering','Women Empowerment','Donate'],['📚','🩺','🍚','🙋','👩','💝']],
+['startup','Startups & Apps','Services','laptop2','🚀','LaunchPad Labs','Software that grows with you','Book a demo',['Product Tour','Features','Pricing','Integrations','Customer Stories','Support'],['🧭','⚙️','💰','🔗','⭐','💬']],
 ];
 const GROUPS=[...new Set(B.map(b=>b[2]))];
 const DESIGNS=[
@@ -93,7 +119,28 @@ const PAL=[
  {n:'Ruby',pri:'#b3273e',pri2:'#f2a6b3',acc:'#2a0d14',card:'#fbeef0',bg:'#ffffff'},
  {n:'Neon Violet',pri:'#8b5cf6',pri2:'#22d3ee',acc:'#0a0714',card:'#f3f0fb',bg:'#ffffff'},
  {n:'Sunset Orange',pri:'#e36414',pri2:'#ffc38b',acc:'#2b1508',card:'#fdf1e8',bg:'#ffffff'},
+ {n:'Saffron',pri:'#d9730d',pri2:'#ffd08a',acc:'#2b1606',card:'#fff4e6',bg:'#fffaf3'},
+ {n:'Teal Care',pri:'#0e8a86',pri2:'#9fe3dc',acc:'#0a2b2d',card:'#eaf7f5',bg:'#ffffff'},
+ {n:'Rose Blush',pri:'#c2185b',pri2:'#f8bbd0',acc:'#3a0d1d',card:'#fdf0f4',bg:'#fffafc'},
+ {n:'Forest Green',pri:'#2e7d32',pri2:'#b5dfa0',acc:'#10240f',card:'#f0f7ec',bg:'#ffffff'},
+ {n:'Charcoal Mono',pri:'#2b2b2b',pri2:'#c9c4bc',acc:'#111111',card:'#f3f2ef',bg:'#ffffff'},
+ {n:'Lavender',pri:'#6a4fbf',pri2:'#d3c4f7',acc:'#1d1433',card:'#f4f0fd',bg:'#ffffff'},
+ {n:'Chocolate',pri:'#7b4a2a',pri2:'#e6c6a2',acc:'#2a1810',card:'#f8efe6',bg:'#fffaf5'},
+ {n:'Sky Blue',pri:'#0288d1',pri2:'#b3e5fc',acc:'#062436',card:'#eef8fd',bg:'#ffffff'},
+ {n:'Temple Maroon',pri:'#8e1b1b',pri2:'#f2c14e',acc:'#2a0808',card:'#fbf1e4',bg:'#fffaf2'},
+ {n:'Electric Cyan',pri:'#0097b2',pri2:'#7ff3ff',acc:'#03151a',card:'#e8fbfe',bg:'#ffffff'},
 ];
-window.__DATA={B,GROUPS,DESIGNS,PAL};
+/* colour moods that suit each business, best first */
+const BIZPAL={hotel:[0,12,2],resort:[13,7,0],homestay:[9,12,0],travel:[13,2,5],carrental:[10,2,3],tours:[9,5,13],
+grocery:[9,1,5],supermarket:[1,3,2],fruits:[5,9,1],organic:[9,1,12],restaurant:[3,12,0],biryani:[6,3,12],cafe:[12,10,0],bakery:[12,6,8],cakes:[8,12,11],pizza:[3,5,10],sweets:[6,14,8],icecream:[8,13,11],juice:[5,9,6],catering:[0,14,3],cloudkitchen:[5,3,10],
+fashion:[10,8,3],saree:[14,8,0],jewellery:[0,14,10],footwear:[10,5,2],watches:[10,0,2],mobile:[2,15,4],electronics:[2,10,15],furniture:[12,10,9],homedecor:[12,9,10],books:[14,2,12],toys:[5,13,11],flowers:[8,9,11],pets:[5,7,13],gifts:[3,8,0],sports:[3,2,5],
+construction:[5,10,6],builders:[2,0,10],realestate:[2,0,9],interior:[12,10,0],architecture:[10,2,12],solar:[6,13,9],hardware:[5,10,2],
+school:[2,3,9],preschool:[5,8,13],college:[14,2,10],coaching:[2,4,5],tuition:[13,1,5],
+hospital:[7,2,13],clinic:[7,13,1],dental:[13,7,11],pharmacy:[1,7,2],lab:[7,2,11],ayurveda:[9,12,6],
+salon:[8,11,10],barber:[10,12,3],spa:[7,9,8],gym:[3,10,5],yoga:[9,11,6],
+photography:[10,0,4],wedding:[14,8,0],events:[4,11,0],music:[11,14,4],art:[11,5,8],
+courier:[3,6,2],logistics:[2,10,5],export:[2,9,10],lawyer:[14,10,2],ca:[2,9,10],insurance:[2,7,1],software:[4,15,2],digital:[4,11,15],printing:[15,4,5],cleaning:[13,7,1],mechanic:[3,10,5],temple:[14,6,0],
+pg:[13,9,2],tiffin:[6,9,3],dairy:[13,1,12],meat:[2,3,13],optical:[10,2,15],tailor:[8,14,11],bikes:[3,10,5],cars:[10,3,2],perfume:[0,11,14],electrician:[5,2,10],landscape:[9,1,7],driving:[5,2,3],abroad:[2,11,13],academy:[1,3,5],physio:[7,13,1],vet:[7,5,9],eye:[13,7,2],eldercare:[7,12,9],makeup:[8,0,11],tattoo:[10,3,4],coworking:[10,15,5],banquet:[14,0,8],packers:[5,2,10],security:[10,2,3],ngo:[5,9,7],startup:[4,15,2]};
+window.__DATA={B,GROUPS,DESIGNS,PAL,BIZPAL};
 })();
 

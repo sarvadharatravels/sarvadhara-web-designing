@@ -1,12 +1,12 @@
 /* Extra futuristic / augmented-reality style templates for the Design Studio (local preview only) */
 window.__FXBUILD=function(H){
-const {esc,img,altPhoto,nav,footer,isShop,S}=H;
+const {esc,img,altPhoto,svcPic,nav,footer,isShop,S}=H;
 const fill=s=>s.replace('<img ','<img style="width:100%;height:100%;object-fit:cover" ');
 const tag=()=>esc(S.tag||'');
 const T=(b)=>tag()||esc(b[6]);
 
 function cards(b,g,cls){ const o=b[8];
- return o.map((x,i)=>'<div class="fxcard reveal"><div class="ph">'+fill(img(i%2?altPhoto(b,i):g))+'<span class="ic">'+b[9][i]+'</span></div><div class="bd"><h3>'+esc(x)+'</h3><p>'+esc(x)+' at '+esc(S.name||b[5])+'.</p></div></div>').join(''); }
+ return o.map((x,i)=>'<div class="fxcard reveal"><div class="ph">'+fill(img(svcPic(b,i)))+'<span class="ic">'+b[9][i]+'</span></div><div class="bd"><h3>'+esc(x)+'</h3><p>'+esc(x)+' at '+esc(S.name||b[5])+'.</p></div></div>').join(''); }
 
 /* L5 Hologram AR: camera-viewfinder hero with AR markers */
 function L5(b,name){ const o=b[8], g=b[3];
