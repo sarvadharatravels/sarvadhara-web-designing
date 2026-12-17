@@ -121,7 +121,7 @@
     function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     var lead = o.ok
       ? 'Thank you! Your ' + esc(o.service || 'request') + ' has been submitted successfully. One of our team at Sarvadhara Sai will be in touch with you soon.'
-        + (o.email ? ' A confirmation has been sent to <b>' + esc(o.email) + '</b>.' : '')
+        + (o.email ? ' We will reply to <b>' + esc(o.email) + '</b>.' : '')
       : 'We could not send your request from this page. Please email it to us and quote this number, and we will take it from there.';
     w.innerHTML = '<div class="bx"><div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (o.ok ? 'M5 12.5l4.2 4.2L19 7' : 'M12 6v7M12 17.5v.5') + '"/></svg></div>'
       + '<h2 id="sswAckT">' + (o.ok ? 'Request received' : 'Almost there') + '</h2>'
