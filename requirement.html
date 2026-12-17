@@ -78,6 +78,12 @@ button.line,a.line{border:1px solid rgba(243,223,168,.5);border-radius:999px;pad
 #done pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:14px;font:400 .84rem/1.5 Poppins;color:var(--ink);max-height:360px;overflow:auto}
 .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:30px}
 .foot a{color:var(--gold2)}
+html.embed .top{display:none}
+html.embed .prog{top:0}
+html.embed .wrap{padding-top:16px}
+.refno{margin:8px 0;font:600 1.05rem Poppins,sans-serif;color:var(--gold2);letter-spacing:.03em}
+legend span.ackword{font:500 1.35rem Playfair,serif;letter-spacing:0;color:var(--gold2);background:none;padding:0;border-radius:0}
+button.gold:disabled{opacity:.65;cursor:wait}
 @media (max-width:640px){
   .grid,.cards{grid-template-columns:1fr}
   .svcrow{grid-template-columns:1fr}
@@ -101,6 +107,7 @@ button.line,a.line{border:1px solid rgba(243,223,168,.5);border-radius:999px;pad
 </style>
 </head>
 <body>
+<script>if(/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('embed');</script>
 <div class="bg" aria-hidden="true"></div><div class="bg2" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="index.html#services"><img src="assets/img/globe.png" alt=""><span><b>Sarvadhara Sai</b><small>WEB DESIGNING</small></span></a>
@@ -111,7 +118,7 @@ button.line,a.line{border:1px solid rgba(243,223,168,.5);border-radius:999px;pad
   <div class="hero">
     <p class="eyebrow">Sarvadhara Sai Web Designing &middot; Chennai</p>
     <h1>Website <em>requirement</em> form</h1>
-    <p>Tell us what you need for your website. Fill it in online, here on this page. Please send your logo and photos on WhatsApp or email after you submit.</p>
+    <p>Tell us what you need for your website. Fill it in online. When you submit, your requirement, contact details, email and chosen design are emailed to our studio. Please send your logo and photos by email after you submit.</p>
     <p>Fields marked * are needed. Everything else can be left blank.</p>
   </div>
     <section class="chosen" id="chosen" aria-live="polite">
@@ -136,7 +143,7 @@ button.line,a.line{border:1px solid rgba(243,223,168,.5);border-radius:999px;pad
       <div><label class="f req" for="person">Contact person / owner</label><input type="text" id="person" name="person" required></div>
       <div><label class="f" for="desig">Designation</label><input type="text" id="desig" name="desig"></div>
       <div><label class="f req" for="phone">Your phone / WhatsApp (for this project)</label><input type="tel" id="phone" name="phone" inputmode="tel" required></div>
-      <div><label class="f" for="email">Your email (for this project)</label><input type="email" id="email" name="email" inputmode="email"></div>
+      <div><label class="f req" for="email">Your email (for this project)</label><input type="email" id="email" name="email" inputmode="email" required autocomplete="email"></div>
       <div><label class="f" for="year">Year established</label><input type="text" id="year" name="year" inputmode="numeric"></div>
       <div><label class="f" for="gstin">GSTIN (optional)</label><input type="text" id="gstin" name="gstin"></div>
       <div class="full"><label class="f" for="existing">Existing website (if any)</label><input type="text" id="existing" name="existing" placeholder="https://"></div>
@@ -412,20 +419,22 @@ button.line,a.line{border:1px solid rgba(243,223,168,.5);border-radius:999px;pad
   </fieldset>
 
   <div class="actions">
-    <button type="submit" class="gold">Prepare WhatsApp message</button>
+    <button type="submit" class="gold" id="sendBtn">Submit requirement form</button>
     <button type="button" class="line" id="clearBtn">Clear form</button>
   </div>
 
   <section id="done" class="hide" aria-live="polite">
     <fieldset>
-      <legend><span>&#10003;</span>Your message is ready</legend>
-      <p class="note">Check the message below, then tap <b>Send on WhatsApp</b>. WhatsApp will open with this message to Sarvadhara Sai Web Designing (+91 99402 99543). Nothing is sent until you press send in WhatsApp. Please attach your logo and photos there.</p>
-      <pre id="msgPreview"></pre>
+      <legend><span>&#10003;</span><span class="ackword" id="ackTitle">Requirement received</span></legend>
+      <p class="note" id="ackLead"></p>
+      <p class="refno" id="ackRef"></p>
+      <p class="note" id="ackWrite">Write to us if there is anything: <a href="mailto:info@sarvadharasai.in">info@sarvadharasai.in</a></p>
+      <p class="err hide" id="ackFail"></p>
       <div class="actions">
-        <a class="gold" id="waLink" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <a class="gold hide" id="ackMail" href="mailto:info@sarvadharasai.in">Write to info@sarvadharasai.in</a>
         <button type="button" class="line" id="copyBtn">Copy message</button>
       </div>
-      <p class="err hide" id="longNote">This message is long. If WhatsApp does not open with all the text, tap Copy message and paste it into the WhatsApp chat.</p>
+      <pre id="msgPreview"></pre>
     </fieldset>
   </section>
 
@@ -433,14 +442,16 @@ button.line,a.line{border:1px solid rgba(243,223,168,.5);border-radius:999px;pad
   </form>
 </main>
 
+<script src="assets/enquiry-mail.js?v=1"></script>
 <script>
 (function(){
-  var WA='919940299543', KEY='sswd-requirement-v1';
+  var KEY='sswd-requirement-v1';
 
   // chosen design from the Design Studio (query parameters, plus details saved by the studio in this browser)
   var DESIGN=null;
   (function(){
     var qp=new URLSearchParams(location.search), ls=null;
+    if(qp.get('embed')==='1'){ var ch=document.getElementById('chosenChange'); if(ch){ ch.target='_top'; ch.href='index.html#studio'; } }
     try{ ls=JSON.parse(localStorage.getItem('sswd-chosen-design')||'null'); }catch(x){}
     var d=null;
     if(qp.get('design')||qp.get('biz')){
@@ -546,20 +557,62 @@ button.line,a.line{border:1px solid rgba(243,223,168,.5);border-radius:999px;pad
   }
 
   var err=document.getElementById('formErr');
+  var sendBtn=document.getElementById('sendBtn');
+  function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function showAck(ok, reference, msg){
+    document.getElementById('msgPreview').textContent=msg;
+    document.getElementById('ackRef').textContent='Your reference number is '+reference;
+    var lead=document.getElementById('ackLead'), fail=document.getElementById('ackFail'), mail=document.getElementById('ackMail'), title=document.getElementById('ackTitle');
+    if(ok){
+      title.textContent='Requirement received';
+      lead.classList.remove('hide');
+      lead.textContent='Thank you. We have received your requirement. Our team at Sarvadhara Sai will contact you shortly.';
+      fail.classList.add('hide');
+      mail.classList.add('hide');
+    }else{
+      title.textContent='Please write to us';
+      lead.classList.add('hide');
+      fail.classList.remove('hide');
+      fail.textContent='We could not send the email from this page. Please write to info@sarvadharasai.in and quote this reference.';
+      mail.classList.remove('hide');
+      mail.href=window.SSWMail?SSWMail.mailto('Website requirement '+reference, msg):('mailto:info@sarvadharasai.in?subject='+encodeURIComponent('Website requirement '+reference));
+    }
+    var done=document.getElementById('done'); done.classList.remove('hide'); done.scrollIntoView({behavior:'smooth',block:'start'});
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var miss=[];
     [['biz','Business name'],['person','Contact person'],['phone','Your phone']].forEach(function(f){ if(!val(f[0])) miss.push(f[1]); });
+    if(!val('email') || !emailOk(val('email'))) miss.push('Your email');
     if(!val('signName')) miss.push('Name (confirmation)');
     if(!document.getElementById('confirm').checked) miss.push('the confirmation tick');
     if(miss.length){ err.textContent='Please fill: '+miss.join(', ')+'.'; err.classList.remove('hide');
-      var first=!val('biz')?'biz':!val('person')?'person':!val('phone')?'phone':'signName'; document.getElementById(first).scrollIntoView({behavior:'smooth',block:'center'}); return; }
+      var first=!val('biz')?'biz':!val('person')?'person':!val('phone')?'phone':(!val('email')||!emailOk(val('email')))?'email':'signName';
+      var el=document.getElementById(first); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'}); return; }
     err.classList.add('hide');
-    var msg=build(), url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-    document.getElementById('msgPreview').textContent=msg;
-    document.getElementById('waLink').href=url;
-    document.getElementById('longNote').classList.toggle('hide', url.length<1800);
-    var done=document.getElementById('done'); done.classList.remove('hide'); done.scrollIntoView({behavior:'smooth',block:'start'});
+    if(!window.SSWMail){ err.textContent='This page could not prepare the email. Please write to info@sarvadharasai.in.'; err.classList.remove('hide'); return; }
+    var reference=SSWMail.ref();
+    var msg='Reference: '+reference+'\n'+build();
+    var subject='Website requirement '+reference+' - '+(val('biz')||'website');
+    sendBtn.disabled=true; sendBtn.textContent='Sending...';
+    SSWMail.send({
+      subject:subject,
+      email:val('email'),
+      name:val('person')||val('signName'),
+      phone:val('phone'),
+      reference:reference,
+      product:'Website design',
+      message:msg,
+      extra:{
+        business:val('biz'),
+        design:DESIGN&&DESIGN.design||'',
+        colour_mood:DESIGN&&DESIGN.mood||'',
+        business_type:DESIGN&&DESIGN.biz||'',
+        design_business_name:DESIGN&&DESIGN.name||'',
+        tagline:DESIGN&&DESIGN.tag||''
+      }
+    }).then(function(){ showAck(true, reference, msg); }).catch(function(){ showAck(false, reference, msg); })
+      .then(function(){ sendBtn.disabled=false; sendBtn.textContent='Submit requirement form'; });
   });
   document.getElementById('copyBtn').addEventListener('click',function(){
     var txt=document.getElementById('msgPreview').textContent, b=this;

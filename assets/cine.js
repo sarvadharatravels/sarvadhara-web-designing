@@ -12,7 +12,7 @@ const SECTIONS=[
  {key:'contact',   film:'opening', kind:'panel'},
  {key:'services',  film:'opening', kind:'panel', menuOnly:true}
 ];
-const FLOW=['opening','dashboard','studio','contact'];
+const FLOW=['opening','dashboard','contact'];
 const stage=$('#stage'), B=document.body;
 const vids={opening:$('#v-opening')};
 function vid(k){
@@ -62,7 +62,7 @@ function layoutOpenPhone(on){ return; /* removed: phone shows the full film */
     otl.style.clipPath=`inset(${stripTop*s0}px 0px ${(720-stripBot)*s0}px 0px)`;
     otl._sync(true); }
 }
-let cur=0, front=vids.opening, soundOn=false, started=false, lockUntil=0, busy=false;
+let cur=0, front=vids.opening, soundOn=false, started=false, lockUntil=0, busy=false, contactIntent=null;
 const idx=k=>SECTIONS.findIndex(s=>s.key===k);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -140,11 +140,13 @@ function paint(i,p,n,dir,opt){ fitFilms();
   if(n.kind==='film' && n.t){ $('#capE').textContent=n.e; $('#capT').textContent=n.t; cap.classList.add('on'); }
   else cap.classList.remove('on');
   hint.textContent = (n.kind!=='film') ? '' : (matchMedia('(pointer:coarse)').matches?'Swipe':'Scroll or swipe');
-  $('#prevBtn').disabled = n.key==='opening'; $('#nextBtn').disabled = n.key==='contact' || n.key==='services';
-  $$('#dots button').forEach(d=>d.classList.toggle('on',d.dataset.key===n.key || (n.key==='services'&&d.dataset.key==='dashboard')));
+  $('#prevBtn').disabled = n.key==='opening'; $('#nextBtn').disabled = n.key==='contact';
+  const dotKey=(n.key==='services'||n.key==='studio')?'dashboard':n.key;
+  $$('#dots button').forEach(d=>d.classList.toggle('on',d.dataset.key===dotKey));
   $$('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.go===n.key));
   if(n.kind==='studio' && window.STUDIO) setTimeout(()=>{ window.STUDIO.render(false); window.STUDIO.fitThumbs&&window.STUDIO.fitThumbs(); },80);
-  if(n.key==='contact'||n.key==='dashboard'||n.key==='studio'){ const f=document.getElementById('contactFrame'); if(f && !f.getAttribute('src')) f.src=f.dataset.src; }  /* load the form early so it is ready before the contact section is shown */
+  if(n.key==='contact'){ applyContact(contactIntent||{mode:'website', arg:null}); contactIntent=null; }
+  else if(n.key==='dashboard'||n.key==='studio'){ const f=document.getElementById('contactFrame'); if(f && !f.getAttribute('src')) f.src=f.dataset.src; }  /* load the form early so it is ready before the contact section is shown */
   B.classList.toggle('at-contact',n.key==='contact'); B.classList.toggle('at-dash',n.key==='dashboard');
   [i+1,i-1,i+2].forEach(j=>{ if(SECTIONS[j]) vid(SECTIONS[j].film); });
   if(history.replaceState) history.replaceState(null,'','#'+n.key);
@@ -158,8 +160,47 @@ function show(i,opt={}){
   if(opt.instant){ paint(i,p,n,dir,opt); return; }
   sweep(dir,()=>paint(i,p,n,dir,opt));
 }
-function step(d){ const k=SECTIONS[cur].key; if(k==='services'){ if(d<0) show(idx('dashboard')); return; } const f=FLOW.indexOf(k); const t=f+d; if(t<0||t>=FLOW.length) return; show(idx(FLOW[t])); }
+function step(d){ const k=SECTIONS[cur].key; if(k==='studio'||k==='services'){ show(idx(d<0?'dashboard':'contact')); return; } const f=FLOW.indexOf(k); const t=f+d; if(t<0||t>=FLOW.length) return; show(idx(FLOW[t])); }
 function go(k){ const i=idx(k); if(i>=0) show(i,{restart:i===cur}); closeMenu(); }
+function websiteSrc(raw){
+  const u=new URL(raw||'requirement.html?embed=1', location.href);
+  u.searchParams.set('v','2');
+  if(!u.searchParams.has('embed')) u.searchParams.set('embed','1');
+  return 'requirement.html?'+u.searchParams.toString();
+}
+function applyContact(intent){
+  const frame=$('#contactFrame'), prod=$('#productForm'), form=$('#prodForm'), ack=$('#prodAck');
+  if(intent.mode==='product'){
+    if(frame) frame.hidden=true;
+    if(prod) prod.hidden=false;
+    if(form) form.hidden=false;
+    if(ack) ack.hidden=true;
+    const n=$('#prodName'); if(n) n.value=intent.arg||'';
+    ['#prodNeed','#prodPerson','#prodPhone','#prodEmail'].forEach(s=>{ const el=$(s); if(el) el.value=''; });
+    const err=$('#prodErr'); if(err){ err.hidden=true; err.textContent=''; }
+    const btn=$('#prodSend'); if(btn){ btn.disabled=false; btn.textContent='Submit'; }
+    const sc=$('#contact'); if(sc) sc.scrollTop=0;
+    return;
+  }
+  if(prod) prod.hidden=true;
+  if(frame){
+    frame.hidden=false;
+    const src=intent.arg?websiteSrc(intent.arg):(!frame.getAttribute('src')?(frame.dataset.src||websiteSrc('requirement.html?embed=1')):null);
+    if(src && !sameSrc(frame.getAttribute('src'), src)) frame.src=src;
+  }
+}
+function sameSrc(a, b){
+  try{
+    const ua=new URL(a||'', location.href), ub=new URL(b||'', location.href);
+    return ua.pathname.split('/').pop()===ub.pathname.split('/').pop() && ua.searchParams.toString()===ub.searchParams.toString();
+  }catch(e){ return a===b; }
+}
+function openForm(mode, arg){
+  contactIntent={mode, arg};
+  if(SECTIONS[cur].key==='contact'){ applyContact(contactIntent); contactIntent=null; closeMenu(); return; }
+  go('contact');
+}
+function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
 $('#prevBtn').addEventListener('click',e=>{e.stopPropagation();step(-1)});
 $('#nextBtn').addEventListener('click',e=>{e.stopPropagation();step(1)});
@@ -169,10 +210,80 @@ const menu=$('#menu'), menuBtn=$('#menuBtn');
 function closeMenu(){ menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
 menuBtn.addEventListener('click',e=>{ e.stopPropagation(); const o=menu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',String(o)); });
 document.addEventListener('click',e=>{ if(!menu.contains(e.target)) closeMenu(); });
+(function buildServiceMenu(){
+  const list=$('#menuList'); if(!list) return;
+  const seen=new Set();
+  $$('.svcgroup li').forEach(li=>{
+    const name=li.textContent.replace(/\s+/g,' ').trim();
+    if(!name) return;
+    const key=name.toLowerCase();
+    if(!seen.has(key)){
+      seen.add(key);
+      const b=document.createElement('button');
+      b.type='button';
+      b.textContent=name;
+      b.addEventListener('click',()=>openForm('product', name));
+      list.appendChild(b);
+    }
+    li.textContent='';
+    const pick=document.createElement('button');
+    pick.type='button';
+    pick.className='svcpick';
+    pick.textContent=name;
+    pick.addEventListener('click',()=>openForm('product', name));
+    li.appendChild(pick);
+  });
+})();
+const skip=$('#skipDash');
+if(skip) skip.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); openForm('website','requirement.html?embed=1&nodesign=1'); });
+const svcForm=$('#svcForm');
+if(svcForm) svcForm.addEventListener('click',()=>openForm('website','requirement.html?embed=1'));
+const prodForm=$('#prodForm');
+if(prodForm) prodForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#prodPerson').value.trim(), phone=$('#prodPhone').value.trim(), email=$('#prodEmail').value.trim(), details=$('#prodNeed').value.trim(), product=$('#prodName').value.trim();
+  const err=$('#prodErr'), miss=[];
+  if(!product) miss.push('the service');
+  if(!details) miss.push('what you need');
+  if(!name) miss.push('your name');
+  if(!phone) miss.push('your phone');
+  if(!email||!emailOk(email)) miss.push('your email');
+  if(miss.length){ err.hidden=false; err.textContent='Please add '+miss.join(', ')+'.'; return; }
+  err.hidden=true;
+  const reference=window.SSWMail?SSWMail.ref():('SSW-'+Date.now().toString(36).toUpperCase());
+  const message=['Reference: '+reference,'Service: '+product,'What you need: '+details,'Name: '+name,'Phone: '+phone,'Email: '+email].join('\n');
+  const btn=$('#prodSend');
+  btn.disabled=true; btn.textContent='Sending...';
+  const done=ok=>{
+    btn.disabled=false; btn.textContent='Submit';
+    prodForm.hidden=true;
+    const ack=$('#prodAck'); ack.hidden=false;
+    $('#prodRef').textContent='Your reference number is '+reference;
+    const fail=$('#prodFail'), lead=$('#prodLead'), mail=$('#prodMail'), title=$('#prodAckTitle');
+    if(ok){
+      title.innerHTML='Enquiry <em>received</em>';
+      lead.hidden=false;
+      lead.textContent='Thank you. We have received your enquiry. Our team at Sarvadhara Sai will contact you shortly.';
+      fail.hidden=true;
+      mail.hidden=true;
+    }else{
+      title.textContent='Please write to us';
+      lead.hidden=true;
+      fail.hidden=false;
+      fail.textContent='We could not send the email from this page. Please write to info@sarvadharasai.in and quote this reference.';
+      mail.hidden=false;
+      mail.href=window.SSWMail?SSWMail.mailto('Service enquiry '+reference+' - '+product, message):('mailto:info@sarvadharasai.in?subject='+encodeURIComponent('Service enquiry '+reference));
+    }
+    const sc=$('#contact'); if(sc) sc.scrollTop=0;
+  };
+  if(!window.SSWMail){ done(false); return; }
+  SSWMail.send({subject:'Service enquiry '+reference+' - '+product, email, name, phone, reference, product, message}).then(()=>done(true)).catch(()=>done(false));
+});
 
 /* wheel: one gesture = one section */
 let wheelAcc=0, wheelT=0;
 addEventListener('wheel',e=>{
+  if(e.target.closest && e.target.closest('#productForm,#menu')) return;
   if(SECTIONS[cur].kind==='studio') return;
   if(SECTIONS[cur].kind==='panel'){ const p=$('#'+SECTIONS[cur].key); if(p.scrollHeight>p.clientHeight+4){ const down=e.deltaY>0; if((down&&p.scrollTop+p.clientHeight<p.scrollHeight-2)||(!down&&p.scrollTop>2)) return; } }
   e.preventDefault();
@@ -183,7 +294,7 @@ addEventListener('wheel',e=>{
 
 /* touch swipe */
 let ts=null;
-addEventListener('touchstart',e=>{ if(e.touches.length!==1||SECTIONS[cur].kind==='studio'){ts=null;return;} const p=e.touches[0]; const sc=SECTIONS[cur].kind==='panel'?$('#'+SECTIONS[cur].key):null; ts={x:p.clientX,y:p.clientY,sc,top:sc?sc.scrollTop<=2:true,bot:sc?sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2:true}; },{passive:true});
+addEventListener('touchstart',e=>{ if(e.touches.length!==1||SECTIONS[cur].kind==='studio'){ts=null;return;} if(e.target.closest && e.target.closest('#productForm,#menu,.menu')){ts=null;return;} const p=e.touches[0]; const sc=SECTIONS[cur].kind==='panel'?$('#'+SECTIONS[cur].key):null; ts={x:p.clientX,y:p.clientY,sc,top:sc?sc.scrollTop<=2:true,bot:sc?sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2:true}; },{passive:true});
 addEventListener('touchend',e=>{ if(!ts) return; const p=e.changedTouches[0], dx=ts.x-p.clientX, dy=ts.y-p.clientY, s=ts; ts=null;
   const ax=Math.abs(dx), ay=Math.abs(dy); if(Math.max(ax,ay)<45) return;
   if(performance.now()<lockUntil) return;
@@ -224,6 +335,6 @@ show(idx(h)>=0?idx(h):0,{instant:true});
   if(p&&p.then) p.then(()=>{ started=true; soundOn=true; sndUI(); }).catch(silent);
   else silent();
 })();
-window.__cine={cur:()=>SECTIONS[cur].key, idx:()=>cur, busy:()=>busy, video:()=>({key:front.dataset.key,t:front.currentTime,paused:front.paused,muted:front.muted,vol:front.volume,rate:front.playbackRate,ended:front.ended}), show:(k)=>go(k), step, sound:()=>({soundOn,started})};
+window.__cine={cur:()=>SECTIONS[cur].key, idx:()=>cur, busy:()=>busy, video:()=>({key:front.dataset.key,t:front.currentTime,paused:front.paused,muted:front.muted,vol:front.volume,rate:front.playbackRate,ended:front.ended}), show:(k)=>go(k), step, form:openForm, sound:()=>({soundOn,started})};
 
 })();

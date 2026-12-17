@@ -128,7 +128,9 @@ function render(animate){
  const mob=S.dev==='phone';
  const fx=d.k in FX;
  scr.innerHTML='<div class="S '+d.k+(fx?' FX':'')+(mob?' m':'')+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,name)+'</div>';
- if(scr.clientWidth>0 && scr.clientWidth<700){ scr.firstChild.classList.add('m'); scr.querySelectorAll('.stack2,.about').forEach(e=>e.style.gridTemplateColumns='1fr'); }
+ const W=scr.clientWidth, root=scr.firstChild;
+ if(W>=700 && !mob){ const z=Math.min(W/1280,1.15); root.style.width=(W/z)+'px'; root.style.zoom=z; }
+ else if(W>0 && W<700){ root.classList.add('m'); scr.querySelectorAll('.stack2,.about').forEach(e=>e.style.gridTemplateColumns='1fr'); }
  scr.scrollTop=0;
  $('#url').textContent='www.'+slug(name)+'.in';
  $('#now').innerHTML='<b>'+esc(name)+'</b> · '+esc(b[1])+' · '+esc(d.name)+' · '+esc(p.n);
@@ -196,5 +198,15 @@ $('#bname').placeholder=S.biz[5];$('#btag').placeholder=S.biz[6];
 drawChips();drawBiz();drawDesigns();drawPal();render(false);
 
 render(false);
+function openBuy(e){
+ e.preventDefault();
+ wantHref();
+ const a=e.currentTarget;
+ const h=a.getAttribute('href')||'requirement.html';
+ const src=h+(h.indexOf('?')>=0?'&':'?')+'embed=1';
+ if(window.__cine && window.__cine.form) window.__cine.form('website', src);
+ else location.href=h;
+}
+['#want','#want2'].forEach(q=>{ const a=$(q); if(a) a.addEventListener('click', openBuy); });
 window.STUDIO={S,B,TPLS,render,fitThumbs};
 })();

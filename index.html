@@ -34,9 +34,9 @@
 </style>
 <link rel="stylesheet" href="assets/studio-inline.css?v=1">
 <link rel="stylesheet" href="assets/templates-fx.css?v=1">
-<link rel="stylesheet" href="assets/dashboard.css?v=3">
+<link rel="stylesheet" href="assets/dashboard.css?v=4">
 <link rel="stylesheet" href="assets/site.css?v=1">
-<link rel="stylesheet" href="assets/cine.css?v=14">
+<link rel="stylesheet" href="assets/cine.css?v=15">
 </head>
 <body class="cine">
 
@@ -55,12 +55,9 @@
     <button type="button" class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
   </div>
 </header>
-<nav class="menu" id="menu" aria-label="Menu">
-  <a href="#opening" data-go="opening">Opening film<small>01</small></a>
-  <a href="#dashboard" data-go="dashboard">Dashboard<small>02</small></a>
-  <a href="#studio" data-go="studio">Dhara &middot; Design your website<small>03</small></a>
-  <a href="#services" data-go="services">Services<small>04</small></a>
-  <a href="#contact" data-go="contact">Contact form<small>05</small></a>
+<nav class="menu" id="menu" aria-label="Our services">
+  <p class="menu-h">Our services</p>
+  <div id="menuList"></div>
 </nav>
 
 <main id="main">
@@ -75,8 +72,9 @@
       <div class="dashcards">
         <a class="dashcard main" href="#studio" data-go="studio"><span class="n">01</span><b>Dhara</b><small>Design your website yourself. Choose your business and a ready-made template, and watch the live preview change instantly.</small><span class="go">Open Dhara &rarr;</span></a>
         <a class="dashcard" href="#services" data-go="services"><span class="n">02</span><b>Services</b><small>All the website, design and digital services we offer.</small><span class="go">See services &rarr;</span></a>
-        <a class="dashcard" href="#contact" data-go="contact"><span class="n">03</span><b>Contact form</b><small>Tell us what your website needs. Your chosen design goes with it on WhatsApp.</small><span class="go">Fill the form &rarr;</span></a>
+        <a class="dashcard" href="#contact" data-go="contact"><span class="n">03</span><b>Contact form</b><small>Complete the website requirement form with your contact details and email. Any design you chose is sent with it.</small><span class="go">Fill the form &rarr;</span></a>
       </div>
+      <button type="button" class="dashskip" id="skipDash">Skip the dashboard and fill the requirement form</button>
       <div class="dashstats"><div><b>76</b><span>Business types</span></div><div><b>12</b><span>Ready-made templates</span></div><div><b id="dashN">912</b><span>Ready-made designs</span></div></div>
       <button type="button" class="dashreplay" data-go="opening">&#8635; Watch the opening film again</button>
     </div>
@@ -85,7 +83,7 @@
   <section id="services" class="scene panel svc-panel" aria-labelledby="svcH">
     <p class="eyebrow">Sarvadhara Sai Web Designing</p>
     <h2 class="h-xl" id="svcH">Our <em>services</em></h2>
-    <p class="lead">Websites that make people stop, trust and call, and everything else digital for your business, at the same door.</p>
+    <p class="lead">Websites that make people stop, trust and call, and everything else digital for your business, at the same door. Select a service to open a short form.</p>
     <div class="svcgrid">
       <div class="svcgroup" style="--i:0"><h3><span>&#127760;</span>What we build</h3><ul><li>Business websites</li><li>Catalogues &amp; ordering</li><li>Enquiry &amp; booking forms</li><li>Website redesigns</li><li>Google listing</li><li>WhatsApp Business</li></ul></div>
       <div class="svcgroup" style="--i:1"><h3><span>&#128140;</span>Personal &amp; Events</h3><ul><li>Digital e-cards</li><li>NFC smart visiting cards</li><li>Wedding websites</li><li>Event microsites</li><li>Memorial pages</li><li>Link-in-bio pages</li><li>Portfolio &amp; resume sites</li></ul></div>
@@ -95,7 +93,7 @@
       <div class="svcgroup" style="--i:5"><h3><span>&#128736;</span>Care &amp; Support</h3><ul><li>Website maintenance</li><li>Domain &amp; hosting renewals</li><li>DNS &amp; email hosting</li><li>Monthly reviews report</li><li>Small updates</li></ul></div>
     </div>
     <p class="svc-foot">Every website includes mobile-first design, your own domain, hosting &amp; SSL, WhatsApp &amp; call buttons, a preview before go-live and simple edits later.</p>
-    <div class="svc-cta"><a class="goldbtn" href="requirement.html">Fill the requirement form online &rarr;</a><a class="goldbtn" href="#studio" data-go="studio">Design your website with Dhara &rarr;</a><a class="linebtn" href="https://wa.me/919940299543?text=Hi%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener">WhatsApp our studio</a></div>
+    <div class="svc-cta"><button type="button" class="goldbtn" id="svcForm">Fill the requirement form online &rarr;</button><a class="goldbtn" href="#studio" data-go="studio">Design your website with Dhara &rarr;</a><a class="linebtn" href="https://wa.me/919940299543?text=Hi%20Sarvadhara%20Sai%20Web%20Designing%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener">WhatsApp our studio</a></div>
   </section>
 
   <section id="studio" class="scene panel studio-scene" aria-label="Dhara, design your website yourself">
@@ -104,6 +102,7 @@
         <div class="brand"><img src="assets/img/globe.png" alt=""><div><b>SARVADHARA SAI</b><small>Dhara &middot; Design your website</small></div></div>
         <div class="sp"></div>
         <div class="pill"><b id="nbiz">0</b> business types · <b id="ndz">0</b> ready-made designs</div>
+        <button class="backdash" type="button" data-go="dashboard">&larr; Dashboard</button>
         <button class="replay" id="replay" type="button" data-go="opening">&#8635; Replay opening</button>
       </header>
       <div class="studio dash" id="studioShell" data-m="biz">
@@ -128,10 +127,10 @@
               <div class="fld"><label for="btag">Tagline</label><input id="btag" type="text" maxlength="70"></div>
             </div>
             <div class="cta-row">
-              <a class="gold" id="want">I want this website</a>
+              <a class="gold" id="want" href="requirement.html">Buy this website</a>
               <button class="ghost" id="rand" type="button">&#10022; Surprise me</button>
             </div>
-            <p class="note">Every choice appears instantly in the live preview. Final content is confirmed by our team.</p>
+            <p class="note">Every choice appears instantly in the live preview. Buy this website to complete the requirement form. Your chosen design, contact details and email are sent to our studio.</p>
           </div>
         </section>
         <aside class="pv">
@@ -149,14 +148,42 @@
             </div>
             <div class="flash" id="flash">Updated &#10003;</div>
           </div>
-          <div class="pvfoot"><button type="button" class="ghost" data-m="tpl">&larr; Change template</button><a class="gold" id="want2">I want this website</a></div>
+          <div class="pvfoot"><button type="button" class="ghost" data-m="tpl">&larr; Change template</button><a class="gold" id="want2" href="requirement.html">Buy this website</a></div>
         </aside>
       </div>
     </div>
   </section>
 
   <section id="contact" class="scene panel contact-panel" aria-label="Contact form">
-    <iframe id="contactFrame" title="Contact form" data-src="requirement.html?embed=1"></iframe>
+    <iframe id="contactFrame" title="Website requirement form" data-src="requirement.html?v=2&amp;embed=1"></iframe>
+    <div id="productForm" class="prodwrap" hidden>
+      <form id="prodForm" class="prodform" novalidate>
+        <p class="eyebrow">Sarvadhara Sai Web Designing</p>
+        <h2>Your <em>service</em> enquiry</h2>
+        <p class="plead">This form is for the service you chose. Fill in your details and what you need, then submit.</p>
+        <label for="prodName">Service</label>
+        <input id="prodName" name="product" readonly>
+        <label for="prodNeed">What you need</label>
+        <textarea id="prodNeed" name="details" required></textarea>
+        <label for="prodPerson">Your name</label>
+        <input id="prodPerson" name="name" required autocomplete="name">
+        <label for="prodPhone">Phone</label>
+        <input id="prodPhone" name="phone" type="tel" inputmode="tel" required autocomplete="tel">
+        <label for="prodEmail">Email</label>
+        <input id="prodEmail" name="email" type="email" inputmode="email" required autocomplete="email">
+        <p id="prodErr" class="perr" hidden></p>
+        <button type="submit" class="goldbtn" id="prodSend">Submit</button>
+      </form>
+      <div id="prodAck" class="prodack" hidden>
+        <p class="eyebrow">Sarvadhara Sai</p>
+        <h2 id="prodAckTitle">Enquiry <em>received</em></h2>
+        <p id="prodLead"></p>
+        <p id="prodRef" class="prodref"></p>
+        <p id="prodWrite">Write to us if there is anything: <a href="mailto:info@sarvadharasai.in">info@sarvadharasai.in</a></p>
+        <p id="prodFail" class="perr" hidden></p>
+        <a id="prodMail" class="linebtn" href="mailto:info@sarvadharasai.in">Write to info@sarvadharasai.in</a>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -170,11 +197,12 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/templates-fx.js?v=1"></script>
-<script src="assets/studio.js?v=3"></script>
+<script src="assets/enquiry-mail.js?v=1"></script>
+<script src="assets/studio.js?v=4"></script>
 <script>
 /* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
 (function(){})();
 </script>
-<script src="assets/cine.js?v=10"></script>
+<script src="assets/cine.js?v=11"></script>
 </body>
 </html>
