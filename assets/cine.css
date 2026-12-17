@@ -222,3 +222,13 @@ body.at-studio .bar{visibility:hidden}
 /* phone opening, option C: a larger centre band (about half the film's width), soft edges into the glow */
 body.port #stage #v-opening{object-fit:cover!important;width:200%!important;height:auto!important;aspect-ratio:1920/1056;left:-50%!important;top:50%!important;transform:translateY(-50%)!important;
  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%)}
+/* phone: the logo card at the end widens so the full name fits, and the glow turns light to match it */
+body.port.pvD #stage #v-opening{transition:width 1.4s cubic-bezier(.4,0,.2,1),left 1.4s cubic-bezier(.4,0,.2,1)}
+body.port.pvD #stage #v-opening-bg{transition:filter 1.4s ease}
+body.port.pvD.endcard #stage #v-opening{width:116%!important;left:-8%!important}
+body.port.pvD #stage{transition:background-color 1.4s ease}
+body.port.pvD #stage #v-opening-bg{transition:opacity 1.4s ease}
+body.port.pvD.endcard #stage{background:#efe5d3}
+body.port.pvD.endcard #stage #v-opening-bg{opacity:0!important}
+body.port.pvD.endcard:not(.at-panel) #shade{background:linear-gradient(to bottom,rgba(20,12,6,.78),rgba(20,12,6,.35) 9%,transparent 16%)}
+body.port.pvD.endcard:not(.at-panel) #hint{color:#5a3a1c;text-shadow:none}

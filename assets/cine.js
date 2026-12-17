@@ -24,6 +24,7 @@ function vid(k){
   stage.appendChild(v); vids[k]=v; fitFilms(); return v;
 }
 vids.opening.addEventListener('ended',()=>onEnd(vids.opening));
+['timeupdate','seeked','ended','play'].forEach(ev=>vids.opening.addEventListener(ev,()=>{ const o=vids.opening; document.body.classList.toggle('endcard', o.ended || o.currentTime>=23.6); }));
 vids.opening.addEventListener('timeupdate',()=>{ const v=vids.opening; if(v.duration && v.currentTime>=v.duration-0.08) hopDash(); });
 
 /* phone: moving, blurred copy of the opening film fills the space above and below it */
