@@ -7,12 +7,11 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const SECTIONS=[
  {key:'opening',   film:'opening', kind:'film'},
- {key:'dashboard', film:'opening', kind:'panel'},
  {key:'studio',    film:'opening', kind:'studio'},
  {key:'contact',   film:'opening', kind:'panel'},
  {key:'services',  film:'opening', kind:'panel', menuOnly:true}
 ];
-const FLOW=['opening','dashboard','contact'];
+const FLOW=['opening','studio','contact'];
 const stage=$('#stage'), B=document.body;
 const vids={opening:$('#v-opening')};
 function vid(k){
@@ -115,7 +114,7 @@ function filmTo(k,restart){
   applySound(v);
 }
 let hopped=false;
-function hopDash(){ if(hopped||SECTIONS[cur].key!=='opening') return; hopped=true; show(idx('dashboard')); }
+function hopDash(){ if(hopped||SECTIONS[cur].key!=='opening') return; hopped=true; show(idx('studio')); }
 function onEnd(v){ if(v!==front) return; if(SECTIONS[cur].key==='opening'){ hopDash(); return; } B.classList.add('film-done'); }
 
 /* ---------- transition: plain fade (gold flash lines removed) ---------- */
@@ -144,7 +143,7 @@ function paint(i,p,n,dir,opt){ fitFilms();
   else cap.classList.remove('on');
   hint.textContent = (n.kind!=='film') ? '' : (matchMedia('(pointer:coarse)').matches?'Swipe':'Scroll or swipe');
   $('#prevBtn').disabled = n.key==='opening'; $('#nextBtn').disabled = n.key==='contact';
-  const dotKey=(n.key==='services'||n.key==='studio')?'dashboard':n.key;
+  const dotKey=(n.key==='services')?'studio':n.key;
   $$('#dots button').forEach(d=>d.classList.toggle('on',d.dataset.key===dotKey));
   $$('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.go===n.key));
   if(n.kind==='studio' && window.STUDIO) setTimeout(()=>{ window.STUDIO.render(false); window.STUDIO.fitThumbs&&window.STUDIO.fitThumbs(); },80);
@@ -163,7 +162,7 @@ function show(i,opt={}){
   if(opt.instant){ paint(i,p,n,dir,opt); return; }
   sweep(dir,()=>paint(i,p,n,dir,opt));
 }
-function step(d){ const k=SECTIONS[cur].key; if(k==='studio'||k==='services'){ show(idx(d<0?'dashboard':'contact')); return; } const f=FLOW.indexOf(k); const t=f+d; if(t<0||t>=FLOW.length) return; show(idx(FLOW[t])); }
+function step(d){ const k=SECTIONS[cur].key; if(k==='services'){ show(idx(d<0?'studio':'contact')); return; } const f=FLOW.indexOf(k); const t=f+d; if(t<0||t>=FLOW.length) return; show(idx(FLOW[t])); }
 function go(k){ const i=idx(k); if(i>=0) show(i,{restart:i===cur}); closeMenu(); }
 function websiteSrc(raw){
   const u=new URL(raw||'requirement.html?embed=1', location.href);
@@ -210,8 +209,10 @@ $('#nextBtn').addEventListener('click',e=>{e.stopPropagation();step(1)});
 $$('[data-go]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); go(a.dataset.go); }));
 const dots=$('#dots'); FLOW.forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.dataset.key=k; b.setAttribute('aria-label',k); b.addEventListener('click',e=>{e.stopPropagation();show(idx(k))}); dots.appendChild(b); });
 const menu=$('#menu'), menuBtn=$('#menuBtn');
-function closeMenu(){ menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
-menuBtn.addEventListener('click',e=>{ e.stopPropagation(); const o=menu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',String(o)); });
+function closeMenu(){ menu.classList.remove('open'); $$('.menu-btn,[aria-controls="menu"]').forEach(b=>b.setAttribute('aria-expanded','false')); }
+function toggleMenu(e){ e.stopPropagation(); const o=menu.classList.toggle('open'); $$('.menu-btn,[aria-controls="menu"]').forEach(b=>b.setAttribute('aria-expanded',String(o))); }
+menuBtn.addEventListener('click',toggleMenu);
+const studioMenu=$('#studioMenu'); if(studioMenu) studioMenu.addEventListener('click',toggleMenu);
 document.addEventListener('click',e=>{ if(!menu.contains(e.target)) closeMenu(); });
 (function buildServiceMenu(){
   const list=$('#menuList'); if(!list) return;
@@ -312,7 +313,7 @@ addEventListener('keydown',e=>{
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); step(1); }
   if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); step(-1); }
 });
-addEventListener('hashchange',()=>{ const k=(location.hash||'').replace('#',''); const i=idx(k); if(i>=0&&i!==cur) show(i); });
+addEventListener('hashchange',()=>{ const k=(location.hash||'').replace('#',''); const i=idx(k==='dashboard'?'studio':k); if(i>=0&&i!==cur) show(i); });
 
 /* first tap turns sound on (like the travels site) */
 ['pointerup','touchend','keydown'].forEach(t=>addEventListener(t,e=>{ if(e.target.closest&&e.target.closest('#snd')) return; if(!started) setSound(true); if(SECTIONS[cur].key==='opening' && front.paused && !front.ended) play(front); hidePlayFallback(); },{passive:true}));
@@ -327,7 +328,8 @@ sndBtn.addEventListener('click',()=>{ if(SECTIONS[cur].key==='opening' && front.
 fitFilms(); addEventListener('resize',fitFilms,{passive:true});
 sndUI();
 const h=(location.hash||'').replace('#','');
-show(idx(h)>=0?idx(h):0,{instant:true});
+const start=h==='dashboard'?'studio':h;
+show(idx(start)>=0?idx(start):0,{instant:true});
 // start the whole opening film immediately: with sound if the browser allows, otherwise silently, with "Tap for sound"
 (function(){
   if(SECTIONS[cur].kind==='studio') return;

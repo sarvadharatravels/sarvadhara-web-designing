@@ -44,7 +44,7 @@
   <div class="fill"></div>
   <video class="film bgfill" id="v-opening-bg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
   <video class="film show" id="v-opening" data-key="opening" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
-  <script>(function(){var src='assets/film/opening.mp4?v=11';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg?v=11';v.src=src;v.muted=true;v.defaultMuted=true;if(b){b.poster=v.poster;b.src=src;b.muted=true;b.defaultMuted=true;}})();</script>
+  <script>(function(){var src='assets/film/opening.mp4?v=12';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg?v=12';v.src=src;v.muted=true;v.defaultMuted=true;if(b){b.poster=v.poster;b.src=src;b.muted=true;b.defaultMuted=true;}})();</script>
 </div>
 <div id="shade" aria-hidden="true"></div>
 
@@ -102,7 +102,8 @@
         <div class="brand"><img src="assets/img/globe.png" alt=""><div><b>SARVADHARA SAI</b><small>Dhara &middot; Design your website</small></div></div>
         <div class="sp"></div>
         <div class="pill"><b id="nbiz">0</b> business types · <b id="ndz">0</b> ready-made designs</div>
-        <button class="backdash" type="button" data-go="dashboard">&larr; Dashboard</button>
+        <button class="backdash" type="button" id="studioMenu" aria-expanded="false" aria-controls="menu">Services</button>
+        <button class="backdash" type="button" data-go="opening">&larr; Film</button>
         <button class="replay" id="replay" type="button" data-go="opening">&#8635; Replay opening</button>
       </header>
       <div class="studio dash" id="studioShell" data-m="biz">
@@ -203,6 +204,6 @@
 /* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
 (function(){})();
 </script>
-<script src="assets/cine.js?v=13"></script>
+<script src="assets/cine.js?v=14"></script>
 </body>
 </html>
