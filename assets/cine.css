@@ -186,7 +186,8 @@ body.open-letterbox #stage .film.bgfill{filter:blur(14px) brightness(.72) satura
 /* phone opening: the original film, full frame and full width. A soft copy fills the bands above and below. */
 #stage .film.tlstrip{display:none!important}
 #stage #v-opening{left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;clip-path:none!important;object-fit:cover!important;object-position:center center;transform:none!important;z-index:2}
-#stage #v-opening-bg{opacity:1;object-fit:cover;filter:blur(28px) brightness(.46) saturate(1.12);transform:scale(1.18);z-index:0}
+/* the glow is drawn at a quarter size and enlarged: same look, a fraction of the work for phones */
+#stage #v-opening-bg{opacity:1;object-fit:cover;filter:blur(7px) brightness(.46) saturate(1.12);inset:auto!important;left:-9%!important;top:-9%!important;width:25%!important;height:25%!important;transform-origin:0 0;transform:scale(4.72);z-index:0}
 body.port #stage #v-opening{object-fit:cover!important;object-position:center center;z-index:2}
 body:not(.at-panel) .snd.wait{background:rgba(217,179,106,.18);box-shadow:0 0 0 0 rgba(243,223,168,.55);animation:sndPulse 1.8s ease-out infinite}
 @keyframes sndPulse{0%{box-shadow:0 0 0 0 rgba(243,223,168,.55)}100%{box-shadow:0 0 0 14px rgba(243,223,168,0)}}

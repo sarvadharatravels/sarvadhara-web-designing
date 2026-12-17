@@ -161,8 +161,9 @@ function render(animate){
  const name=S.name||b[5];
  const scr=$('#screen'), ps=$('#pscreen');
  paint(scr,false,1280); paint(ps,true,390);
+ const bs=$('#bscreen'); if(bs && viewMode==='web'){ const w=bs.clientWidth||1200; paint(bs,w<700,w<700?w:Math.max(w,1000)); }
  if(animate){ scr.scrollTop=0; ps.scrollTop=0; }
- $('#url').textContent='www.'+slug(name)+'.in';
+ $('#url').textContent='www.'+slug(name)+'.in'; if($('#burl')) $('#burl').textContent='www.'+slug(name)+'.in';
  $('#now').innerHTML='<img src="'+thumbUrl(b)+'" alt=""><div><b>'+esc(name)+'</b><span>'+esc(b[1])+' · '+esc(d.name)+' · '+esc(p.n)+'</span></div>';
  const st=$('#s3stage'); st.style.setProperty('--glow',p.pri); st.style.setProperty('--glow2',p.pri2);
  wantHref();
@@ -187,6 +188,8 @@ let tplFilter2='all';
 let miniIO=null;
 function fillMini(m){
  if(m.firstChild) return;
+ const sh=document.getElementById('studioShell');
+ if(PHONE.matches && sh && sh.dataset.m!=='tpl') return; /* phones: build template previews only on the Template step */
  const d=TPLS[+m.dataset.i], b=S.biz, p=PAL[S.pal], fx=d.k in FX;
  m.innerHTML='<div class="S '+d.k+(fx?' FX':'')+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,S.name||b[5]).split(picUrl(b[3])).join(thumbUrl(b))+'</div>';
  m.querySelectorAll('img').forEach(im=>{im.decoding='async';});
@@ -196,7 +199,7 @@ function watchMinis(){
  const minis=document.querySelectorAll('#designs .mini');
  if(!window.IntersectionObserver){ minis.forEach(fillMini); return; }
  const root=document.querySelector('.s3pane[data-pane="tpl"]');
- miniIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) fillMini(e.target); else if(PHONE.matches) e.target.innerHTML=''; }),{root:root,rootMargin:'500px 0px'});
+ miniIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) fillMini(e.target); else if(PHONE.matches) e.target.innerHTML=''; }),{root:root,rootMargin:(PHONE.matches?'200px 0px':'500px 0px')});
  minis.forEach(m=>miniIO.observe(m));
 }
 /* the three templates that suit each kind of business best are shown first, with a badge */
@@ -242,6 +245,7 @@ const NEXT=matchMedia('(max-width:760px)').matches?{biz:'Next: template →',tpl
 function setTab(m){
  const shell=$('#studioShell');
  shell.dataset.m=m;
+ if(PHONE.matches){ if(m==='tpl') setTimeout(watchMinis,60); else document.querySelectorAll('#designs .mini').forEach(x=>{ x.innerHTML=''; }); }
  const at=m==='preview'?3:ORDER.indexOf(m);
  document.querySelectorAll('.s3tabs button').forEach(x=>{ const k=ORDER.indexOf(x.dataset.m); x.classList.toggle('done',k>=0&&k<at); });
  document.querySelectorAll('.s3tabs button').forEach(x=>{x.classList.toggle('on',x.dataset.m===m);x.setAttribute('aria-selected',String(x.dataset.m===m));});
@@ -251,6 +255,14 @@ function setTab(m){
  const pane=document.querySelector('.s3pane[data-pane="'+m+'"]'); if(pane) pane.scrollTop=0;
 }
 document.querySelectorAll('.s3tabs button, .s3pvfoot [data-m]').forEach(btn=>btn.addEventListener('click',()=>setTab(btn.dataset.m)));
+/* Back: previous step; from the first step, back to the film */
+$('#s3back').addEventListener('click',()=>{
+ const m=$('#studioShell').dataset.m;
+ if(m==='preview'){ setTab('style'); return; }
+ const i=ORDER.indexOf(m);
+ if(i>0) setTab(ORDER[i-1]);
+ else if(window.__cine && window.__cine.go) window.__cine.go('opening');
+});
 $('#s3next').addEventListener('click',()=>{
  const m=$('#studioShell').dataset.m, i=ORDER.indexOf(m);
  if(i<ORDER.length-1) setTab(ORDER[i+1]);
@@ -260,7 +272,7 @@ $('#s3next').addEventListener('click',()=>{
 
 /* ---------- 3D stage ---------- */
 const stage=$('#s3stage'), scene=$('#s3scene'), fit=$('#s3fit'), rig=$('#s3rig');
-const VIEWS={show:{rx:14,ry:-24},desk:{rx:0,ry:0},phone:{rx:0,ry:0}};
+const VIEWS={web:{rx:0,ry:0},show:{rx:14,ry:-24},desk:{rx:0,ry:0},phone:{rx:0,ry:0}};
 let rx=VIEWS.show.rx, ry=VIEWS.show.ry, trx=rx, try_=ry, anim=0;
 function applyRig(){ rig.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)'; }
 function ease(){
@@ -270,6 +282,7 @@ function ease(){
  anim=requestAnimationFrame(step);
 }
 function fitStage(){
+ if(viewMode==='web') return;
  const w=scene.clientWidth, h=scene.clientHeight; if(!w||!h) return;
  const narrow=w<700;
  const bw=viewMode==='phone'?310:viewMode==='desk'?1150:(narrow?1100:1700), bh=viewMode==='phone'?570:viewMode==='desk'?740:(narrow?800:1000);
@@ -318,6 +331,7 @@ function startTour(){
   if(!tourOn) return;
   const t=(now-t0)/1000, T=16, k=(t%T)/T, w=k<0.5?k*2:2-k*2, e=w<0.5?2*w*w:1-Math.pow(-2*w+2,2)/2;
   scr.scrollTop=e*(scr.scrollHeight-scr.clientHeight); ps.scrollTop=e*(ps.scrollHeight-ps.clientHeight);
+  const bs=$('#bscreen'); if(bs&&viewMode==='web') bs.scrollTop=e*(bs.scrollHeight-bs.clientHeight);
   if(viewMode==='show'){ try_=base.ry+Math.sin(t*0.35)*9; trx=base.rx+Math.sin(t*0.27)*3; rx=trx; ry=try_; applyRig(); }
   tourRAF=requestAnimationFrame(step);
  };
@@ -357,39 +371,42 @@ function burst(){
  }
  el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
 }
+/* "Try a random look": keeps the customer's business and name, and tries a different template, colours and animation for it.
+   A short shuffle, then a card: Keep this look / Try another / Undo. */
+let undoLook=null;
 function surprise(){
  if(shuffling) return; shuffling=true; stopTour();
  $('#s3reveal').hidden=true;
+ if(!undoLook) undoLook={dz:S.dz,pal:S.pal,motion:S.motion};
  if(matchMedia('(max-width:900px)').matches) setTab('preview');
  if(viewMode!=='show') setView('show');
  const sh=$('#s3shuffle'); sh.classList.add('on'); stage.classList.add('shuffling');
- const oldGroup=S.biz[2];
- let fin=B[rnd(B.length)]; for(let k=0;k<10&&fin[2]===oldGroup;k++) fin=B[rnd(B.length)];
- const finDz=rnd(TPLS.length);
- const fits=(BIZPAL&&BIZPAL[fin[0]])||[];
- const finPal=Math.random()<0.75&&fits.length?fits[rnd(fits.length)]:rnd(PAL.length);
- const t0=performance.now(), T=2300, base=try_;
+ const b=S.biz, rec=REC[b[2]]||[];
+ let finDz=S.dz; for(let k=0;k<12&&finDz===S.dz;k++) finDz=(Math.random()<0.5&&rec.length)?TPLS.findIndex(t=>t.k===rec[rnd(rec.length)]):rnd(TPLS.length);
+ if(finDz<0) finDz=rnd(TPLS.length);
+ const fits=(BIZPAL&&BIZPAL[b[0]])||[];
+ let finPal=S.pal; for(let k=0;k<12&&finPal===S.pal;k++) finPal=Math.random()<0.7&&fits.length?fits[rnd(fits.length)]:rnd(PAL.length);
+ const finMo=['static','subtle','lively'][rnd(3)];
+ const t0=performance.now(), T=1800, base=try_;
  cancelAnimationFrame(anim);
- let next=0, gap=90;
+ let next=0, gap=110;
  const spin=now=>{
   const k=Math.min(1,(now-t0)/T), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
   ry=base+360*e; try_=ry; rx=VIEWS.show.rx+Math.sin(k*Math.PI)*8; trx=rx; applyRig();
   if(now-t0>next && k<0.86){
-   const b=B[rnd(B.length)]; S.biz=b; S.dz=rnd(TPLS.length); S.pal=rnd(PAL.length); S.name=''; S.tag='';
-   $('#s3shufTxt').textContent=b[4]+'  '+b[1]+' · '+TPLS[S.dz].name;
-   render(false); next+=gap; gap*=1.16;
+   S.dz=rnd(TPLS.length); S.pal=rnd(PAL.length);
+   $('#s3shufTxt').textContent='Trying '+TPLS[S.dz].name+' · '+PAL[S.pal].n;
+   render(false); next+=gap; gap*=1.18;
   }
   if(k<1){ anim=requestAnimationFrame(spin); return; }
   ry=base; try_=base; applyRig();
-  S.biz=fin; S.dz=finDz; S.pal=finPal; S.name=''; S.tag='';
-  $('#bname').value='';$('#btag').value='';$('#bname').placeholder=fin[5];$('#btag').placeholder=fin[6];
-  group='All'; query=''; $('#q').value=''; drawChips(); drawBiz(); drawDesigns(); drawPal(); drawMotion();
+  S.dz=finDz; S.pal=finPal; S.motion=finMo;
+  drawDesigns(); drawPal(); drawMotion();
   render(true); burst();
   sh.classList.remove('on'); stage.classList.remove('shuffling');
-  $('#s3revName').textContent=fin[5];
-  $('#s3revMeta').textContent=fin[1]+' · '+TPLS[finDz].name+' template · '+PAL[finPal].n;
+  $('#s3revName').textContent=S.name||b[5];
+  $('#s3revMeta').textContent=TPLS[finDz].name+' template · '+PAL[finPal].n+' colours · '+MOTION[finMo]+' animation';
   stage.classList.add('revealing'); const rv=$('#s3reveal'); rv.hidden=false; rv.classList.remove('in'); void rv.offsetWidth; rv.classList.add('in');
-  const on=$('.biz.on'); if(on) on.scrollIntoView({block:'nearest'});
   shuffling=false;
  };
  anim=requestAnimationFrame(spin);
@@ -397,7 +414,8 @@ function surprise(){
 $('#rand').addEventListener('click',surprise);
 $('#s3surp').addEventListener('click',surprise);
 $('#s3again').addEventListener('click',surprise);
-$('#s3keep').addEventListener('click',()=>{ $('#s3reveal').hidden=true; stage.classList.remove('revealing'); startTour(); });
+$('#s3keep').addEventListener('click',()=>{ undoLook=null; $('#s3reveal').hidden=true; stage.classList.remove('revealing'); });
+$('#s3undo').addEventListener('click',()=>{ if(undoLook){ S.dz=undoLook.dz; S.pal=undoLook.pal; S.motion=undoLook.motion; undoLook=null; drawDesigns(); drawPal(); drawMotion(); render(true); } $('#s3reveal').hidden=true; stage.classList.remove('revealing'); });
 /* skip: straight to the requirement form, without a chosen design */
 $('#s3skip').addEventListener('click',e=>{ e.preventDefault(); const src='requirement.html?embed=1&nodesign=1';
  if(window.__cine && window.__cine.form) window.__cine.form('website',src); else location.href='requirement.html?nodesign=1'; });

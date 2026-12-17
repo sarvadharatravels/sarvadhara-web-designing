@@ -48,6 +48,8 @@
     ['reference', 'name', 'phone', 'email', 'product', 'message'].forEach(function(k){
       if(fields[k]) payload[k] = String(fields[k]);
     });
+    var plainMessage = payload.message;
+    /* the customer letter goes first only in the FormSubmit copy, because only FormSubmit also mails the customer (_cc) */
     if(fields.email && payload.message) payload.message = customerCopy(fields) + '\n\n----------------------------------------\nYOUR REQUEST\n\n' + payload.message;
     var extra = fields.extra || {};
     Object.keys(extra).forEach(function(k){
@@ -59,6 +61,7 @@
     var fs = {}; Object.keys(payload).forEach(function(k){ fs[k] = payload[k]; });
     if(!W3) return post('https://formsubmit.co/ajax/' + INBOX, fs, 'FormSubmit');
     var w3 = {}; Object.keys(payload).forEach(function(k){ if(k.charAt(0) !== '_') w3[k] = payload[k]; });
+    if(plainMessage) w3.message = plainMessage;
     w3.access_key = W3; w3.subject = payload._subject; w3.from_name = 'Sarvadhara Sai website';
     if(fields.email) w3.replyto = fields.email;
     return post('https://api.web3forms.com/submit', w3, 'Web3Forms').catch(function(e){

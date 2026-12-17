@@ -126,7 +126,7 @@ details.more>fieldset{margin:0 14px 14px}
 
 <main class="wrap">
   <div class="hero">
-    <p class="eyebrow">Sarvadhara Sai Web Designing &middot; Chennai</p>
+    <p class="eyebrow">Sarvadhara Sai Web Designing</p>
     <h1>Website <em>requirement</em> form</h1>
     <p>Tell us what you need for your website. Fill it in online. When you submit, your requirement, contact details, email and chosen design are emailed to our studio. Please send your logo and photos by email after you submit.</p>
     <p>Fields marked * are needed. Everything else can be left blank.</p>
@@ -468,11 +468,11 @@ details.more>fieldset{margin:0 14px 14px}
     </fieldset>
   </section>
 
-  <p class="foot">Phone / WhatsApp: <a href="tel:+919940299543">+91 99402 99543</a> &middot; Email: <a href="mailto:info@sarvadharasai.in">info@sarvadharasai.in</a> &middot; <a href="https://web.sarvadharasai.in">web.sarvadharasai.in</a><br>Chennai, Tamil Nadu, India</p>
+  <p class="foot">WhatsApp: <a href="https://wa.me/919940299543" target="_blank" rel="noopener">+91 99402 99543</a> &middot; Email: <a href="mailto:info@sarvadharasai.in">info@sarvadharasai.in</a> &middot; <a href="https://web.sarvadharasai.in">web.sarvadharasai.in</a><br>Chennai, Tamil Nadu, India</p>
   </form>
 </main>
 
-<script src="assets/enquiry-mail.js?v=7"></script>
+<script src="assets/enquiry-mail.js?v=8"></script>
 <script>
 (function(){
   var KEY='sswd-requirement-v1';
@@ -557,48 +557,48 @@ details.more>fieldset{margin:0 14px 14px}
     L.push('*Website Requirement Form*'); L.push('Sarvadhara Sai Web Designing');
     head('Chosen website design');
     if(DESIGN){ if(DESIGN.design) L.push('Design: '+DESIGN.design); if(DESIGN.mood) L.push('Colour mood: '+DESIGN.mood); if(DESIGN.style) L.push('Style: '+DESIGN.style); if(DESIGN.motion) L.push('Animation: '+DESIGN.motion); if(DESIGN.biz) L.push('Business type: '+DESIGN.biz); if(DESIGN.name) L.push('Business name on design: '+DESIGN.name); if(DESIGN.tag) L.push('Tagline on design: '+DESIGN.tag); } else L.push('No design was chosen.');
-    head('1. Your business');
+    head('Your business');
     add('Business name',val('biz')); add('Tagline',val('tagline'));
     add('Contact person',val('person')+(val('desig')?' ('+val('desig')+')':''));
     add('Phone',val('phone')); add('Email',val('email')); add('Year established',val('year')); add('GSTIN',val('gstin'));
     add('Existing website',val('existing')); add('Areas served',val('areas'));
     add('Domain',radio('domain')); add('Domain name',val('domainName'));
-    var ty=checked('type'); if(ty.length){ head('2. Type of website'); L.push(ty.join(', ')); }
+    var ty=checked('type'); if(ty.length){ head('Type of website'); L.push(ty.join(', ')); }
     var gl=checked('goal'); if(gl.length||val('audience')||val('likes')||val('keywords')||radio('content')||val('budget')||val('launch')||radio('reach')||val('bestTime')){ head('Goals, budget & timeline');
       if(gl.length) add('Website should',gl.join(', ')); add('Customers',val('audience')); add('Websites they like',val('likes')); add('Search words',val('keywords'));
       add('Website text',radio('content')); add('Budget',val('budget')); add('Wanted live by',val('launch')); add('Best way to reach',radio('reach')); add('Best time',val('bestTime')); }
-    var pg=checked('pages'); if(radio('numPages')||pg.length||val('pagesOther')) head('3. Pages'); add('Number of pages',radio('numPages'));
+    var pg=checked('pages'); if(radio('numPages')||pg.length||val('pagesOther')) head('Pages'); add('Number of pages',radio('numPages'));
     if(pg.length) add('Pages',pg.join(', ')); add('Other pages',val('pagesOther'));
-    var sv=checked('svc'); if(sv.length){ head('4. Other services required'); L.push(sv.join(', ')); }
-    var pay=radio('pay'); if(pay){ head('5. Online payment on your website'); L.push('Online payment: '+pay);
+    var sv=checked('svc'); if(sv.length){ head('Other services required'); L.push(sv.join(', ')); }
+    var pay=radio('pay'); if(pay){ head('Online payment on your website'); L.push('Online payment: '+pay);
       if(pay==='Yes'){ var g=checked('gw'); if(g.length) add('Payment gateway',g.join(', ')); add('Existing gateway account',val('gwAccount')); } }
-    if(val('about')){ head('6. About Us'); L.push(val('about')); }
+    if(val('about')){ head('About Us'); L.push(val('about')); }
     var names=form.querySelectorAll('[name=svcName]'), descs=form.querySelectorAll('[name=svcDesc]'), rows=[];
     for(var i=0;i<names.length;i++){ var a=names[i].value.trim(), b=descs[i].value.trim(); if(a||b) rows.push((rows.length+1)+'. '+a+(b?' - '+b:'')); }
-    if(rows.length){ head('7. Services / products'); L=L.concat(rows); }
+    if(rows.length){ head('Services / products'); L=L.concat(rows); }
     var hrs=[]; days.forEach(function(dn){ var c=form.elements['closed_'+dn].checked, o=val('open_'+dn), cl=val('close_'+dn), nt=val('note_'+dn);
       if(c) hrs.push(dn+': Closed'+(nt?' ('+nt+')':'')); else if(o||cl||nt) hrs.push(dn+': '+(o||'?')+' - '+(cl||'?')+(nt?' ('+nt+')':'')); });
-    if(hrs.length){ head('8. Business hours'); L=L.concat(hrs); }
-    if(val('address')||val('map')||val('landmark')){ head('9. Address & map'); if(val('address')) L.push(val('address')); add('Google Maps',val('map')); add('Landmark',val('landmark')); }
-    if(val('showPhone')||val('showWa')||val('showEmail')||val('upi')){ head('10. Contact details on the website'); add('Phone',val('showPhone')); add('WhatsApp',val('showWa')); add('Email',val('showEmail')); add('UPI ID',val('upi')); }
+    if(hrs.length){ head('Business hours'); L=L.concat(hrs); }
+    if(val('address')||val('map')||val('landmark')){ head('Address & map'); if(val('address')) L.push(val('address')); add('Google Maps',val('map')); add('Landmark',val('landmark')); }
+    if(val('showPhone')||val('showWa')||val('showEmail')||val('upi')){ head('Contact details on the website'); add('Phone',val('showPhone')); add('WhatsApp',val('showWa')); add('Email',val('showEmail')); add('UPI ID',val('upi')); }
     var soc=[['Facebook','fb'],['Instagram','ig'],['YouTube','yt'],['LinkedIn','li'],['X','x']].filter(function(s){return val(s[1]);});
-    if(soc.length){ head('11. Social media'); soc.forEach(function(s){ add(s[0],val(s[1])); }); }
-    var lg=checked('lang'); if(val('langOther')) lg.push(val('langOther')); if(lg.length){ head('12. Language(s)'); L.push(lg.join(', ')); }
-    var cta=val('ctaOther')||radio('cta'); if(cta){ head('13. Button wording'); L.push(cta); }
-    if(val('col1')||val('col2')||val('fonts')||val('look')){ head('14. Brand colours & fonts'); add('Primary',val('col1')); add('Secondary',val('col2')); add('Fonts',val('fonts')); add('Look & feel',val('look')); }
-    if(radio('logo')){ head('15. Logo'); L.push(radio('logo')); }
+    if(soc.length){ head('Social media'); soc.forEach(function(s){ add(s[0],val(s[1])); }); }
+    var lg=checked('lang'); if(val('langOther')) lg.push(val('langOther')); if(lg.length){ head('Language(s)'); L.push(lg.join(', ')); }
+    var cta=val('ctaOther')||radio('cta'); if(cta){ head('Button wording'); L.push(cta); }
+    if(val('col1')||val('col2')||val('fonts')||val('look')){ head('Brand colours & fonts'); add('Primary',val('col1')); add('Secondary',val('col2')); add('Fonts',val('fonts')); add('Look & feel',val('look')); }
+    if(radio('logo')){ head('Logo'); L.push(radio('logo')); }
     var ph=[]; [['Shop / office','photoShop','Shop / office photos'],['Team','photoTeam','Team photos'],['Product / service','photoProd','Product / service photos'],['Other gallery','photoOther','Other gallery photos']].forEach(function(p){
       var on=checked('photo').indexOf(p[2])>=0, n=val(p[1]); if(on||n) ph.push(p[0]+(n?' ('+n+')':'')); });
-    if(ph.length||val('galleryTotal')){ head('16. Photos'); if(ph.length) L.push(ph.join(', ')); add('Gallery total',val('galleryTotal')); }
-    if(val('enqEmail')){ head('17. Enquiry form'); add('Send enquiries to',val('enqEmail')); }
+    if(ph.length||val('galleryTotal')){ head('Photos'); if(ph.length) L.push(ph.join(', ')); add('Gallery total',val('galleryTotal')); }
+    if(val('enqEmail')){ head('Enquiry form'); add('Send enquiries to',val('enqEmail')); }
     var tn=form.querySelectorAll('[name=testiName]'), tq=form.querySelectorAll('[name=testiQuote]'), ts=[];
     for(var j=0;j<tn.length;j++){ var a2=tn[j].value.trim(), b2=tq[j].value.trim(); if(a2||b2) ts.push('- '+(a2?a2+': ':'')+'"'+b2+'"'); }
-    if(document.getElementById('noTesti').checked || ts.length){ head('18. Testimonials'); if(document.getElementById('noTesti').checked) L.push('No testimonials yet'); L=L.concat(ts); }
+    if(document.getElementById('noTesti').checked || ts.length){ head('Testimonials'); if(document.getElementById('noTesti').checked) L.push('No testimonials yet'); L=L.concat(ts); }
     var fq=form.querySelectorAll('[name=faqQ]'), fa=form.querySelectorAll('[name=faqA]'), fs=[];
     for(var m=0;m<fq.length;m++){ var a3=fq[m].value.trim(), b3=fa[m].value.trim(); if(a3||b3) fs.push('Q: '+a3, 'A: '+b3); }
-    if(document.getElementById('draftFaq').checked || fs.length){ head('19. FAQs'); if(document.getElementById('draftFaq').checked) L.push('Please draft FAQs if left blank'); L=L.concat(fs); }
-    if(val('else')){ head('20. Anything else'); L.push(val('else')); }
-    head('21. Confirmation'); L.push(document.getElementById('confirm').checked?'I confirm the details are correct.':'Not confirmed');
+    if(document.getElementById('draftFaq').checked || fs.length){ head('FAQs'); if(document.getElementById('draftFaq').checked) L.push('Please draft FAQs if left blank'); L=L.concat(fs); }
+    if(val('else')){ head('Anything else'); L.push(val('else')); }
+    head('Confirmation'); L.push(document.getElementById('confirm').checked?'I confirm the details are correct.':'Not confirmed');
     return L.join('\n');
   }
 

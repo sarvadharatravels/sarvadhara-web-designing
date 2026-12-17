@@ -257,3 +257,26 @@
 .s3tabs button.done i{font-size:0;background:rgba(217,179,106,.18);border-color:var(--gold)}
 .s3tabs button.done i:after{content:"✓";font-size:.72rem;color:var(--gold2)}
 .s3 .dz .th .best{position:absolute;left:8px;bottom:8px;z-index:3;max-width:calc(100% - 16px);padding:4px 9px;border-radius:999px;background:rgba(14,10,6,.86);border:1px solid rgba(217,179,106,.6);color:#f3dfa8;font:600 .64rem/1.2 Poppins,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(6px)}
+
+/* template thumbnails are still pictures: no animation, glass blur or layer effects inside them (these overwhelm iPhones); the full animation plays in Preview */
+.s3 .mini *,.s3 .mini *:before,.s3 .mini *:after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+.s3 .dz .th .best{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Browser view: the customer's website at its real size, in a browser window, scrollable */
+.s3browser{display:none;flex:1;min-height:0;margin:10px 14px 14px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid rgba(217,179,106,.35);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4);flex-direction:column}
+.s3stage[data-view="web"] .s3browser{display:flex}
+.s3stage[data-view="web"] .s3scene,.s3stage[data-view="web"] .s3hint{display:none}
+.s3bbar{flex:none;height:38px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#ece9e4;border-bottom:1px solid #d6d2cc}
+.s3bbar>i{width:11px;height:11px;border-radius:50%;background:#ff5f57;flex:none}
+.s3bbar>i:nth-child(2){background:#febc2e}.s3bbar>i:nth-child(3){background:#28c840}
+.s3burl{flex:1;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:8px;background:#fff;color:#444;font:500 12px/1.2 Poppins,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s3burl .lock{font-size:10px;opacity:.6}
+.s3bscreen{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff}
+@media (max-width:760px){ .s3browser{margin:6px 8px 8px;border-radius:12px} .s3bbar{height:32px} .s3bbar>i{width:9px;height:9px} }
+.s3rand small{display:block;margin-top:3px;font:500 .72rem Poppins,sans-serif;color:var(--soft,#b6a994);letter-spacing:0}
+.s3rev-row{flex-wrap:wrap}
+/* Browser view shows the site at real size: photo tilts from the Lively style stay flat here so photos never drift out of their cards */
+.s3bscreen .ph{transform:none!important}
+/* Back button beside Next */
+.s3back{flex:none;width:46px;border-radius:12px;border:1px solid rgba(217,179,106,.4);background:none;color:var(--gold2);font:600 1.1rem Poppins,sans-serif;cursor:pointer}
+.s3back:hover{background:rgba(217,179,106,.1)}

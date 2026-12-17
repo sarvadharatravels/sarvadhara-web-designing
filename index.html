@@ -36,9 +36,9 @@
 <link rel="stylesheet" href="assets/templates-fx.css?v=1">
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/templates-plus.css?v=2">
-<link rel="stylesheet" href="assets/studio3d.css?v=9">
+<link rel="stylesheet" href="assets/studio3d.css?v=14">
 <link rel="stylesheet" href="assets/site.css?v=1">
-<link rel="stylesheet" href="assets/cine.css?v=22">
+<link rel="stylesheet" href="assets/cine.css?v=23">
 </head>
 <body class="cine">
 
@@ -46,7 +46,7 @@
   <div class="fill"></div>
   <video class="film bgfill" id="v-opening-bg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
   <video class="film show" id="v-opening" data-key="opening" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
-  <script>(function(){var src='assets/film/opening.mp4?v=14';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg?v=14';v.src=src;v.muted=true;v.defaultMuted=true;if(b){b.poster=v.poster;b.src=src;b.muted=true;b.defaultMuted=true;}})();</script>
+  <script>(function(){var src='assets/film/opening.mp4?v=14';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg?v=14';var lazy=matchMedia('(max-width:900px)').matches&&location.hash&&location.hash!=='#opening';if(lazy){v.dataset.keep=src;}else{v.src=src;}v.muted=true;v.defaultMuted=true;if(b){b.poster=v.poster;if(lazy){b.dataset.keep=src;}else{b.src=src;}b.muted=true;b.defaultMuted=true;}})();</script>
 </div>
 <div id="shade" aria-hidden="true"></div>
 
@@ -68,7 +68,7 @@
   <section id="dashboard" class="scene panel dash-panel" aria-labelledby="dashH">
     <div class="dashwrap">
       <img class="dashlogo" src="assets/img/globe.png" alt="">
-      <p class="eyebrow">Sarvadhara Sai Web Designing &middot; Chennai</p>
+      <p class="eyebrow">Sarvadhara Sai Web Designing</p>
       <h2 class="h-xl" id="dashH">Welcome to your <em>website dashboard</em></h2>
       <p class="lead">Design your own website with Dhara, see what we offer, or send us your requirements.</p>
       <div class="dashcards">
@@ -139,12 +139,13 @@
             <button type="button" class="s3auto" id="motionAuto" hidden>Use the template's own animation</button>
             <div class="s3sub">Colour mood <span id="moodname"></span></div>
             <div class="pal" id="pal"></div>
-            <button class="s3rand" id="rand" type="button">&#10022; Surprise me with a design</button>
+            <button class="s3rand" id="rand" type="button">&#127922; Try a random look <small>Same business, new template &amp; colours</small></button>
             <p class="note">Everything you change appears instantly on the laptop and phone. When you buy, your chosen design is sent to our studio with the requirement form.</p>
           </div>
           <div class="s3foot">
             <div class="s3now" id="now"></div>
             <div class="s3foot-row">
+              <button type="button" class="s3back" id="s3back" aria-label="Back">&larr;</button>
               <button type="button" class="s3next" id="s3next">Next: pick a template &rarr;</button>
               <a class="gold" id="want" href="requirement.html">Buy this website</a>
             </div>
@@ -157,11 +158,15 @@
             <div class="sp"></div>
             <div class="s3views" role="group" aria-label="Preview view">
               <button type="button" data-view="show" class="on">3D showcase</button>
-              <button type="button" data-view="desk">Laptop</button>
+              <button type="button" data-view="web">Browser</button>
               <button type="button" data-view="phone">Phone</button>
             </div>
             <button type="button" class="s3tour" id="s3tour" aria-pressed="false">&#9654; Tour the site</button>
-            <button type="button" class="s3surp" id="s3surp">&#10022; Surprise me</button>
+            <button type="button" class="s3surp" id="s3surp" title="Keeps your business, tries a new template and colours">&#127922; Random look</button>
+          </div>
+          <div class="s3browser" id="s3browser" aria-label="Your website, full size in a browser">
+            <div class="s3bbar"><i></i><i></i><i></i><div class="s3burl"><span class="lock">&#128274;</span><span id="burl"></span></div></div>
+            <div class="s3bscreen" id="bscreen" tabindex="0"></div>
           </div>
           <div class="s3scene" id="s3scene">
             <div class="s3glow" aria-hidden="true"></div>
@@ -205,10 +210,10 @@
             <div class="s3shuffle" id="s3shuffle" aria-live="polite"><i></i><span id="s3shufTxt">Shuffling 1,938 designs…</span></div>
             <div class="s3burst" id="s3burst" aria-hidden="true"></div>
             <div class="s3reveal" id="s3reveal" role="dialog" aria-label="Your surprise design" hidden>
-              <small>&#10022; Your surprise design</small>
+              <small>&#10022; A new look for</small>
               <b id="s3revName"></b>
               <span id="s3revMeta"></span>
-              <div class="s3rev-row"><button type="button" class="ghost" id="s3again">&#8635; Shuffle again</button><button type="button" class="gold" id="s3keep">I love it</button></div>
+              <div class="s3rev-row"><button type="button" class="ghost" id="s3undo">&#8630; Undo</button><button type="button" class="ghost" id="s3again">&#127922; Try another</button><button type="button" class="gold" id="s3keep">Keep this look</button></div>
             </div>
           </div>
           <div class="s3pvfoot"><button type="button" class="ghost" data-m="tpl">&larr; Change template</button><a class="gold" id="want2" href="requirement.html">Buy this website</a></div>
@@ -266,12 +271,12 @@
 <script src="assets/data.js"></script>
 <script src="assets/templates-fx.js?v=2"></script>
 <script src="assets/templates-plus.js?v=2"></script>
-<script src="assets/enquiry-mail.js?v=7"></script>
-<script src="assets/studio.js?v=12"></script>
+<script src="assets/enquiry-mail.js?v=8"></script>
+<script src="assets/studio.js?v=17"></script>
 <script>
 /* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
 (function(){})();
 </script>
-<script src="assets/cine.js?v=16"></script>
+<script src="assets/cine.js?v=19"></script>
 </body>
 </html>

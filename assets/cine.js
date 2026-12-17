@@ -30,7 +30,7 @@ vids.opening.addEventListener('timeupdate',()=>{ const v=vids.opening; if(v.dura
 /* phone: moving, blurred copy of the opening film fills the space above and below it */
 const obg=document.getElementById('v-opening-bg');
 if(obg){ obg.muted=true; obg.defaultMuted=true;
-  const syncBg=(force)=>{ const o=vids.opening; if(!document.body.classList.contains('port')){ if(!obg.paused) obg.pause(); return; } if(force||Math.abs(obg.currentTime-o.currentTime)>0.18){ try{ obg.currentTime=o.currentTime; }catch(e){} } if(!o.paused && obg.paused) obg.play().catch(()=>{}); if(o.paused && !obg.paused) obg.pause(); };
+  const syncBg=(force)=>{ const o=vids.opening; if(!document.body.classList.contains('port')){ if(!obg.paused) obg.pause(); return; } if(force||Math.abs(obg.currentTime-o.currentTime)>0.18){ try{ obg.currentTime=o.currentTime; }catch(e){} } if(!o.paused && obg.paused){ restoreVid(obg); obg.play().catch(()=>{}); } if(o.paused && !obg.paused) obg.pause(); };
   ['play','playing','seeked','pause','ended','timeupdate'].forEach(ev=>vids.opening.addEventListener(ev,()=>syncBg(ev!=='timeupdate')));
   obg._sync=syncBg;
 }
@@ -99,7 +99,8 @@ function fitFilms(){
   Object.values(vids).forEach(v=>v.classList.toggle('portrait',port && v.dataset.key!=='opening'));
   if(obg && obg._sync) obg._sync(true);
 }
-function play(v){ if(v.playbackRate!==1) v.playbackRate=1; const p=v.play(); if(p&&p.catch) p.catch(()=>{ if(!v.muted){ v.muted=true; soundOn=false; sndUI(); } v.play().catch(()=>{}); }); }
+function restoreVid(v){ if(v && !v.getAttribute('src') && v.dataset.keep){ v.src=v.dataset.keep; const t=+v.dataset.t||0; if(t){ const set=()=>{ try{ v.currentTime=t; }catch(e){} }; if(v.readyState>=1) set(); else v.addEventListener('loadedmetadata',set,{once:true}); } } }
+function play(v){ restoreVid(v); if(v.playbackRate!==1) v.playbackRate=1; const p=v.play(); if(p&&p.catch) p.catch(()=>{ if(!v.muted){ v.muted=true; soundOn=false; sndUI(); } v.play().catch(()=>{}); }); }
 function filmTo(k,restart){
   const v=vid(k), old=front;
   if(v===old && !restart){ applySound(v); return; }
@@ -154,6 +155,15 @@ function paint(i,p,n,dir,opt){ fitFilms();
   [i+1,i-1,i+2].forEach(j=>{ if(SECTIONS[j]) vid(SECTIONS[j].film); });
   if(history.replaceState) history.replaceState(null,'','#'+n.key);
 }
+/* the film only runs while the film is on screen: away from it (designer, form, menu) or with the tab hidden, every video is paused, so phones keep their memory for the designer */
+const filmOn=()=>SECTIONS[cur] && SECTIONS[cur].kind==='film' && !document.hidden;
+const allVids=()=>document.querySelectorAll('#stage video');
+const SMALL=matchMedia('(max-width:900px)');
+/* phones: away from the film the videos are fully unloaded (a paused video still holds its memory on iPhone); they come back when the film is shown again */
+const holdVids=()=>{ if(filmOn()) return; allVids().forEach(v=>{ if(!v.paused) v.pause(); if(SMALL.matches && v.getAttribute('src')){ v.dataset.keep=v.getAttribute('src'); v.dataset.t=v.currentTime||0; v.removeAttribute('src'); try{ v.load(); }catch(e){} } }); };
+allVids().forEach(v=>v.addEventListener('play',()=>{ if(!filmOn()) setTimeout(holdVids,0); }));
+document.addEventListener('visibilitychange',holdVids);
+setInterval(holdVids,1500);
 function show(i,opt={}){
   i=Math.max(0,Math.min(SECTIONS.length-1,i));
   if(busy) return;
@@ -324,7 +334,7 @@ const start=h==='dashboard'?'studio':h;
 show(idx(start)>=0?idx(start):0,{instant:true});
 // start the whole opening film immediately: with sound if the browser allows, otherwise silently, with "Tap for sound"
 (function(){
-  if(SECTIONS[cur].kind==='studio') return;
+  if(SECTIONS[cur].kind!=='film') return;
   front.muted=false; front.removeAttribute('muted'); front.volume=1;
   const p=front.play();
   const silent=()=>{ front.muted=true; front.setAttribute('muted',''); started=false; soundOn=false; sndUI();
@@ -333,5 +343,6 @@ show(idx(start)>=0?idx(start):0,{instant:true});
   else silent();
 })();
 window.__cine={cur:()=>SECTIONS[cur].key, idx:()=>cur, busy:()=>busy, video:()=>({key:front.dataset.key,t:front.currentTime,paused:front.paused,muted:front.muted,vol:front.volume,rate:front.playbackRate,ended:front.ended}), show:(k)=>go(k), step, form:openForm, sound:()=>({soundOn,started})};
+window.__cine.go=k=>go(k);
 
 })();
