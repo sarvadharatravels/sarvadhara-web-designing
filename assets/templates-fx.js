@@ -306,5 +306,92 @@ function L39(b,name){ const o=b[8], g=b[3];
  +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">In the best light</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39};
+/* ===== L40 Portfolio: terracotta page, big serif name, figure by the desk, journey timeline ===== */
+function L40(b,name){ const o=b[8], g=b[3];
+ return '<div class="pf-nav"><b>● '+esc(name)+'</b><span>About</span><span>Work</span><span>Journey</span><span>Contact</span></div>'
+ +'<div class="hero pf"><div class="pf-txt"><small>// '+esc(b[1])+'</small><h1>'+esc(name)+'</h1><h2>'+T(b)+'</h2><p>'+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+' — done with care, every single time.</p>'
+ +'<div class="pf-meta"><span>CHENNAI, INDIA</span><span>● OPEN FOR BOOKINGS</span></div></div>'
+ +'<div class="pf-fig"><div class="pf-ph">'+fill(img(g))+'</div><i class="pf-desk"></i></div></div>'
+ +'<section class="pf-tl"><div class="wrap"><small>01 — JOURNEY</small><h2>Where we have grown</h2>'+o.slice(0,3).map((x,i)=>'<div class="pf-row"><span>'+(['Today','Then','Where it began'][i])+'</span><div><h3>'+esc(x)+'</h3><p>'+esc(x)+' at '+esc(name)+', built step by step with our customers.</p></div></div>').join('')+'</div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L41 Product Dial: dark product stage with a ring of choices and a Buy button ===== */
+function L41(b,name){ const o=b[8], g=b[3];
+ return '<div class="pd-nav"><b>'+esc(name).toUpperCase()+'</b><span>HOME</span><span>FEATURES</span><span>'+(isShop(b)?'PRODUCTS':'SERVICES')+'</span><span>FAQ</span></div>'
+ +'<div class="hero pd"><div class="pd-side"><span>'+o.slice(0,3).map(esc).join('</span><span>')+'</span></div>'
+ +'<div class="pd-stage">'+fill(img(g))+'<span class="pd-tip">'+b[9][0]+' '+esc(o[0])+' ›</span></div>'
+ +'<div class="pd-ring"><svg viewBox="0 0 200 400"><path d="M20 10 A190 190 0 0 1 20 390"/></svg>'+o.slice(0,4).map((x,i)=>'<i class="d'+i+(i===1?' on':'')+'" title="'+esc(x)+'">'+b[9][i]+'</i>').join('')+'</div>'
+ +'<div class="pd-txt"><small>Introducing</small><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more.</p></div>'
+ +'<span class="pd-buy">'+esc(b[7]).toUpperCase()+'</span></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Choose yours</div><h2 style="margin:8px 0 24px">Every option, one place</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L42 Product Spin: giant word behind a spinning round showcase, price-style tag and arrows ===== */
+function L42(b,name){ const o=b[8], g=b[3];
+ const word=(o[0]||name).toUpperCase().slice(0,12);
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero ps"><div class="ps-word" style="--n:'+Math.max(6,word.length)+'">'+esc(word)+'</div><div class="ps-ball">'+fill(img(g))+'<i></i></div>'
+ +'<div class="ps-tag"><b>'+esc(o[0])+'</b><small>'+esc(b[1])+' · '+esc(name)+'</small><span class="btn">'+esc(b[7])+'</span></div>'
+ +'<div class="ps-arrows"><i>‹</i><i>›</i></div><div class="ps-count">01 / 0'+Math.min(6,o.length)+'</div>'
+ +'<div class="ps-cap"><h1>'+T(b)+'</h1></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">The range</div><h2 style="margin:8px 0 24px">Spin through everything we offer</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L43 Cinematic Product: letterboxed film frame, slow macro camera moves, scene labels ===== */
+function L43(b,name){ const o=b[8], g=b[3];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero cp"><div class="cp-film">'+fill(img(g))+'<i class="cp-bar t"></i><i class="cp-bar b"></i>'
+ +'<span class="cp-lab l1">SCENE 01 · CAM 04 · 100 MM</span><span class="cp-lab l2">● REC</span><span class="cp-lab l3">'+esc(name).toUpperCase()+'</span></div>'
+ +'<div class="cp-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Watch the film</span></div></div></div>'
+ +'<section class="cp-scenes"><div class="wrap">'+o.slice(0,3).map((x,i)=>'<div class="cp-sc"><div>'+fill(img(svcPic(b,i)))+'</div><small>SCENE 0'+(i+2)+'</small><h3>'+esc(x)+'</h3></div>').join('')+'</div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L44 Build-up: the hero photo rises floor by floor out of a construction grid ===== */
+function L44(b,name){ const o=b[8], g=b[3];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero bu"><div class="bu-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more. Built step by step, finished to last.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">See progress</span></div>'
+ +'<div class="bu-prog"><span>Foundation</span><span>Structure</span><span>Finishing</span><span>Handover</span></div></div>'
+ +'<div class="bu-site"><div class="bu-grid"></div>'+Array.from({length:8},(_,i)=>'<div class="bu-f" style="--i:'+i+'"><div style="top:'+(-(7-i)*100)+'%">'+fill(img(g))+'</div></div>').join('')+'<i class="bu-crane"></i></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">What we build</div><h2 style="margin:8px 0 24px">Floor by floor, detail by detail</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L45 Step Story: cream editorial slides, numbered steps, a pour falling into the photo ===== */
+function L45(b,name){ const o=b[8], g=b[3];
+ return '<div class="st-nav"><b>'+esc(name)+'</b><span>'+esc(o[0])+'</span><span>'+esc(o[1])+'</span><span>Visit</span><i class="btn">'+esc(b[7])+'</i></div>'
+ +'<div class="hero st"><div class="st-dots"><i class="on"></i><i></i><i></i><i></i></div>'
+ +'<div class="st-txt"><b>1.</b><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more, made slowly and properly.</p><span class="btn">Learn more →</span></div>'
+ +'<div class="st-art"><i class="st-pour"></i><div class="st-ph">'+fill(img(g))+'</div></div><span class="st-next">›</span></div>'
+ +'<section class="st-steps"><div class="wrap">'+o.slice(0,3).map((x,i)=>'<div><b>'+(i+2)+'.</b><h3>'+esc(x)+'</h3><p>'+esc(x)+' at '+esc(name)+', step by step.</p></div>').join('')+'</div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L46 Sky Flight: flying through sunset clouds, a plane crossing the sky ===== */
+function L46(b,name){ const o=b[8], g=b[3];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero sk"><div class="sk-sky"></div><div class="sk-c c1"></div><div class="sk-c c2"></div><div class="sk-c c3"></div>'
+ +'<svg class="sk-plane" viewBox="0 0 120 40"><path d="M4 22 L46 20 L70 4 L78 4 L64 20 L100 19 L110 10 L116 10 L110 22 L116 34 L110 34 L100 25 L64 24 L78 38 L70 38 L46 24 L4 22Z"/></svg>'
+ +'<div class="sk-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more.</p><div class="cta" style="justify-content:center"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Explore</span></div></div>'
+ +'<div class="sk-card">'+fill(img(g))+'</div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Take off</div><h2 style="margin:8px 0 24px">Where we can take you</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L47 Product Over Type: white page, giant red headline, the photo rising out of the type ===== */
+function L47(b,name){ const o=b[8], g=b[3];
+ const w=T(b).split(' '); const big=(w.length>3?w.slice(-3):w).join(' ').toUpperCase().replace(/[.,!]/g,'');
+ return '<div class="pt2-nav"><b>'+esc(name)+'</b><span>Our '+(isShop(b)?'products':'services')+'</span><span>About</span><span>Contact</span></div>'
+ +'<div class="hero ot"><div class="ot-ph">'+fill(img(g))+'</div><div class="ot-word" style="--n:'+Math.max(8,big.length)+'">'+esc(big)+'</div>'
+ +'<div class="ot-l"><b>'+esc(o[0]).toUpperCase()+'.</b><br>'+esc(o[1]).toUpperCase()+'.</div><div class="ot-r"><b>'+esc(b[1]).toUpperCase()+'.</b><br><span>'+esc(name).toUpperCase()+'.</span></div>'
+ +'<div class="ot-cta"><span class="btn">'+esc(b[7])+'</span></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Our range</div><h2 style="margin:8px 0 24px">'+esc(T(b))+'</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L48 Property Explorer: building view with a level picker, units, status and tour buttons ===== */
+function L48(b,name){ const o=b[8], g=b[3];
+ return '<div class="pe-nav"><b>'+esc(name).toUpperCase()+'</b><span>'+esc(b[1])+' · Explore</span><i class="btn">'+esc(b[7])+'</i></div>'
+ +'<div class="hero pe"><div class="pe-view">'+fill(img(g))+'<div class="pe-hl"></div><span class="pe-pin">● You are here</span></div>'
+ +'<div class="pe-panel"><div class="pe-list"><small>LEVEL 1 · '+esc(b[1]).toUpperCase()+'</small>'+o.slice(0,4).map((x,i)=>'<div class="pe-u'+(i===0?' on':'')+'"><div><b>'+b[9][i]+' '+esc(x)+'</b><small>'+esc(name)+'</small></div><span class="'+(i===2?'few':'ok')+'">'+(i===2?'FEW LEFT':'AVAILABLE')+'</span></div>').join('')+'</div>'
+ +'<div class="pe-det"><small>Selected</small><h1>'+T(b)+'</h1><p>'+esc(o[0])+' at '+esc(name)+'.</p><span class="pe-b gold">◈ Step inside (360° tour)</span><div class="pe-two"><span class="pe-b">✈ Drone view</span><span class="pe-b">☀ Sunset view</span></div><span class="pe-b wa">● Enquire on WhatsApp</span></div></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Explore</div><h2 style="margin:8px 0 24px">Everything, one tap away</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48};
 };

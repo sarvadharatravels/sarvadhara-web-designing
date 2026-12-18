@@ -259,6 +259,8 @@ function svcHead(){
   });
   const sel=$('#prodName'); if(sel) sel.addEventListener('change',svcHead);
 })();
+/* deep link from service pages: /?service=<name> opens that service's form */
+(function(){ try{ const q=new URLSearchParams(location.search).get('service'); if(q&&SVCN[q]) setTimeout(()=>pickService(q),400); }catch(e){} })();
 const skip=$('#skipDash');
 if(skip) skip.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); openForm('website','requirement.html?embed=1&nodesign=1'); });
 const svcForm=$('#svcForm');

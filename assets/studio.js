@@ -135,7 +135,16 @@ const TPLS=DESIGNS.concat([
  {k:'L36',name:'Fill-up',desc:'Headline fills up like a glass',pal:0,fx:1},
  {k:'L37',name:'Sunset Scroll',desc:'Sky turns from day to sunset',pal:0,fx:1},
  {k:'L38',name:'Bold Poster',desc:'Giant condensed type · poster red',pal:0,fx:1},
- {k:'L39',name:'Lamp Glow',desc:'A lamp beam lights the headline',pal:4,fx:1}
+ {k:'L39',name:'Lamp Glow',desc:'A lamp beam lights the headline',pal:4,fx:1},
+ {k:'L40',name:'Portfolio',desc:'Big serif name · journey timeline',pal:0,fx:1},
+ {k:'L41',name:'Product Dial',desc:'Product stage · ring of choices',pal:0,fx:1},
+ {k:'L42',name:'Product Spin',desc:'Giant word · spinning showcase',pal:0,fx:1},
+ {k:'L43',name:'Cinematic Film',desc:'Letterbox film · slow camera moves',pal:0,fx:1},
+ {k:'L44',name:'Build-up',desc:'Photo rises floor by floor',pal:0,fx:1},
+ {k:'L45',name:'Step Story',desc:'Numbered steps · a slow pour',pal:0,fx:1},
+ {k:'L46',name:'Sky Flight',desc:'Sunset clouds · a plane flies by',pal:0,fx:1},
+ {k:'L47',name:'Product Over Type',desc:'Photo rises out of giant red type',pal:0,fx:1},
+ {k:'L48',name:'Property Explorer',desc:'Level picker · 360° tour buttons',pal:0,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
@@ -143,9 +152,9 @@ const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
 const FXT=['futuristic','animated'];
 /* every template belongs to exactly one style group */
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
- L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],
+ L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],L40:['futuristic'],L41:['futuristic'],L42:['futuristic'],L43:['futuristic'],L44:['futuristic'],L45:['futuristic'],L46:['futuristic'],L47:['futuristic'],L48:['futuristic'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
-const CATS=[['all','All'],['animated','Animated'],['futuristic','Futuristic & 3D'],['static','Static & fast']];
+const CATS=[['all','All'],['animated','Animated'],['futuristic','Interactive & Futuristic'],['static','Static & fast']];
 const CATN=Object.fromEntries(CATS);
 const MOTION={static:'Static',subtle:'Subtle',lively:'Lively'};
 const motionOf=k=>S.motion||((TAGS[k]||[])[0]==='static'?'static':'lively');
@@ -237,7 +246,7 @@ function drawDesigns(){
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
   const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({futuristic:'<span class="fxb">FUTURISTIC 3D</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({futuristic:'<span class="fxb">INTERACTIVE</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
  }).join('');
  if(!PHONE.matches) watchMinis();
  const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
@@ -451,6 +460,8 @@ if(qp.get('biz')){ const b=B.find(x=>x[0]===qp.get('biz')); if(b){S.biz=b;S.pal=
 if(qp.get('mo')&&MOTION[qp.get('mo')]) S.motion=qp.get('mo');
 if(qp.get('design')){ S.dz=(+qp.get('design'))%TPLS.length; if(qp.get('pal')) S.pal=(+qp.get('pal'))%PAL.length; }
 $('#bname').placeholder=S.biz[5];$('#btag').placeholder=S.biz[6];
+if(qp.get('name')){ S.name=qp.get('name').slice(0,60); $('#bname').value=S.name; }
+if(qp.get('tag')){ S.tag=qp.get('tag').slice(0,90); $('#btag').value=S.tag; }
 drawChips();drawBiz();drawDesigns();drawPal();drawMotion();
 setView(qp.get('view')&&VIEWS[qp.get('view')]?qp.get('view'):'web');
 render(false); applyRig();

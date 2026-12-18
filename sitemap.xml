@@ -2,22 +2,97 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://web.sarvadharasai.in/</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://web.sarvadharasai.in/card/</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://web.sarvadharasai.in/services/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/website-design-chennai/</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/online-store-ecommerce/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/catalogue-whatsapp-ordering/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/booking-enquiry-forms/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/landing-pages/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/google-business-profile-local-seo/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/nfc-visiting-cards-digital-ecards/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/wedding-event-websites/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/logo-branding-design/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/promo-videos-reels/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/website-maintenance-hosting/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/portfolio-resume-websites/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/services/tamil-english-websites/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/requirement.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://web.sarvadharasai.in/card/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://web.sarvadharasai.in/card/travels/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://web.sarvadharasai.in/terms.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>

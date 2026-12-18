@@ -539,17 +539,28 @@ details.more>fieldset{margin:0 14px 14px}
   function radio(n){ var x=form.querySelector('[name="'+n+'"]:checked'); return x?x.value:''; }
 
   /* a compact brief so the website can be built straight from this email (by our team or an AI builder) */
+  /* one short code per chosen design: T<number>-<template key>-P<colour set>-<animation>-<business id>.
+     The template key matches docs/TEMPLATE-CODES.md, which says where that template's code lives. */
+  function designCode(){
+    if(!DESIGN||!DESIGN.design) return '';
+    var D=DESIGN, n=(D.dz!==''&&D.dz!=null)?(+D.dz+1):(D.tpl!=null?(+D.tpl+1):0);
+    var mo={static:'ST',subtle:'SU',lively:'LV'}[D.mo]||(D.motion?String(D.motion).slice(0,2).toUpperCase():'LV');
+    return 'T'+(n<10?'0':'')+n+'-'+(D.tk||'L?')+'-P'+(D.pal!==''&&D.pal!=null?D.pal:'0')+'-'+mo+(D.bid?'-'+D.bid:'');
+  }
+  function tplPic(){ var D=DESIGN||{}, n=(D.dz!==''&&D.dz!=null)?(+D.dz):(D.tpl!=null?+D.tpl:-1); return n>=0?'https://web.sarvadharasai.in/assets/tpl/t'+(n<10?'0':'')+n+'.webp':'-'; }
   function brief(){
     if(!DESIGN||!DESIGN.design) return '\n*DESIGN SUMMARY*\nNo template chosen. Our team will suggest one from the answers below.\n';
-    var D=DESIGN, link='https://web.sarvadharasai.in/?'+(D.bid?'biz='+encodeURIComponent(D.bid)+'&':'')+((D.dz!==''&&D.dz!=null)?'design='+D.dz+'&':(D.tpl!=null?'design='+D.tpl+'&':''))+(D.pal!==''&&D.pal!=null?'pal='+D.pal+'&':'')+(D.mo?'mo='+D.mo:'')+'#studio';
+    var D=DESIGN, link='https://web.sarvadharasai.in/?'+(D.bid?'biz='+encodeURIComponent(D.bid)+'&':'')+((D.dz!==''&&D.dz!=null)?'design='+D.dz+'&':(D.tpl!=null?'design='+D.tpl+'&':''))+(D.pal!==''&&D.pal!=null?'pal='+D.pal+'&':'')+(D.mo?'mo='+D.mo+'&':'')+(D.name?'name='+encodeURIComponent(D.name)+'&':'')+(D.tag?'tag='+encodeURIComponent(D.tag)+'&':'')+'m=preview#studio';
     return ['', '*DESIGN SUMMARY (for our design team)*',
       'Build a responsive, mobile-first website for this customer in the chosen template\'s layout, using their answers below for all text, services, contact details and photos.',
-      'Template: '+D.design+(D.tk?' (key '+D.tk+')':''),
+      'DESIGN CODE: '+designCode(),
+      'Template: '+D.design+(D.tk?' (key '+D.tk+', code location in docs/TEMPLATE-CODES.md)':''),
       'Business type: '+(D.biz||'-')+(D.bid?' (id '+D.bid+')':''),
       'Colours: '+(D.mood||'-')+(D.pri?' · primary '+D.pri:'')+(D.acc?' · dark '+D.acc:''),
       'Style: '+(D.style||'-')+' · Animation: '+(D.motion||'-'),
       'Name on design: '+(D.name||'-')+(D.tag?' · Tagline: '+D.tag:''),
-      'Open this exact design: '+link, ''].join('\n');
+      'Template picture: '+tplPic(),
+      'Open this exact design (with the customer\'s business, colours and name): '+link, ''].join('\n');
   }
   function build(){
     var L=[]; function add(label,v){ if(v && String(v).trim()) L.push(label+': '+String(v).trim()); }
@@ -638,8 +649,8 @@ details.more>fieldset{margin:0 14px 14px}
     if(!window.SSWMail){ err.textContent='This page could not prepare the email. Please write to info@sarvadharasai.in.'; err.classList.remove('hide'); return; }
     var withT=!!(DESIGN&&DESIGN.design);
     var reference=SSWMail.ref(withT?'WEBT':'WEBF');
-    var msg='Acknowledgement number: '+reference+'\n'+(withT?'TYPE: Website requirement WITH chosen template':'TYPE: Website requirement - FORM ONLY (no template chosen)')+'\n'+brief()+'\n'+build();
-    var subject=(withT?'[WEBT] Website + template':'[WEBF] Website form only')+' – '+(val('biz')||'website')+' – '+reference;
+    var msg='Acknowledgement number: '+reference+'\n'+(designCode()?'DESIGN CODE: '+designCode()+'\n':'')+(withT?'TYPE: Website requirement WITH chosen template':'TYPE: Website requirement - FORM ONLY (no template chosen)')+'\n'+brief()+'\n'+build();
+    var subject=(withT?'[WEBT] Website + template':'[WEBF] Website form only')+' – '+(val('biz')||'website')+(designCode()?' – '+designCode():'')+' – '+reference;
     sendBtn.disabled=true; sendBtn.textContent='Sending...';
     SSWMail.send({
       subject:subject,
@@ -657,6 +668,8 @@ details.more>fieldset{margin:0 14px 14px}
         animation:DESIGN&&DESIGN.motion||'',
         form_type:(DESIGN&&DESIGN.design)?'Website + template (WEBT)':'Website form only (WEBF)',
         template_key:DESIGN&&DESIGN.tk||'',
+        design_code:designCode(),
+        template_picture:(DESIGN&&DESIGN.design)?tplPic():'',
         budget:val('budget'),
         wanted_live_by:val('launch'),
         best_way_to_reach:radio('reach'),
