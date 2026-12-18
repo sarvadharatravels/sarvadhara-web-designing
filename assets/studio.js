@@ -127,7 +127,15 @@ const TPLS=DESIGNS.concat([
  {k:'L28',name:'Sci-fi HUD',desc:'Cinematic stage · dial · icon rail',pal:2,fx:1},
  {k:'L29',name:'Split-flap Board',desc:'Headline flips like an airport board',pal:0,fx:1},
  {k:'L30',name:'Spotlight',desc:'A torch beam reveals the photo',pal:0,fx:1},
- {k:'L31',name:'Aurora Lines',desc:'Flowing line waves · aurora glow',pal:4,fx:1}
+ {k:'L31',name:'Aurora Lines',desc:'Flowing line waves · aurora glow',pal:4,fx:1},
+ {k:'L32',name:'Glass Shatter',desc:'Photo assembles from glass shards',pal:0,fx:1},
+ {k:'L33',name:'Photo Trail',desc:'A trail of photos sweeps across',pal:0,fx:1},
+ {k:'L34',name:'Cloth Flag',desc:'Hero photo waves like a flag',pal:0,fx:1},
+ {k:'L35',name:'Fluid Smoke',desc:'Swirling smoke · editorial headline',pal:4,fx:1},
+ {k:'L36',name:'Fill-up',desc:'Headline fills up like a glass',pal:0,fx:1},
+ {k:'L37',name:'Sunset Scroll',desc:'Sky turns from day to sunset',pal:0,fx:1},
+ {k:'L38',name:'Bold Poster',desc:'Giant condensed type · poster red',pal:0,fx:1},
+ {k:'L39',name:'Lamp Glow',desc:'A lamp beam lights the headline',pal:4,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
@@ -135,7 +143,7 @@ const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
 const FXT=['futuristic','animated'];
 /* every template belongs to exactly one style group */
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
- L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],
+ L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
 const CATS=[['all','All'],['animated','Animated'],['futuristic','Futuristic & 3D'],['static','Static & fast']];
 const CATN=Object.fromEntries(CATS);
