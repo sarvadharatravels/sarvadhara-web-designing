@@ -238,3 +238,12 @@ body.at-panel #snd{display:none!important}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .menu-more{margin:10px 8px 4px;padding-top:10px;border-top:1px solid rgba(217,179,106,.2);font:500 .8rem/1.7 Poppins,sans-serif}.menu-more a{color:var(--gold2)}.menu-more span{color:rgba(255,255,255,.6);font-size:.72rem}
 .svc-pages{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.svc-pages a{font:500 .78rem Poppins,sans-serif;color:var(--gold2);text-decoration:none;border:1px solid rgba(217,179,106,.3);border-radius:999px;padding:5px 12px}
+
+/* phone browsers whose toolbars float over the page (new iPhone Chrome/Safari): keep the header, menu, dots, hint and every screen inside the visible area */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+.bar,.menu{margin-top:var(--st)}
+.dots,.caption{margin-bottom:var(--sb)}
+.hint{margin-top:var(--st);margin-bottom:var(--sb)}
+.scene{top:var(--st);bottom:var(--sb)}
+.studio-scene #app{height:100%!important}
+@media (max-width:760px){#studio .s3foot{padding-bottom:10px!important}}
