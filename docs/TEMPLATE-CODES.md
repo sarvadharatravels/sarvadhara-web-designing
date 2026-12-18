@@ -1,14 +1,13 @@
 # Template codes
 
-Every order email from the website requirement form starts with a **DESIGN CODE** such as `T41-L40-P0-LV-realestate`.
+Every order email from the website requirement form starts with a **DESIGN CODE** such as `L40-P5-LV-bakery`.
 
 | Part | Meaning |
 |---|---|
-| T41 | Template number shown on the card in the Design Studio (T01 to T51) |
-| L40 | Template key: the layout function that draws this template (see table below) |
-| P0 | Colour set number (index into PAL in assets/data.js) |
+| L40 | Template key: permanent, it never changes even if templates are re-ordered. It is the layout function in the table below |
+| P5 | Colour set number (index into PAL in assets/data.js) |
 | LV | Animation: ST static, SU subtle, LV lively |
-| realestate | Business type id (photos are in assets/photos/biz/<id>-0 to -6) |
+| bakery | Business type id (photos are in assets/photos/biz/<id>-0 to -6) |
 
 The email also has an **Open this exact design** link that reopens the same design on the Preview step of the Design Studio.
 
@@ -21,58 +20,49 @@ The email also has an **Open this exact design** link that reopens the same desi
 
 ## All templates
 
-| No. | Key | Name | Group | What it looks like | Layout code | Styles |
-|---|---|---|---|---|---|---|
-| T01 | L1 | Luxe Cinematic | Animated | Full-screen photo · elegant serif | assets/studio.js → function L1 | assets/site.css (.S.L1) |
-| T02 | L2 | Aurora Glass | Animated | Futuristic glass · dark glow | assets/studio.js → function L2 | assets/site.css (.S.L2) |
-| T03 | L3 | Bright Market | Static & fast | Bold, friendly · easy to order | assets/studio.js → function L3 | assets/site.css (.S.L3) |
-| T04 | L4 | Horizon Editorial | Static & fast | Magazine style · layered photos | assets/studio.js → function L4 | assets/site.css (.S.L4) |
-| T05 | L13 | Bento Grid | Animated | Modern tiles · bold type | assets/templates-plus.js → function L13 | assets/templates-plus.css (.S.L13) |
-| T06 | L14 | Heritage | Static & fast | Indian motifs · arched photos | assets/templates-plus.js → function L14 | assets/templates-plus.css (.S.L14) |
-| T07 | L15 | Split Showcase | Static & fast | Colour panel · numbered services | assets/templates-plus.js → function L15 | assets/templates-plus.css (.S.L15) |
-| T08 | L16 | Photo Story | Animated | Big photos · booking card | assets/templates-plus.js → function L16 | assets/templates-plus.css (.S.L16) |
-| T09 | L17 | Playful Pop | Animated | Bright, rounded · bouncy stickers | assets/templates-plus.js → function L17 | assets/templates-plus.css (.S.L17) |
-| T10 | L18 | Minimal Mono | Static & fast | Quiet, typographic · very fast | assets/templates-plus.js → function L18 | assets/templates-plus.css (.S.L18) |
-| T11 | L19 | Shop Pro | Static & fast | Online shop · prices and cart | assets/templates-plus.js → function L19 | assets/templates-plus.css (.S.L19) |
-| T12 | L5 | Hologram AR | Animated | AR viewfinder · live markers | assets/templates-fx.js → function L5 | assets/templates-fx.css (.S.L5) |
-| T13 | L6 | Neon Grid | Animated | Cyber grid · glowing neon | assets/templates-fx.js → function L6 | assets/templates-fx.css (.S.L6) |
-| T14 | L7 | Orbit Portal | Animated | Glowing portal · orbit rings | assets/templates-fx.js → function L7 | assets/templates-fx.css (.S.L7) |
-| T15 | L8 | Holo Panels | Animated | Floating 3D glass panels | assets/templates-fx.js → function L8 | assets/templates-fx.css (.S.L8) |
-| T16 | L9 | Command HUD | Animated | Futuristic control dashboard | assets/templates-fx.js → function L9 | assets/templates-fx.css (.S.L9) |
-| T17 | L10 | Liquid Chrome | Animated | Glossy chrome · liquid light | assets/templates-fx.js → function L10 | assets/templates-fx.css (.S.L10) |
-| T18 | L11 | Spatial Depth | Animated | Layered depth · spatial cards | assets/templates-fx.js → function L11 | assets/templates-fx.css (.S.L11) |
-| T19 | L12 | Data Stream | Animated | Light streams · digital type | assets/templates-fx.js → function L12 | assets/templates-fx.css (.S.L12) |
-| T20 | L20 | Glass Dock | Interactive & Futuristic | Frosted glass · floating sidebar | assets/templates-fx.js → function L20 | assets/templates-fx.css (.S.L20) |
-| T21 | L21 | Exploded Layers | Interactive & Futuristic | 3D layers spread as you scroll | assets/templates-fx.js → function L21 | assets/templates-fx.css (.S.L21) |
-| T22 | L22 | Agency Studio | Interactive & Futuristic | Huge type · glass navbar · scroll reveals | assets/templates-fx.js → function L22 | assets/templates-fx.css (.S.L22) |
-| T23 | L23 | 3D Carousel | Interactive & Futuristic | A ring of photos turning in 3D | assets/templates-fx.js → function L23 | assets/templates-fx.css (.S.L23) |
-| T24 | L24 | Photo Tunnel | Interactive & Futuristic | Your photos form a 3D tunnel | assets/templates-fx.js → function L24 | assets/templates-fx.css (.S.L24) |
-| T25 | L25 | Lava Blobs | Interactive & Futuristic | Glossy lava blobs · bold headline | assets/templates-fx.js → function L25 | assets/templates-fx.css (.S.L25) |
-| T26 | L26 | Day & Night | Interactive & Futuristic | Before / after hero · day to night | assets/templates-fx.js → function L26 | assets/templates-fx.css (.S.L26) |
-| T27 | L27 | Product Launch | Interactive & Futuristic | Apple-style launch · big spec numbers | assets/templates-fx.js → function L27 | assets/templates-fx.css (.S.L27) |
-| T28 | L28 | Sci-fi HUD | Interactive & Futuristic | Cinematic stage · dial · icon rail | assets/templates-fx.js → function L28 | assets/templates-fx.css (.S.L28) |
-| T29 | L29 | Split-flap Board | Interactive & Futuristic | Headline flips like an airport board | assets/templates-fx.js → function L29 | assets/templates-fx.css (.S.L29) |
-| T30 | L30 | Spotlight | Interactive & Futuristic | A torch beam reveals the photo | assets/templates-fx.js → function L30 | assets/templates-fx.css (.S.L30) |
-| T31 | L31 | Aurora Lines | Interactive & Futuristic | Flowing line waves · aurora glow | assets/templates-fx.js → function L31 | assets/templates-fx.css (.S.L31) |
-| T32 | L32 | Glass Shatter | Interactive & Futuristic | Photo assembles from glass shards | assets/templates-fx.js → function L32 | assets/templates-fx.css (.S.L32) |
-| T33 | L33 | Photo Trail | Interactive & Futuristic | A trail of photos sweeps across | assets/templates-fx.js → function L33 | assets/templates-fx.css (.S.L33) |
-| T34 | L34 | Cloth Flag | Interactive & Futuristic | Hero photo waves like a flag | assets/templates-fx.js → function L34 | assets/templates-fx.css (.S.L34) |
-| T35 | L35 | Fluid Smoke | Interactive & Futuristic | Swirling smoke · editorial headline | assets/templates-fx.js → function L35 | assets/templates-fx.css (.S.L35) |
-| T36 | L36 | Fill-up | Interactive & Futuristic | Headline fills up like a glass | assets/templates-fx.js → function L36 | assets/templates-fx.css (.S.L36) |
-| T37 | L37 | Sunset Scroll | Interactive & Futuristic | Sky turns from day to sunset | assets/templates-fx.js → function L37 | assets/templates-fx.css (.S.L37) |
-| T38 | L38 | Bold Poster | Interactive & Futuristic | Giant condensed type · poster red | assets/templates-fx.js → function L38 | assets/templates-fx.css (.S.L38) |
-| T39 | L39 | Lamp Glow | Interactive & Futuristic | A lamp beam lights the headline | assets/templates-fx.js → function L39 | assets/templates-fx.css (.S.L39) |
-| T40 | L40 | Portfolio | Interactive & Futuristic | Big serif name · journey timeline | assets/templates-fx.js → function L40 | assets/templates-fx.css (.S.L40) |
-| T41 | L41 | Product Dial | Interactive & Futuristic | Product stage · ring of choices | assets/templates-fx.js → function L41 | assets/templates-fx.css (.S.L41) |
-| T42 | L42 | Product Spin | Interactive & Futuristic | Giant word · spinning showcase | assets/templates-fx.js → function L42 | assets/templates-fx.css (.S.L42) |
-| T43 | L43 | Cinematic Film | Interactive & Futuristic | Letterbox film · slow camera moves | assets/templates-fx.js → function L43 | assets/templates-fx.css (.S.L43) |
-| T44 | L44 | Build-up | Interactive & Futuristic | Photo rises floor by floor | assets/templates-fx.js → function L44 | assets/templates-fx.css (.S.L44) |
-| T45 | L45 | Step Story | Interactive & Futuristic | Numbered steps · a slow pour | assets/templates-fx.js → function L45 | assets/templates-fx.css (.S.L45) |
-| T46 | L46 | Sky Flight | Interactive & Futuristic | Sunset clouds · a plane flies by | assets/templates-fx.js → function L46 | assets/templates-fx.css (.S.L46) |
-| T47 | L47 | Product Over Type | Interactive & Futuristic | Photo rises out of giant red type | assets/templates-fx.js → function L47 | assets/templates-fx.css (.S.L47) |
-| T48 | L48 | Property Explorer | Interactive & Futuristic | Level picker · 360° tour buttons | assets/templates-fx.js → function L48 | assets/templates-fx.css (.S.L48) |
-| T49 | L49 | Menu Book | Interactive & Futuristic | Open menu page · falling sprinkles | assets/templates-fx.js → function L49 | assets/templates-fx.css (.S.L49) |
-| T50 | L50 | Golden Hour | Interactive & Futuristic | Italic serif name · sunset photo | assets/templates-fx.js → function L50 | assets/templates-fx.css (.S.L50) |
-| T51 | L51 | View Picker | Interactive & Futuristic | Glass panel switches the view | assets/templates-fx.js → function L51 | assets/templates-fx.css (.S.L51) |
+| No. | Key | Name | Group | Signature | Why choose it | Best for | Colour set | Layout code | Styles |
+|---|---|---|---|---|---|---|---|---|---|
+| T01 | L4 | Horizon Editorial | Static & fast | Magazine layout | Reads like a premium magazine, made for businesses with a story and good photos. | Builders, architects, interior designers | P1 | assets/studio.js → function L4 | assets/site.css (.S.L4) |
+| T02 | L14 | Heritage | Static & fast | Indian motifs, arched photos | A traditional Indian feel that builds warmth and trust with families. | Heritage hotels, sweets, silk, temples | P14 | assets/templates-plus.js → function L14 | assets/templates-plus.css (.S.L14) |
+| T03 | L15 | Split Showcase | Static & fast | Colour panel, numbered services | A bold colour block and clear numbered services that are easy to scan. | Schools, coaching, service companies | P3 | assets/templates-plus.js → function L15 | assets/templates-plus.css (.S.L15) |
+| T04 | L18 | Minimal Mono | Static & fast | Quiet, typographic | Calm type and lots of space say "trusted and professional", and it loads instantly. | Lawyers, CAs, consultants, clinics | P10 | assets/templates-plus.js → function L18 | assets/templates-plus.css (.S.L18) |
+| T05 | L19 | Shop Pro | Static & fast | Online shop with cart | Built to sell: categories, prices and add-to-cart right up front. | Shops, grocery, electronics, fashion | P2 | assets/templates-plus.js → function L19 | assets/templates-plus.css (.S.L19) |
+| T06 | L1 | Luxe Cinematic | Animated | Full-screen photo, slow zoom | One great photo sells the experience, like a luxury brand. | Hotels, resorts, spas, salons | P0 | assets/studio.js → function L1 | assets/site.css (.S.L1) |
+| T07 | L2 | Aurora Glass | Animated | Glass cards, glowing aurora | Feels tech-forward and premium, right for startups and agencies. | Software, digital marketing, startups | P4 | assets/studio.js → function L2 | assets/site.css (.S.L2) |
+| T08 | L7 | Orbit Portal | Animated | Photo inside a glowing portal | Pulls the eye to one hero photo with motion around it. | Gyms, studios, events, tattoo | P15 | assets/templates-fx.js → function L7 | assets/templates-fx.css (.S.L7) |
+| T09 | L13 | Bento Grid | Animated | Modern tile grid | Shows many things at once in tidy tiles, modern and friendly. | Agencies, co-working, coaching, stores | P13 | assets/templates-plus.js → function L13 | assets/templates-plus.css (.S.L13) |
+| T10 | L17 | Playful Pop | Animated | Bright, bouncy stickers | Fun and cheerful, made for kids, cafés and sweet shops. | Preschools, cake shops, ice cream, cafés | P5 | assets/templates-plus.js → function L17 | assets/templates-plus.css (.S.L17) |
+| T11 | L20 | Glass Dock | Interactive & Futuristic | Floating glass side menu | App-like navigation that feels modern on every screen. | Apps, agencies, modern stores | P13 | assets/templates-fx.js → function L20 | assets/templates-fx.css (.S.L20) |
+| T12 | L21 | Exploded Layers | Interactive & Futuristic | Layers spread apart in 3D | Shows how your product or project is put together, layer by layer. | Electronics, solar, architects | P2 | assets/templates-fx.js → function L21 | assets/templates-fx.css (.S.L21) |
+| T13 | L22 | Agency Studio | Interactive & Futuristic | Huge type, glass navbar, scroll reveals | Big confident type that says "creative studio". | Agencies, studios, consultancies | P11 | assets/templates-fx.js → function L22 | assets/templates-fx.css (.S.L22) |
+| T14 | L23 | 3D Carousel | Interactive & Futuristic | Ring of photos turning in 3D | Shows off many photos in one eye-catching spin. | Salons, boutiques, resorts | P8 | assets/templates-fx.js → function L23 | assets/templates-fx.css (.S.L23) |
+| T15 | L24 | Photo Tunnel | Interactive & Futuristic | Fly through a tunnel of your photos | Pulls visitors into your space before they visit. | Hotels, banquet halls, showrooms | P0 | assets/templates-fx.js → function L24 | assets/templates-fx.css (.S.L24) |
+| T16 | L25 | Lava Blobs | Interactive & Futuristic | Glossy lava blobs | Juicy, playful energy that makes food and drink brands pop. | Juice, desserts, soft drinks, snacks | P3 | assets/templates-fx.js → function L25 | assets/templates-fx.css (.S.L25) |
+| T17 | L26 | Day & Night | Interactive & Futuristic | Before / after sweep | Shows two sides of your business: day and night, or before and after. | Restaurants, resorts, renovation | P11 | assets/templates-fx.js → function L26 | assets/templates-fx.css (.S.L26) |
+| T18 | L27 | Product Launch | Interactive & Futuristic | Apple-style launch, big spec numbers | Launches a product like a tech keynote. | Electronics, mobiles, new product launches | P10 | assets/templates-fx.js → function L27 | assets/templates-fx.css (.S.L27) |
+| T19 | L28 | Sci-fi HUD | Interactive & Futuristic | Cinematic stage, stat dial, icon rail | A futuristic control-screen look for tech-forward brands. | Tech, automobiles, robotics, gaming | P15 | assets/templates-fx.js → function L28 | assets/templates-fx.css (.S.L28) |
+| T20 | L29 | Split-flap Board | Interactive & Futuristic | Airport-board headline | Instantly says travel and movement; services read like departures. | Travel agencies, logistics, couriers | P6 | assets/templates-fx.js → function L29 | assets/templates-fx.css (.S.L29) |
+| T21 | L30 | Spotlight | Interactive & Futuristic | Torch beam reveals the photo | Builds mystery and luxury around premium products. | Jewellery, watches, perfume | P12 | assets/templates-fx.js → function L30 | assets/templates-fx.css (.S.L30) |
+| T22 | L31 | Aurora Lines | Interactive & Futuristic | Flowing line waves, aurora glow | Smooth flowing motion that feels calm and modern. | Software, fintech, online courses | P4 | assets/templates-fx.js → function L31 | assets/templates-fx.css (.S.L31) |
+| T23 | L32 | Glass Shatter | Interactive & Futuristic | Photo assembles from glass shards | A dramatic, premium entrance for high-value products. | Jewellery, opticals, bridal | P10 | assets/templates-fx.js → function L32 | assets/templates-fx.css (.S.L32) |
+| T24 | L33 | Photo Trail | Interactive & Futuristic | Trail of photos on a light page | Lets the work do the talking, like a gallery. | Photographers, wedding planners, artists | P12 | assets/templates-fx.js → function L33 | assets/templates-fx.css (.S.L33) |
+| T25 | L34 | Cloth Flag | Interactive & Futuristic | Hero photo waves like a flag | Proud and ceremonial, like flying your colours. | Schools, NGOs, sports clubs, institutions | P14 | assets/templates-fx.js → function L34 | assets/templates-fx.css (.S.L34) |
+| T26 | L35 | Fluid Smoke | Interactive & Futuristic | Swirling smoke, editorial headline | Moody, artistic motion for brands with style. | Salons, perfume, creative studios | P11 | assets/templates-fx.js → function L35 | assets/templates-fx.css (.S.L35) |
+| T27 | L36 | Fill-up | Interactive & Futuristic | Headline fills up like a glass | A playful pour effect made for drinks, dairy and tea. | Juice, tea, dairy, organic | P9 | assets/templates-fx.js → function L36 | assets/templates-fx.css (.S.L36) |
+| T28 | L37 | Sunset Scroll | Interactive & Futuristic | Sky turns from day to sunset | Captures the golden-hour feeling guests travel for. | Beach resorts, homestays, farm stays | P6 | assets/templates-fx.js → function L37 | assets/templates-fx.css (.S.L37) |
+| T29 | L38 | Bold Poster | Interactive & Futuristic | Giant poster type | Loud, confident and unforgettable. | Gyms, sports, fashion, events | P3 | assets/templates-fx.js → function L38 | assets/templates-fx.css (.S.L38) |
+| T30 | L39 | Lamp Glow | Interactive & Futuristic | Lamp beam lights the headline | A calm, premium tech feel that puts your message centre stage. | Software, startups, study abroad | P15 | assets/templates-fx.js → function L39 | assets/templates-fx.css (.S.L39) |
+| T31 | L40 | Portfolio | Interactive & Futuristic | Big serif name, journey timeline | Puts the person front and centre with their story. | Doctors, lawyers, consultants, freelancers | P5 | assets/templates-fx.js → function L40 | assets/templates-fx.css (.S.L40) |
+| T32 | L41 | Product Dial | Interactive & Futuristic | Product stage with a ring of choices | Customers flip through options like in a showroom. | Bikes, cars, electronics, furniture | P10 | assets/templates-fx.js → function L41 | assets/templates-fx.css (.S.L41) |
+| T33 | L42 | Product Spin | Interactive & Futuristic | Giant word behind a spinning showcase | Spins your star product into the spotlight. | Sports, cakes, cosmetics, one star product | P8 | assets/templates-fx.js → function L42 | assets/templates-fx.css (.S.L42) |
+| T34 | L43 | Cinematic Film | Interactive & Futuristic | Letterbox film, slow camera moves | Makes your business feel like a film trailer. | Watches, car showrooms, luxury stays | P0 | assets/templates-fx.js → function L43 | assets/templates-fx.css (.S.L43) |
+| T35 | L44 | Build-up | Interactive & Futuristic | Photo rises floor by floor | Shows construction progress and builds buyer trust. | Builders, construction, contractors | P13 | assets/templates-fx.js → function L44 | assets/templates-fx.css (.S.L44) |
+| T36 | L45 | Step Story | Interactive & Futuristic | Numbered steps, a slow pour | Walks customers through your process, step by step. | Cafés, bakeries, any step-by-step service | P12 | assets/templates-fx.js → function L45 | assets/templates-fx.css (.S.L45) |
+| T37 | L46 | Sky Flight | Interactive & Futuristic | Sunset clouds, a plane flies by | Instantly sparks the wish to travel. | Travel agencies, tour operators, airlines | P5 | assets/templates-fx.js → function L46 | assets/templates-fx.css (.S.L46) |
+| T38 | L47 | Product Over Type | Interactive & Futuristic | Product rises out of giant red type | A bold, poster-like look that makes one product the hero. | Spices, snacks, packaged products | P3 | assets/templates-fx.js → function L47 | assets/templates-fx.css (.S.L47) |
+| T39 | L48 | Property Explorer | Interactive & Futuristic | Pick a floor, see what is available | Buyers explore floors and units, with a 360° tour button. | Apartments, villas, plots, hostels | P0 | assets/templates-fx.js → function L48 | assets/templates-fx.css (.S.L48) |
+| T40 | L49 | Menu Book | Interactive & Futuristic | Open menu page, falling sprinkles | Your menu presented like a beautiful printed menu card. | Restaurants, ice cream, bakeries, caterers | P12 | assets/templates-fx.js → function L49 | assets/templates-fx.css (.S.L49) |
+| T41 | L50 | Golden Hour | Interactive & Futuristic | Big italic name over a sunset photo | A luxury property-brochure feel built around one big name. | Luxury apartments, villas, resorts | P1 | assets/templates-fx.js → function L50 | assets/templates-fx.css (.S.L50) |
+| T42 | L51 | View Picker | Interactive & Futuristic | Choose-your-view glass panel | Visitors switch between views of your place in one tap. | Towers, resorts, farm stays | P2 | assets/templates-fx.js → function L51 | assets/templates-fx.css (.S.L51) |
 
-All templates draw the business initials as the logo and numbered markers (01, 02, …) instead of emoji. This is done once in assets/studio.js (proBiz), so a rebuilt site should do the same.
+Every template opens in its own colour set (P number above) until the customer picks colours on the Style step. All templates draw the business initials as the logo and numbered markers instead of emoji (assets/studio.js, proBiz).

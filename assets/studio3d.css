@@ -307,3 +307,17 @@
   #studio .top .brand small,#studio .top .replay,#studio .top .pill,#studio .top .sp{display:none!important}
   #studio .top .backdash{margin-left:auto;flex:none}
 }
+
+/* template cards: signature effect, why choose it, who it suits */
+.s3 .dz .meta{padding:9px 10px 11px}
+.s3 .dz .meta b{font:600 .86rem/1.25 Poppins,sans-serif;color:#fff}
+.s3 .dz .meta small.sig{margin-top:3px;font:500 .7rem/1.35 Poppins,sans-serif;color:var(--gold2,#f3dfa8)}
+.s3 .dz .meta p.why{margin:6px 0 0;font:400 .72rem/1.45 Poppins,sans-serif;color:#d8cdbd}
+.s3 .dz .meta small.for{margin-top:6px;padding-top:6px;border-top:1px solid rgba(217,179,106,.18);font:500 .66rem/1.4 Poppins,sans-serif;color:var(--soft,#b6a994)}
+@media (max-width:900px){
+  .s3 .dz .meta{padding:8px 9px 10px}
+  .s3 .dz .meta b{font-size:.8rem}
+  .s3 .dz .meta p.why{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.68rem}
+  .s3 .dz .meta small.for{font-size:.62rem}
+}
+.s3 .dz .th .no{display:none!important}

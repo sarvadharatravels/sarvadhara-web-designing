@@ -545,12 +545,12 @@ details.more>fieldset{margin:0 14px 14px}
     if(!DESIGN||!DESIGN.design) return '';
     var D=DESIGN, n=(D.dz!==''&&D.dz!=null)?(+D.dz+1):(D.tpl!=null?(+D.tpl+1):0);
     var mo={static:'ST',subtle:'SU',lively:'LV'}[D.mo]||(D.motion?String(D.motion).slice(0,2).toUpperCase():'LV');
-    return 'T'+(n<10?'0':'')+n+'-'+(D.tk||'L?')+'-P'+(D.pal!==''&&D.pal!=null?D.pal:'0')+'-'+mo+(D.bid?'-'+D.bid:'');
+    return (D.tk||('T'+n))+'-P'+(D.pal!==''&&D.pal!=null?D.pal:'0')+'-'+mo+(D.bid?'-'+D.bid:'');
   }
-  function tplPic(){ var D=DESIGN||{}, n=(D.dz!==''&&D.dz!=null)?(+D.dz):(D.tpl!=null?+D.tpl:-1); return n>=0?'https://web.sarvadharasai.in/assets/tpl/t'+(n<10?'0':'')+n+'.webp':'-'; }
+  function tplPic(){ var D=DESIGN||{}, n=(D.dz!==''&&D.dz!=null)?(+D.dz):(D.tpl!=null?+D.tpl:-1); return D.tk?'https://web.sarvadharasai.in/assets/tpl/'+D.tk+'.webp':(n>=0?'https://web.sarvadharasai.in/assets/tpl/t'+(n<10?'0':'')+n+'.webp':'-'); }
   function brief(){
     if(!DESIGN||!DESIGN.design) return '\n*DESIGN SUMMARY*\nNo template chosen. Our team will suggest one from the answers below.\n';
-    var D=DESIGN, link='https://web.sarvadharasai.in/?'+(D.bid?'biz='+encodeURIComponent(D.bid)+'&':'')+((D.dz!==''&&D.dz!=null)?'design='+D.dz+'&':(D.tpl!=null?'design='+D.tpl+'&':''))+(D.pal!==''&&D.pal!=null?'pal='+D.pal+'&':'')+(D.mo?'mo='+D.mo+'&':'')+(D.name?'name='+encodeURIComponent(D.name)+'&':'')+(D.tag?'tag='+encodeURIComponent(D.tag)+'&':'')+'m=preview#studio';
+    var D=DESIGN, link='https://web.sarvadharasai.in/?'+(D.bid?'biz='+encodeURIComponent(D.bid)+'&':'')+(D.tk?'tk='+encodeURIComponent(D.tk)+'&':'')+((D.dz!==''&&D.dz!=null)?'design='+D.dz+'&':(D.tpl!=null?'design='+D.tpl+'&':''))+(D.pal!==''&&D.pal!=null?'pal='+D.pal+'&':'')+(D.mo?'mo='+D.mo+'&':'')+(D.name?'name='+encodeURIComponent(D.name)+'&':'')+(D.tag?'tag='+encodeURIComponent(D.tag)+'&':'')+'m=preview#studio';
     return ['', '*DESIGN SUMMARY (for our design team)*',
       'Build a responsive, mobile-first website for this customer in the chosen template\'s layout, using their answers below for all text, services, contact details and photos.',
       'DESIGN CODE: '+designCode(),

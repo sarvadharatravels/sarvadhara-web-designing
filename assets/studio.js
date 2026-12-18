@@ -105,7 +105,54 @@ function proBiz(b,name){ const c=b.slice(); const w=String(name||b[5]).replace(/
   c[4]='<b class="mono">'+esc((w.length>1?w[0][0]+w[1][0]:(w[0]||'S').slice(0,2)).toUpperCase())+'</b>';
   c[9]=(b[9]||[]).map((_,i)=>'<em class="ix">'+String(i+1).padStart(2,'0')+'</em>'); return c; }
 Object.keys(LAYOUT).forEach(k=>{ const f=LAYOUT[k]; LAYOUT[k]=(b,name)=>f(proBiz(b,name),name); });
-const TPLS=DESIGNS.concat([
+
+/* ---------- curated templates: each one has its own colours, a signature effect, who it suits and why ---------- */
+const G_STAY='Stay & Travel',G_FOOD='Food & Grocery',G_SHOP='Shops & Products',G_BUILD='Build & Property',G_EDU='Education',G_HEALTH='Health & Care',G_BEAUTY='Beauty & Fitness',G_SVC='Services';
+const META={
+ L18:{pal:10,sig:'Quiet, typographic',best:[G_SVC,G_HEALTH],for:'Lawyers, CAs, consultants, clinics',why:'Calm type and lots of space say "trusted and professional", and it loads instantly.'},
+ L4:{pal:1,sig:'Magazine layout',best:[G_BUILD,G_SVC],for:'Builders, architects, interior designers',why:'Reads like a premium magazine, made for businesses with a story and good photos.'},
+ L14:{pal:14,sig:'Indian motifs, arched photos',best:[G_STAY,G_FOOD],for:'Heritage hotels, sweets, silk, temples',why:'A traditional Indian feel that builds warmth and trust with families.'},
+ L19:{pal:2,sig:'Online shop with cart',best:[G_SHOP,G_FOOD],for:'Shops, grocery, electronics, fashion',why:'Built to sell: categories, prices and add-to-cart right up front.'},
+ L15:{pal:3,sig:'Colour panel, numbered services',best:[G_EDU,G_SVC],for:'Schools, coaching, service companies',why:'A bold colour block and clear numbered services that are easy to scan.'},
+ L1:{pal:0,sig:'Full-screen photo, slow zoom',best:[G_STAY,G_BEAUTY],for:'Hotels, resorts, spas, salons',why:'One great photo sells the experience, like a luxury brand.'},
+ L13:{pal:13,sig:'Modern tile grid',best:[G_SVC,G_EDU,G_SHOP],for:'Agencies, co-working, coaching, stores',why:'Shows many things at once in tidy tiles, modern and friendly.'},
+ L17:{pal:5,sig:'Bright, bouncy stickers',best:[G_EDU,G_FOOD],for:'Preschools, cake shops, ice cream, cafés',why:'Fun and cheerful, made for kids, cafés and sweet shops.'},
+ L2:{pal:4,sig:'Glass cards, glowing aurora',best:[G_SVC,G_BEAUTY],for:'Software, digital marketing, startups',why:'Feels tech-forward and premium, right for startups and agencies.'},
+ L7:{pal:15,sig:'Photo inside a glowing portal',best:[G_BEAUTY,G_SVC],for:'Gyms, studios, events, tattoo',why:'Pulls the eye to one hero photo with motion around it.'},
+ L20:{pal:13,sig:'Floating glass side menu',best:[G_SVC,G_SHOP],for:'Apps, agencies, modern stores',why:'App-like navigation that feels modern on every screen.'},
+ L21:{pal:2,sig:'Layers spread apart in 3D',best:[G_SHOP,G_BUILD],for:'Electronics, solar, architects',why:'Shows how your product or project is put together, layer by layer.'},
+ L23:{pal:8,sig:'Ring of photos turning in 3D',best:[G_BEAUTY,G_STAY,G_SHOP],for:'Salons, boutiques, resorts',why:'Shows off many photos in one eye-catching spin.'},
+ L24:{pal:0,sig:'Fly through a tunnel of your photos',best:[G_STAY,G_BUILD],for:'Hotels, banquet halls, showrooms',why:'Pulls visitors into your space before they visit.'},
+ L25:{pal:3,sig:'Glossy lava blobs',best:[G_FOOD],for:'Juice, desserts, soft drinks, snacks',why:'Juicy, playful energy that makes food and drink brands pop.'},
+ L26:{pal:11,sig:'Before / after sweep',best:[G_STAY,G_FOOD,G_BUILD],for:'Restaurants, resorts, renovation',why:'Shows two sides of your business: day and night, or before and after.'},
+ L29:{pal:6,sig:'Airport-board headline',best:[G_STAY,G_SVC],for:'Travel agencies, logistics, couriers',why:'Instantly says travel and movement; services read like departures.'},
+ L30:{pal:12,sig:'Torch beam reveals the photo',best:[G_SHOP,G_BEAUTY],for:'Jewellery, watches, perfume',why:'Builds mystery and luxury around premium products.'},
+ L32:{pal:10,sig:'Photo assembles from glass shards',best:[G_SHOP,G_BEAUTY],for:'Jewellery, opticals, bridal',why:'A dramatic, premium entrance for high-value products.'},
+ L33:{pal:12,sig:'Trail of photos on a light page',best:[G_SVC,G_BEAUTY],for:'Photographers, wedding planners, artists',why:'Lets the work do the talking, like a gallery.'},
+ L36:{pal:9,sig:'Headline fills up like a glass',best:[G_FOOD],for:'Juice, tea, dairy, organic',why:'A playful pour effect made for drinks, dairy and tea.'},
+ L38:{pal:3,sig:'Giant poster type',best:[G_BEAUTY,G_SHOP],for:'Gyms, sports, fashion, events',why:'Loud, confident and unforgettable.'},
+ L39:{pal:15,sig:'Lamp beam lights the headline',best:[G_SVC,G_EDU],for:'Software, startups, study abroad',why:'A calm, premium tech feel that puts your message centre stage.'},
+ L40:{pal:5,sig:'Big serif name, journey timeline',best:[G_SVC,G_HEALTH],for:'Doctors, lawyers, consultants, freelancers',why:'Puts the person front and centre with their story.'},
+ L41:{pal:10,sig:'Product stage with a ring of choices',best:[G_SHOP],for:'Bikes, cars, electronics, furniture',why:'Customers flip through options like in a showroom.'},
+ L43:{pal:0,sig:'Letterbox film, slow camera moves',best:[G_SHOP,G_STAY,G_BUILD],for:'Watches, car showrooms, luxury stays',why:'Makes your business feel like a film trailer.'},
+ L44:{pal:13,sig:'Photo rises floor by floor',best:[G_BUILD],for:'Builders, construction, contractors',why:'Shows construction progress and builds buyer trust.'},
+ L45:{pal:12,sig:'Numbered steps, a slow pour',best:[G_FOOD,G_SVC],for:'Cafés, bakeries, any step-by-step service',why:'Walks customers through your process, step by step.'},
+ L46:{pal:5,sig:'Sunset clouds, a plane flies by',best:[G_STAY],for:'Travel agencies, tour operators, airlines',why:'Instantly sparks the wish to travel.'},
+ L47:{pal:3,sig:'Product rises out of giant red type',best:[G_FOOD,G_SHOP],for:'Spices, snacks, packaged products',why:'A bold, poster-like look that makes one product the hero.'},
+ L48:{pal:0,sig:'Pick a floor, see what is available',best:[G_BUILD,G_STAY],for:'Apartments, villas, plots, hostels',why:'Buyers explore floors and units, with a 360° tour button.'},
+ L49:{pal:12,sig:'Open menu page, falling sprinkles',best:[G_FOOD],for:'Restaurants, ice cream, bakeries, caterers',why:'Your menu presented like a beautiful printed menu card.'},
+ L22:{pal:11,sig:'Huge type, glass navbar, scroll reveals',best:[G_SVC],for:'Agencies, studios, consultancies',why:'Big confident type that says "creative studio".'},
+ L27:{pal:10,sig:'Apple-style launch, big spec numbers',best:[G_SHOP],for:'Electronics, mobiles, new product launches',why:'Launches a product like a tech keynote.'},
+ L28:{pal:15,sig:'Cinematic stage, stat dial, icon rail',best:[G_SVC,G_SHOP],for:'Tech, automobiles, robotics, gaming',why:'A futuristic control-screen look for tech-forward brands.'},
+ L31:{pal:4,sig:'Flowing line waves, aurora glow',best:[G_SVC,G_EDU],for:'Software, fintech, online courses',why:'Smooth flowing motion that feels calm and modern.'},
+ L34:{pal:14,sig:'Hero photo waves like a flag',best:[G_EDU,G_SVC],for:'Schools, NGOs, sports clubs, institutions',why:'Proud and ceremonial, like flying your colours.'},
+ L35:{pal:11,sig:'Swirling smoke, editorial headline',best:[G_BEAUTY,G_SVC],for:'Salons, perfume, creative studios',why:'Moody, artistic motion for brands with style.'},
+ L37:{pal:6,sig:'Sky turns from day to sunset',best:[G_STAY],for:'Beach resorts, homestays, farm stays',why:'Captures the golden-hour feeling guests travel for.'},
+ L42:{pal:8,sig:'Giant word behind a spinning showcase',best:[G_SHOP,G_FOOD],for:'Sports, cakes, cosmetics, one star product',why:'Spins your star product into the spotlight.'},
+ L50:{pal:1,sig:'Big italic name over a sunset photo',best:[G_BUILD,G_STAY],for:'Luxury apartments, villas, resorts',why:'A luxury property-brochure feel built around one big name.'},
+ L51:{pal:2,sig:'Choose-your-view glass panel',best:[G_BUILD,G_STAY],for:'Towers, resorts, farm stays',why:'Visitors switch between views of your place in one tap.'}
+};
+const ALL_TPLS=DESIGNS.concat([
  {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
  {k:'L14',name:'Heritage',desc:'Indian motifs · arched photos',pal:14,fx:0},
  {k:'L15',name:'Split Showcase',desc:'Colour panel · numbered services',pal:2,fx:0},
@@ -162,6 +209,9 @@ const FXT=['futuristic','animated'];
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
  L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],L40:['futuristic'],L41:['futuristic'],L42:['futuristic'],L43:['futuristic'],L44:['futuristic'],L45:['futuristic'],L46:['futuristic'],L47:['futuristic'],L48:['futuristic'],L49:['futuristic'],L50:['futuristic'],L51:['futuristic'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
+const ORDER_KEYS=Object.keys(META).sort((x,y)=>{const g=k=>({static:0,animated:1,futuristic:2})[(TAGS[k]||['futuristic'])[0]]; return g(x)-g(y)||(+x.slice(1))-(+y.slice(1));});
+const TPLS=ORDER_KEYS.map(k=>ALL_TPLS.find(d=>d.k===k)).filter(Boolean).map(d=>Object.assign(d,{pal:META[d.k].pal,sig:META[d.k].sig,best:META[d.k].best,for:META[d.k].for,why:META[d.k].why}));
+
 const CATS=[['all','All'],['animated','Animated'],['futuristic','Interactive & Futuristic'],['static','Static & fast']];
 const CATN=Object.fromEntries(CATS);
 const MOTION={static:'Static',subtle:'Subtle',lively:'Lively'};
@@ -231,7 +281,7 @@ function fillMini(m){
  if(m.firstChild) return;
  const sh=document.getElementById('studioShell');
  if(PHONE.matches && sh && sh.dataset.m!=='tpl') return; /* phones: build template previews only on the Template step */
- const d=TPLS[+m.dataset.i], b=S.biz, p=PAL[S.pal], fx=d.k in FX;
+ const d=TPLS[+m.dataset.i], b=S.biz, p=PAL[S.palUser?S.pal:d.pal], fx=d.k in FX;
  m.innerHTML='<div class="S '+d.k+(fx?' FX':'')+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,S.name||b[5]).split(picUrl(b[3])).join(thumbUrl(b))+'</div>';
  m.querySelectorAll('img').forEach(im=>{im.decoding='async';});
 }
@@ -244,8 +294,7 @@ function watchMinis(){
  minis.forEach(m=>miniIO.observe(m));
 }
 /* the three templates that suit each kind of business best are shown first, with a badge */
-const REC={'Stay & Travel':['L1','L16','L14'],'Food & Grocery':['L3','L17','L19'],'Shops & Products':['L19','L3','L13'],'Build & Property':['L4','L15','L18'],
- 'Education':['L17','L15','L3'],'Health & Care':['L18','L4','L16'],'Beauty & Fitness':['L16','L1','L13'],'Services':['L15','L18','L13']};
+const REC=new Proxy({},{get:(_,g)=>TPLS.filter(d=>(d.best||[])[0]===g).concat(TPLS.filter(d=>(d.best||[]).slice(1).includes(g))).slice(0,3).map(d=>d.k)});
 function drawDesigns(){
  const b=S.biz, name=S.name||b[5], p=PAL[S.pal];
  const rec=REC[b[2]]||[];
@@ -254,7 +303,7 @@ function drawDesigns(){
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
   const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({futuristic:'<span class="fxb">INTERACTIVE</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small></div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({futuristic:'<span class="fxb">INTERACTIVE</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small class="sig">&#10022; '+esc(d.sig||d.desc)+'</small>'+(d.why?'<p class="why">'+esc(d.why)+'</p>':'')+(d.for?'<small class="for">Best for: '+esc(d.for)+'</small>':'')+'</div></button>';
  }).join('');
  if(!PHONE.matches) watchMinis();
  const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
@@ -262,20 +311,20 @@ function drawDesigns(){
 }
 function drawPal(){ const mn=$('#moodname'); if(mn) mn.textContent=PAL[S.pal].n; $('#pal').innerHTML=PAL.map((p,i)=>'<button type="button" class="'+(i===S.pal?'on':'')+'" data-p="'+i+'" title="'+esc(p.n)+'" aria-label="'+esc(p.n)+'"><i style="background:linear-gradient(135deg,'+p.pri+' 0 55%,'+p.pri2+' 55% 80%,'+p.acc+' 80%)"></i></button>').join(''); }
 function selectBiz(b){
- S.biz=b; S.pal=bizPal(b);
+ S.biz=b; if(!S.palUser) S.pal=TPLS[S.dz].pal;
  S.name='';S.tag='';$('#bname').value='';$('#btag').value='';$('#bname').placeholder=b[5];$('#btag').placeholder=b[6];
  drawBiz();drawDesigns();drawPal();render(true);
 }
 $('#bizgrid').addEventListener('click',e=>{const el=e.target.closest('.biz');if(!el)return;selectBiz(B.find(x=>x[0]===el.dataset.id));});
 $('#chips').addEventListener('click',e=>{const el=e.target.closest('.chip');if(!el)return;group=el.dataset.g;drawChips();drawBiz();});
 $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();drawBiz();});
-$('#designs').addEventListener('click',e=>{const el=e.target.closest('.dz');if(!el)return;S.dz=+el.dataset.d;drawDesigns();drawMotion();drawPal();render(true);});
+$('#designs').addEventListener('click',e=>{const el=e.target.closest('.dz');if(!el)return;S.dz=+el.dataset.d;if(!S.palUser)S.pal=TPLS[S.dz].pal;drawDesigns();drawMotion();drawPal();render(true);});
 $('#tfilter').innerHTML=CATS.map(c=>'<button type="button" class="chip'+(c[0]==='all'?' on':'')+'" data-f="'+c[0]+'">'+esc(c[1])+'</button>').join('');
 function drawMotion(){ const k=TPLS[S.dz].k, m=motionOf(k); document.querySelectorAll('#motion button').forEach(x=>{x.classList.toggle('on',x.dataset.mo===m);x.setAttribute('aria-pressed',String(x.dataset.mo===m));}); const a=$('#motionAuto'); if(a) a.hidden=!S.motion; }
 $('#motion').addEventListener('click',e=>{const el=e.target.closest('[data-mo]');if(!el)return;S.motion=el.dataset.mo;drawMotion();render(true);});
 $('#motionAuto').addEventListener('click',()=>{S.motion=null;drawMotion();render(true);});
 $('#tfilter').addEventListener('click',e=>{const el=e.target.closest('[data-f]');if(!el)return;tplFilter2=el.dataset.f;$('#tfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===el));drawDesigns();});
-$('#pal').addEventListener('click',e=>{const el=e.target.closest('[data-p]');if(!el)return;S.pal=+el.dataset.p;drawPal();drawDesigns();render(true);});
+$('#pal').addEventListener('click',e=>{const el=e.target.closest('[data-p]');if(!el)return;S.pal=+el.dataset.p;S.palUser=true;drawPal();drawDesigns();render(true);});
 let thumbT;
 $('#bname').addEventListener('input',e=>{S.name=e.target.value.trim();render(false);clearTimeout(thumbT);thumbT=setTimeout(drawDesigns,350);});
 $('#btag').addEventListener('input',e=>{S.tag=e.target.value;render(false);clearTimeout(thumbT);thumbT=setTimeout(drawDesigns,350);});
@@ -461,12 +510,14 @@ $('#s3skip').addEventListener('click',e=>{ e.preventDefault(); const src='requir
 
 window.addEventListener('resize',()=>{fitStage();fitThumbs();render(false);});
 if(window.ResizeObserver) new ResizeObserver(()=>{fitStage();}).observe(scene);
-$('#nbiz').textContent=B.length; $('#ndz').textContent=B.length*TPLS.length;
+if($('#nbiz')) $('#nbiz').textContent=B.length; if($('#ndz')) $('#ndz').textContent=B.length*TPLS.length;
 
 const qp=new URLSearchParams(location.search);
-if(qp.get('biz')){ const b=B.find(x=>x[0]===qp.get('biz')); if(b){S.biz=b;S.pal=bizPal(b);} }
+if(qp.get('biz')){ const b=B.find(x=>x[0]===qp.get('biz')); if(b){S.biz=b;} }
 if(qp.get('mo')&&MOTION[qp.get('mo')]) S.motion=qp.get('mo');
-if(qp.get('design')){ S.dz=(+qp.get('design'))%TPLS.length; if(qp.get('pal')) S.pal=(+qp.get('pal'))%PAL.length; }
+if(qp.get('tk')&&TPLS.some(d=>d.k===qp.get('tk'))){ S.dz=TPLS.findIndex(d=>d.k===qp.get('tk')); if(qp.get('pal')){ S.pal=(+qp.get('pal'))%PAL.length; S.palUser=true; } }
+else if(qp.get('design')){ S.dz=(+qp.get('design'))%TPLS.length; if(qp.get('pal')){ S.pal=(+qp.get('pal'))%PAL.length; S.palUser=true; } }
+if(!S.palUser) S.pal=TPLS[S.dz].pal;
 $('#bname').placeholder=S.biz[5];$('#btag').placeholder=S.biz[6];
 if(qp.get('name')){ S.name=qp.get('name').slice(0,60); $('#bname').value=S.name; }
 if(qp.get('tag')){ S.tag=qp.get('tag').slice(0,90); $('#btag').value=S.tag; }
