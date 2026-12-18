@@ -119,7 +119,15 @@ const TPLS=DESIGNS.concat([
  {k:'L20',name:'Glass Dock',desc:'Frosted glass · floating sidebar',pal:4,fx:1},
  {k:'L21',name:'Exploded Layers',desc:'3D layers spread as you scroll',pal:2,fx:1},
  {k:'L22',name:'Agency Studio',desc:'Huge type · glass navbar · scroll reveals',pal:0,fx:1},
- {k:'L23',name:'3D Carousel',desc:'A ring of photos turning in 3D',pal:5,fx:1}
+ {k:'L23',name:'3D Carousel',desc:'A ring of photos turning in 3D',pal:5,fx:1},
+ {k:'L24',name:'Photo Tunnel',desc:'Your photos form a 3D tunnel',pal:0,fx:1},
+ {k:'L25',name:'Lava Blobs',desc:'Glossy lava blobs · bold headline',pal:5,fx:1},
+ {k:'L26',name:'Day & Night',desc:'Before / after hero · day to night',pal:4,fx:1},
+ {k:'L27',name:'Product Launch',desc:'Apple-style launch · big spec numbers',pal:10,fx:1},
+ {k:'L28',name:'Sci-fi HUD',desc:'Cinematic stage · dial · icon rail',pal:2,fx:1},
+ {k:'L29',name:'Split-flap Board',desc:'Headline flips like an airport board',pal:0,fx:1},
+ {k:'L30',name:'Spotlight',desc:'A torch beam reveals the photo',pal:0,fx:1},
+ {k:'L31',name:'Aurora Lines',desc:'Flowing line waves · aurora glow',pal:4,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
@@ -127,7 +135,7 @@ const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
 const FXT=['futuristic','animated'];
 /* every template belongs to exactly one style group */
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
- L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],
+ L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
 const CATS=[['all','All'],['animated','Animated'],['futuristic','Futuristic & 3D'],['static','Static & fast']];
 const CATN=Object.fromEntries(CATS);

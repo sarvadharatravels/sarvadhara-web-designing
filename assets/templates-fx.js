@@ -157,5 +157,83 @@ function L23(b,name){ const o=b[8], g=b[3];
  +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">Spin through what we offer</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23};
+/* ===== L24 Photo Tunnel: the business photos form a 3D tunnel, headline in the middle ===== */
+function L24(b,name){ const o=b[8], g=b[3];
+ const ph=[g].concat([0,1,2,3,4,5].map(i=>svcPic(b,i)));
+ const ring=(d,n)=>'<div class="tn-ring" style="--d:'+d+'">'+Array.from({length:8},(_,i)=>'<div class="tn-p" style="--a:'+(i*45)+'deg">'+fill(img(ph[(i+n)%ph.length]))+'</div>').join('')+'</div>';
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero tn"><div class="tn-stage">'+ring(0,0)+ring(1,3)+ring(2,5)+'</div><div class="tn-vig"></div>'
+ +'<div class="tn-txt"><div class="kick">'+esc(b[1])+' · step inside</div><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Take the tour</span></div></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Inside</div><h2 style="margin:8px 0 24px">A closer look at what we do</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L25 Lava Blobs: glossy blobs flowing behind a bold headline ===== */
+function L25(b,name){ const o=b[8];
+ return '<div class="lv-nav"><b>'+esc(name)+'</b><span>Menu</span><span>Story</span><span>Visit</span><i class="btn">'+esc(b[7])+'</i></div>'
+ +'<div class="hero lv"><div class="lv-goo"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></div>'
+ +'<div class="lv-txt"><div class="kick">● '+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Find us</span></div></div>'
+ +'<div class="lv-chips">'+o.slice(0,4).map((x,i)=>'<span><i style="--h:'+(i*70)+'deg"></i>'+esc(x)+'</span>').join('')+'</div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Favourites</div><h2 style="margin:8px 0 24px">Our most loved</h2><div class="grid3">'+cards(b)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L26 Day & Night: a before/after hero that sweeps between a day look and a night look ===== */
+function L26(b,name){ const o=b[8], g=b[3];
+ const half=(cls,lab,h)=>'<div class="dn-side '+cls+'"><div class="dn-in"><div class="kick">'+lab+'</div><h1>'+h+'</h1><p>'+esc(name)+' · '+esc(o[0])+' and '+esc(o[1]).toLowerCase()+'.</p><span class="btn">'+esc(b[7])+'</span></div></div>';
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero dn"><div class="dn-photo">'+fill(img(g))+'</div>'+half('day','Day','Open early.')+half('night','Night','Here till late.')
+ +'<div class="dn-handle"><i>‹ ›</i></div><span class="dn-tag t1">DAY</span><span class="dn-tag t2">NIGHT</span></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Around the clock</div><h2 style="margin:8px 0 24px">From morning to evening</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L27 Product Launch: Apple-style black launch page, one big photo, big spec numbers ===== */
+function L27(b,name){ const o=b[8], g=b[3];
+ const w=T(b).split(' '); const h1=w.slice(0,Math.ceil(w.length/2)).join(' ')+'<br><span>'+w.slice(Math.ceil(w.length/2)).join(' ')+'</span>';
+ return '<div class="pl-nav"><b>'+esc(name)+'</b><span>Overview</span><span>Features</span><span>Specs</span><i class="btn">'+esc(b[7])+'</i></div>'
+ +'<div class="hero pl"><div class="pl-txt"><small>'+esc(b[1]).toUpperCase()+' — NEW</small><h1>'+h1+'</h1><p>'+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'. Designed around you.</p></div>'
+ +'<div class="pl-obj">'+fill(img(g))+'<i class="pl-glow"></i></div>'
+ +'<div class="pl-specs"><div><b>4.9</b><small>RATING</small></div><div><b>24/7</b><small>WHATSAPP</small></div><div><b>15m</b><small>REPLY TIME</small></div><div><b>100%</b><small>CARE</small></div></div></div>'
+ +'<section class="pl-feat"><div class="wrap">'+o.slice(0,3).map((x,i)=>'<div class="pl-row'+(i%2?' r':'')+'"><div class="pl-ph">'+fill(img(svcPic(b,i)))+'</div><div class="reveal"><small>0'+(i+1)+'</small><h2>'+esc(x)+'.</h2><p>'+esc(x)+' at '+esc(name)+' — crafted with precision, delivered with care.</p></div></div>').join('')+'</div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L28 Sci-fi HUD: cinematic dark stage, angled frame corners, stat dial, side icon rail ===== */
+function L28(b,name){ const o=b[8], g=b[3];
+ return '<div class="hud-frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>'
+ +'<div class="hud-top"><span>◎ ⌕</span><b>'+esc(name).toUpperCase()+'</b><span>♫ ✕</span></div>'
+ +'<div class="hero hud"><div class="hud-obj">'+fill(img(g))+'</div>'
+ +'<div class="hud-txt"><h1>'+T(b)+'</h1><p>'+esc(name)+' introduces '+esc(o[0]).toLowerCase()+', '+esc(o[1]).toLowerCase()+' and more.</p><span class="btn o">'+esc(b[7])+'</span></div>'
+ +'<div class="hud-dial"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>98%</b><small>Happy customers</small></div>'
+ +'<div class="hud-rail">'+b[9].slice(0,5).map((x,i)=>'<i'+(i===0?' class="on"':'')+'>'+x+'</i>').join('')+'</div>'
+ +'<div class="hud-card"><small>READ MORE</small><div>'+fill(img(svcPic(b,1)))+'</div><span>'+esc(o[1])+'</span></div></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Systems</div><h2 style="margin:8px 0 24px">What we offer</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L29 Split-flap Board: the headline flips letter by letter like an airport board ===== */
+function L29(b,name){ const o=b[8];
+ const word=(name.trim().split(/\s+/).sort((a,c)=>c.length-a.length)[0]||'WELCOME').toUpperCase().slice(0,10);
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero sf"><p class="sf-pre">We are</p><div class="sf-board">'+word.split('').map((c,i)=>'<span style="--i:'+i+'"><b>'+esc(c)+'</b></span>').join('')+'</div>'
+ +'<div class="kick sf-k">'+esc(b[1])+' · open today</div>'
+ +'<div class="sf-dep"><div class="sf-h"><span>SERVICE</span><span>STATUS</span><span>GATE</span></div>'+o.slice(0,4).map((x,i)=>'<div class="sf-r"><span>'+esc(x)+'</span><span class="ok">● AVAILABLE</span><span>0'+(i+1)+'</span></div>').join('')+'</div>'
+ +'<div class="cta" style="justify-content:center"><span class="btn">'+esc(b[7])+'</span><span class="btn o">WhatsApp us</span></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">What we offer</h2><div class="grid3">'+cards(b)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L30 Spotlight: a dark page where a moving torch beam reveals the photo ===== */
+function L30(b,name){ const o=b[8], g=b[3];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero sp"><div class="sp-photo">'+fill(img(g))+'</div><div class="sp-dark"></div>'
+ +'<div class="sp-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>Look closer. '+esc(name)+' · '+esc(o[0]).toLowerCase()+', '+esc(o[1]).toLowerCase()+' and more.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Discover</span></div></div></div>'
+ +'<section class="sec sp-cards"><div class="wrap"><div class="kick">Revealed</div><h2 style="margin:8px 0 24px">Hover to light them up</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L31 Aurora Lines: flowing line waves over a soft aurora glow ===== */
+function L31(b,name){ const o=b[8];
+ const lines=Array.from({length:16},(_,i)=>'<path d="M-50 '+(180+i*9)+' C 250 '+(40+i*14)+', 550 '+(420-i*12)+', 1350 '+(120+i*10)+'" style="--i:'+i+'"/>').join('');
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero au"><div class="au-glow"></div><svg class="au-lines" viewBox="0 0 1280 560" preserveAspectRatio="none">'+lines+'</svg>'
+ +'<div class="au-txt"><span class="au-pill">New · '+esc(b[1])+'</span><h1>'+T(b)+'</h1><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta" style="justify-content:center"><span class="btn">'+esc(b[7])+'</span><span class="btn o">See more</span></div></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">Everything, beautifully simple</h2><div class="grid3">'+cards(b)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31};
 };
