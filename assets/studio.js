@@ -125,12 +125,14 @@ DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
 /* style tags: what each template is good for */
 const FXT=['futuristic','animated'];
-const TAGS={L1:['luxury','animated','booking'],L2:['animated','luxury'],L3:['shop','bold','static'],L4:['minimal','static'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L20:FXT,L21:FXT,L22:FXT,L23:FXT,
- L13:['minimal','animated'],L14:['indian','luxury','static'],L15:['bold','minimal','static'],L16:['booking','luxury','animated'],L17:['bold','animated'],L18:['minimal','static'],L19:['shop','static']};
-const CATS=[['all','All'],['animated','Animated'],['futuristic','Futuristic & 3D'],['static','Static & fast'],['minimal','Minimal'],['luxury','Luxury'],['bold','Bold & playful'],['indian','Indian heritage'],['shop','Online shop'],['booking','Bookings']];
+/* every template belongs to exactly one style group */
+const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
+ L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],
+ L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
+const CATS=[['all','All'],['animated','Animated'],['futuristic','Futuristic & 3D'],['static','Static & fast']];
 const CATN=Object.fromEntries(CATS);
 const MOTION={static:'Static',subtle:'Subtle',lively:'Lively'};
-const motionOf=k=>S.motion||((TAGS[k]||[]).includes('animated')?'lively':(TAGS[k]||[]).includes('static')?'static':'subtle');
+const motionOf=k=>S.motion||((TAGS[k]||[])[0]==='static'?'static':'lively');
 const isDark=k=>!LIGHT[k];
 function tplStyle(p,k){return '--pri:'+p.pri+';--pri2:'+p.pri2+';--acc:'+p.acc+';'+(isDark(k)?'':'--card:'+p.card+';--bg:'+p.bg+';');}
 let tplFilter='all';
@@ -219,7 +221,7 @@ function drawDesigns(){
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
   const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+((TAGS[d.k]||[]).includes('futuristic')?'<span class="fxb">FUTURISTIC 3D</span>':(d.fx?'<span class="fxb anim">ANIMATED</span>':''))+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({futuristic:'<span class="fxb">FUTURISTIC 3D</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
  }).join('');
  if(!PHONE.matches) watchMinis();
  const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
