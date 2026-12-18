@@ -294,10 +294,18 @@ function watchMinis(){
  minis.forEach(m=>miniIO.observe(m));
 }
 /* the three templates that suit each kind of business best are shown first, with a badge */
-const REC=new Proxy({},{get:(_,g)=>TPLS.filter(d=>(d.best||[])[0]===g).concat(TPLS.filter(d=>(d.best||[]).slice(1).includes(g))).slice(0,3).map(d=>d.k)});
+/* best picks for a business: templates whose "Best for" names this kind of business come first, then the business group */
+function recFor(b){
+  const words=String(b[1]).toLowerCase().replace(/&/g,' ').split(/[^a-z]+/).filter(w=>w.length>2&&!/^(and|the|shops?|stores?|services?|centres?|companies|studios?|agencies|schools?)$/.test(w)||/^schools?$/.test(w)&&!/^(music|driving|dance)/.test(String(b[1]).toLowerCase())).map(w=>w.slice(0,Math.min(w.length,5)));
+  const score=d=>{ const f=String(d.for||'').toLowerCase(); let sc=0; if(words.some(w=>f.includes(w))) sc+=10; if((d.best||[])[0]===b[2]) sc+=3; else if((d.best||[]).includes(b[2])) sc+=1; return sc; };
+  const all=TPLS.map((d,i)=>({k:d.k,s:score(d),i})).sort((x,y)=>y.s-x.s||x.i-y.i);
+  const named=all.filter(x=>x.s>=10);
+  return (named.length?named:all.filter(x=>x.s>=3).slice(0,2)).slice(0,3).map(x=>x.k);
+}
+const REC=new Proxy({},{get:(_,g)=>TPLS.filter(d=>(d.best||[])[0]===g).slice(0,3).map(d=>d.k)});
 function drawDesigns(){
  const b=S.biz, name=S.name||b[5], p=PAL[S.pal];
- const rec=REC[b[2]]||[];
+ const rec=recFor(b);
  const order=TPLS.map((d,i)=>i).sort((x,y)=>{ const a=rec.indexOf(TPLS[x].k), c=rec.indexOf(TPLS[y].k); return (a<0?99:a)-(c<0?99:c) || x-y; });
  $('#designs').innerHTML=order.map(i=>{ const d=TPLS[i];
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
@@ -469,7 +477,7 @@ function surprise(){
  if(!undoLook) undoLook={dz:S.dz,pal:S.pal,motion:S.motion};
  if(matchMedia('(max-width:900px)').matches) setTab('preview');
  const sh=$('#s3shuffle'); sh.classList.add('on'); stage.classList.add('shuffling');
- const b=S.biz, rec=REC[b[2]]||[];
+ const b=S.biz, rec=recFor(b);
  let finDz=S.dz; for(let k=0;k<12&&finDz===S.dz;k++) finDz=(Math.random()<0.5&&rec.length)?TPLS.findIndex(t=>t.k===rec[rnd(rec.length)]):rnd(TPLS.length);
  if(finDz<0) finDz=rnd(TPLS.length);
  const fits=(BIZPAL&&BIZPAL[b[0]])||[];
