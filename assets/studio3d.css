@@ -206,7 +206,7 @@
 .s3rev-row .gold{border:0;background:linear-gradient(135deg,#f3dfa8,#d9b36a);color:#1a130b}
 .s3skip{display:block;width:100%;margin-top:10px;padding:6px;border:0;background:none;color:var(--mut,#b6a994);font:500 .8rem Poppins,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .s3skip:hover{color:var(--gold2)}
-@media (max-width:900px){ .s3surp{padding:8px 10px;font-size:.74rem} .s3reveal{bottom:20px} }
+@media (max-width:900px){ .s3surp{padding:8px 10px;font-size:.74rem} .s3reveal{bottom:78px} }
 @media (prefers-reduced-motion:reduce){ .s3surp:after,.s3burst.go i{animation:none} }
 .s3stage.revealing .s3hint{opacity:0}
 
@@ -295,3 +295,15 @@
 .s3path strong{display:block;font:600 .84rem/1.25 Poppins,sans-serif;color:#fff}
 .s3path small{display:block;margin-top:2px;font:400 .7rem/1.35 Poppins,sans-serif;color:var(--soft,#b6a994)}
 @media (max-width:900px){.s3paths{grid-template-columns:1fr;gap:6px}.s3path{padding:9px 12px;align-items:center}.s3path small{font-size:.68rem}}
+
+/* designer header: kept here as well, so the phone header stays right even if another stylesheet is slow or cached */
+#studio .backdash{-webkit-appearance:none;appearance:none;border:1px solid rgba(217,179,106,.45);background:transparent;color:#f3dfa8;border-radius:999px;padding:6px 12px;font:500 12px Poppins,sans-serif;cursor:pointer;white-space:nowrap}
+#studio .top{display:flex;align-items:center;gap:10px}
+#studio .top .brand{display:flex;align-items:center;gap:10px;min-width:0}
+@media (max-width:900px){
+  #studio .top{padding:6px 12px;gap:8px;flex-wrap:nowrap}
+  #studio .top .brand{flex:1 1 auto}
+  #studio .top .brand img{width:30px;height:30px}
+  #studio .top .brand small,#studio .top .replay,#studio .top .pill,#studio .top .sp{display:none!important}
+  #studio .top .backdash{margin-left:auto;flex:none}
+}

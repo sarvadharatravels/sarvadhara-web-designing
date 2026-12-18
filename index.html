@@ -34,9 +34,9 @@
 </style>
 <link rel="stylesheet" href="assets/studio-inline.css?v=2">
 <link rel="stylesheet" href="assets/templates-fx.css?v=10">
-<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/dashboard.css?v=6">
 <link rel="stylesheet" href="assets/templates-plus.css?v=3">
-<link rel="stylesheet" href="assets/studio3d.css?v=20">
+<link rel="stylesheet" href="assets/studio3d.css?v=22">
 <link rel="stylesheet" href="assets/site.css?v=1">
 <link rel="stylesheet" href="assets/cine.css?v=24">
 </head>
@@ -118,8 +118,7 @@
         </div>
         <aside class="s3side">
           <div class="s3pane" data-pane="biz">
-            <div class="s3paths" role="group" aria-labelledby="s3pathsH">
-              <p class="s3paths-h" id="s3pathsH">How would you like to start?</p>
+            <div class="s3paths" role="group" aria-label="Choose how to start">
               <button type="button" class="s3path on" data-path="design" aria-pressed="true"><b>1</b><span><strong>Design with a template</strong><small>Pick your business and a template, then fill a short form</small></span></button>
               <button type="button" class="s3path" data-path="form" aria-pressed="false"><b>2</b><span><strong>Just fill the form</strong><small>No template needed. We suggest one for you</small></span></button>
               <button type="button" class="s3path" data-path="svc" aria-pressed="false"><b>3</b><span><strong>Other services</strong><small>Logo, e-cards, videos, Google listing and more</small></span></button>
@@ -168,7 +167,6 @@
             <div class="s3views" role="group" aria-label="Preview view">
               <button type="button" data-view="web" class="on">Browser</button>
               <button type="button" data-view="phone">Mobile</button>
-              <button type="button" data-view="show">3D view</button>
             </div>
             <button type="button" class="s3tour" id="s3tour" aria-pressed="false">&#9654; Tour the site</button>
             <button type="button" class="s3surp" id="s3surp" title="Keeps your business, tries a new template and colours">Random look</button>
@@ -215,15 +213,15 @@
               </div>
             </div>
             <div class="s3hint" id="s3hint">Drag to turn &middot; scroll the screens to explore</div>
-            <div class="flash" id="flash">Updated &#10003;</div>
-            <div class="s3shuffle" id="s3shuffle" aria-live="polite"><i></i><span id="s3shufTxt">Shuffling 5,202 designs…</span></div>
-            <div class="s3burst" id="s3burst" aria-hidden="true"></div>
-            <div class="s3reveal" id="s3reveal" role="dialog" aria-label="Your surprise design" hidden>
-              <small>&#10022; A new look for</small>
-              <b id="s3revName"></b>
-              <span id="s3revMeta"></span>
-              <div class="s3rev-row"><button type="button" class="ghost" id="s3undo">&#8630; Undo</button><button type="button" class="ghost" id="s3again">Try another</button><button type="button" class="gold" id="s3keep">Keep this look</button></div>
-            </div>
+          </div>
+          <div class="flash" id="flash">Updated &#10003;</div>
+          <div class="s3shuffle" id="s3shuffle" aria-live="polite"><i></i><span id="s3shufTxt">Shuffling 5,202 designs…</span></div>
+          <div class="s3burst" id="s3burst" aria-hidden="true"></div>
+          <div class="s3reveal" id="s3reveal" role="dialog" aria-label="Your surprise design" hidden>
+            <small>&#10022; A new look for</small>
+            <b id="s3revName"></b>
+            <span id="s3revMeta"></span>
+            <div class="s3rev-row"><button type="button" class="ghost" id="s3undo">&#8630; Undo</button><button type="button" class="ghost" id="s3again">Try another</button><button type="button" class="gold" id="s3keep">Keep this look</button></div>
           </div>
           <div class="s3pvfoot"><button type="button" class="ghost" data-m="tpl">&larr; Templates</button><a class="gold" id="want2" href="requirement.html">Fill the form &rarr;</a></div>
         </main>
