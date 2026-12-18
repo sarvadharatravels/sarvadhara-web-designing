@@ -63,7 +63,7 @@ function layoutOpenPhone(on){ return; /* removed: phone shows the full film */
     otl.style.clipPath=`inset(${stripTop*s0}px 0px ${(720-stripBot)*s0}px 0px)`;
     otl._sync(true); }
 }
-let cur=0, front=vids.opening, soundOn=false, started=false, lockUntil=0, busy=false, contactIntent=null;
+let cur=0, front=vids.opening, soundOn=false, started=false, lockUntil=0, busy=false, contactIntent=null, formFrom=null;
 const idx=k=>SECTIONS.findIndex(s=>s.key===k);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -149,7 +149,8 @@ function paint(i,p,n,dir,opt){ fitFilms();
   $$('#dots button').forEach(d=>d.classList.toggle('on',d.dataset.key===dotKey));
   $$('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.go===n.key));
   if(n.kind==='studio' && window.STUDIO) setTimeout(()=>{ window.STUDIO.render(false); window.STUDIO.fitThumbs&&window.STUDIO.fitThumbs(); },80);
-  if(n.key==='contact'){ applyContact(contactIntent||{mode:'website', arg:null}); contactIntent=null; }
+  if(n.key==='contact' && p && p.key!=='contact') formFrom=p.key;
+  if(n.key==='contact'){ setFormBack(); applyContact(contactIntent||{mode:'website', arg:null}); contactIntent=null; }
   else if(n.key==='dashboard'||n.key==='studio'){ const f=document.getElementById('contactFrame'); if(f && !f.getAttribute('src')) f.src=f.dataset.src; }  /* load the form early so it is ready before the contact section is shown */
   B.classList.toggle('at-contact',n.key==='contact'); B.classList.toggle('at-dash',n.key==='dashboard');
   [i+1,i-1,i+2].forEach(j=>{ if(SECTIONS[j]) vid(SECTIONS[j].film); });
@@ -218,6 +219,9 @@ function openForm(mode, arg){
   if(SECTIONS[cur].key==='contact'){ applyContact(contactIntent); contactIntent=null; closeMenu(); return; }
   go('contact');
 }
+const BACKT={studio:'Back to templates',services:'Back to services',dashboard:'Back to templates'};
+function setFormBack(){ const t=document.getElementById('formBackT'); if(t) t.textContent=BACKT[formFrom]||'Back'; }
+(function(){ const b=document.getElementById('formBack'); if(b) b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); const k=(formFrom&&formFrom!=='contact'&&idx(formFrom)>=0)?formFrom:'studio'; show(idx(k)); }); })();
 function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
 $('#prevBtn').addEventListener('click',e=>{e.stopPropagation();step(-1)});
