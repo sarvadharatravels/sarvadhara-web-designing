@@ -1,4 +1,4 @@
-/* Four more ready-made templates for Dhara: Bento Grid, Heritage, Split Showcase, Photo Story */
+/* Four more ready-made templates for the design studio: Bento Grid, Heritage, Split Showcase, Photo Story */
 window.__PLUSBUILD=function(H){
 const {esc,img,svcPic,nav,footer,isShop,S}=H;
 const fill=s=>s.replace('<img ','<img style="width:100%;height:100%;object-fit:cover" ');
@@ -57,7 +57,7 @@ function L16(b,name){ const o=b[8], g=b[3];
 /* L17 Playful Pop: bright, rounded, bouncy stickers */
 function L17(b,name){ const o=b[8], g=b[3];
  return nav(b,name)
- +'<div class="wrap pp-hero"><div class="reveal"><span class="pp-badge">'+b[4]+' '+esc(b[1])+'</span><h1>'+T(b)+'</h1><p class="lead">Say hello to '+esc(name)+'. '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and lots more.</p>'
+ +'<div class="wrap pp-hero"><div class="reveal"><span class="pp-badge">'+esc(b[1])+'</span><h1>'+T(b)+'</h1><p class="lead">Say hello to '+esc(name)+'. '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and lots more.</p>'
  +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Say hi on WhatsApp</span></div></div>'
  +'<div class="pp-pic reveal">'+fill(img(g,'kb'))+'<span class="st s1 floaty">'+b[9][0]+'</span><span class="st s2 floaty" style="animation-delay:-1.5s">'+b[9][1]+'</span><span class="st s3 floaty" style="animation-delay:-3s">★ 4.9</span></div></div>'
  +'<div class="pp-marq"><div>'+o.concat(o).map(x=>'<span>'+esc(x)+'</span>').join('<i>✺</i>')+'</div></div>'

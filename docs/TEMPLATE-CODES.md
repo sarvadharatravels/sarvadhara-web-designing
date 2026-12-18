@@ -4,7 +4,7 @@ Every order email from the website requirement form starts with a **DESIGN CODE*
 
 | Part | Meaning |
 |---|---|
-| T41 | Template number shown on the card in the Design Studio (T01 to T48) |
+| T41 | Template number shown on the card in the Design Studio (T01 to T51) |
 | L40 | Template key: the layout function that draws this template (see table below) |
 | P0 | Colour set number (index into PAL in assets/data.js) |
 | LV | Animation: ST static, SU subtle, LV lively |
@@ -71,3 +71,8 @@ The email also has an **Open this exact design** link that reopens the same desi
 | T46 | L46 | Sky Flight | Interactive & Futuristic | Sunset clouds · a plane flies by | assets/templates-fx.js → function L46 | assets/templates-fx.css (.S.L46) |
 | T47 | L47 | Product Over Type | Interactive & Futuristic | Photo rises out of giant red type | assets/templates-fx.js → function L47 | assets/templates-fx.css (.S.L47) |
 | T48 | L48 | Property Explorer | Interactive & Futuristic | Level picker · 360° tour buttons | assets/templates-fx.js → function L48 | assets/templates-fx.css (.S.L48) |
+| T49 | L49 | Menu Book | Interactive & Futuristic | Open menu page · falling sprinkles | assets/templates-fx.js → function L49 | assets/templates-fx.css (.S.L49) |
+| T50 | L50 | Golden Hour | Interactive & Futuristic | Italic serif name · sunset photo | assets/templates-fx.js → function L50 | assets/templates-fx.css (.S.L50) |
+| T51 | L51 | View Picker | Interactive & Futuristic | Glass panel switches the view | assets/templates-fx.js → function L51 | assets/templates-fx.css (.S.L51) |
+
+All templates draw the business initials as the logo and numbered markers (01, 02, …) instead of emoji. This is done once in assets/studio.js (proBiz), so a rebuilt site should do the same.

@@ -182,7 +182,7 @@ function step(d){ const k=SECTIONS[cur].key; if(k==='services'){ show(idx(d<0?'s
 function go(k){ const i=idx(k); if(i>=0) show(i,{restart:i===cur}); closeMenu(); }
 function websiteSrc(raw){
   const u=new URL(raw||'requirement.html?embed=1', location.href);
-  u.searchParams.set('v','4');
+  u.searchParams.set('v','5');
   if(!u.searchParams.has('embed')) u.searchParams.set('embed','1');
   return 'requirement.html?'+u.searchParams.toString();
 }
@@ -261,6 +261,13 @@ function svcHead(){
 })();
 /* deep link from service pages: /?service=<name> opens that service's form */
 (function(){ try{ const q=new URLSearchParams(location.search).get('service'); if(q&&SVCN[q]) setTimeout(()=>pickService(q),400); }catch(e){} })();
+/* the three ways to start, shown at the top of the design studio */
+$$('.s3path').forEach(b=>b.addEventListener('click',e=>{
+  const p=b.dataset.path;
+  if(p==='form'){ openForm('website','requirement.html?embed=1&nodesign=1'); return; }
+  if(p==='svc'){ e.stopPropagation(); toggleMenu({stopPropagation(){}}); return; }
+  const g=$('#bizgrid'); if(g) g.scrollIntoView({behavior:'smooth',block:'nearest'});
+}));
 const skip=$('#skipDash');
 if(skip) skip.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); openForm('website','requirement.html?embed=1&nodesign=1'); });
 const svcForm=$('#svcForm');

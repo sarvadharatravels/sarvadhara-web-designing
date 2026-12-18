@@ -130,7 +130,7 @@ function L21(b,name){ const o=b[8], g=b[3];
  +'<div class="hero ex"><div class="ex-txt reveal"><div class="kick">'+esc(b[1])+' · built in layers</div><h1>'+T(b)+'</h1><p>Every part of '+esc(name)+', one layer at a time: '+esc(o[0]).toLowerCase()+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Explore</span></div></div>'
  +'<div class="ex-stage"><div class="ex-stack">'+ls.map((p,i)=>'<div class="ex-l ex-l'+i+'">'+fill(img(p))+'<span>0'+(i+1)+' · '+esc(i?o[i-1]:name)+'</span></div>').join('')+'</div><div class="ex-shadow"></div><div class="ex-cap">Exploded view</div></div></div>'
  +'<section class="sec ex-list"><div class="wrap"><div class="kick">Layer by layer</div><h2>Everything you get</h2><div class="ex-rows">'
- +o.map((x,i)=>'<div class="ex-row reveal"><b>0'+(i+1)+'</b><div><h3>'+b[9][i]+' '+esc(x)+'</h3><p>'+esc(x)+' at '+esc(name)+', planned with care and delivered on time.</p></div><div class="ex-th">'+fill(img(svcPic(b,i)))+'</div></div>').join('')
+ +o.map((x,i)=>'<div class="ex-row reveal"><b>0'+(i+1)+'</b><div><h3>'+esc(x)+'</h3><p>'+esc(x)+' at '+esc(name)+', planned with care and delivered on time.</p></div><div class="ex-th">'+fill(img(svcPic(b,i)))+'</div></div>').join('')
  +'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
@@ -393,5 +393,35 @@ function L48(b,name){ const o=b[8], g=b[3];
  +'<section class="sec"><div class="wrap"><div class="kick">Explore</div><h2 style="margin:8px 0 24px">Everything, one tap away</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48};
+/* ===== L49 Menu Book: an open menu page with gold corners, sprinkles falling around the photo ===== */
+function L49(b,name){ const o=b[8], g=b[3];
+ const dots=Array.from({length:22},(_,i)=>'<i style="--i:'+i+';left:'+((i*37)%100)+'%;--h:'+(i*47%360)+'deg"></i>').join('');
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero mb"><div class="mb-book"><div class="mb-page"><span class="mb-c tl"></span><span class="mb-c tr"></span><span class="mb-c bl"></span><span class="mb-c br"></span>'
+ +'<div class="mb-brand">'+esc(name)+'</div><div class="mb-sub">'+esc(b[1])+' · '+esc(T(b))+'</div>'
+ +'<div class="mb-art"><div class="mb-fall">'+dots+'</div><div class="mb-ph">'+fill(img(g))+'</div></div>'
+ +'<div class="mb-item">'+esc(o[0])+'</div><div class="mb-desc">'+esc(o[1])+' · '+esc(o[2])+' · and more</div><span class="btn">'+esc(b[7])+'</span></div></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">On the menu</div><h2 style="margin:8px 0 24px">Turn the page</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L50 Golden Hour: big italic serif name over a sunset photo, side menu of highlights ===== */
+function L50(b,name){ const o=b[8], g=b[3];
+ return '<div class="gh-nav"><b>'+esc(name).toUpperCase()+'</b><span>'+esc(b[1])+'</span><i class="btn">'+esc(b[7])+'</i></div>'
+ +'<div class="hero gh"><div class="gh-ph">'+fill(img(g))+'</div><div class="gh-sun"></div><div class="gh-shade"></div>'
+ +'<div class="gh-side">'+o.slice(0,5).map((x,i)=>'<span'+(i===0?' class="on"':'')+'>'+esc(x)+'</span>').join('')+'</div>'
+ +'<div class="gh-txt"><h1>'+esc(name)+'</h1><p>'+T(b)+'</p></div><span class="gh-tour">● Take the tour</span><span class="gh-foot">'+esc(o[0]).toUpperCase()+' · '+esc(o[1]).toUpperCase()+'</span></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">The details</div><h2 style="margin:8px 0 24px">Made for the golden hour</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L51 View Picker: full-bleed photo with a glass "Choose your view" panel that cycles the view ===== */
+function L51(b,name){ const o=b[8], g=b[3];
+ const ph=[g].concat([0,1,2,3].map(i=>svcPic(b,i)));
+ return '<div class="vp-nav"><b>'+esc(name).toUpperCase()+'</b><span>'+o.slice(0,3).map(esc).join('</span><span>')+'</span><i class="btn">'+esc(b[7])+'</i></div>'
+ +'<div class="hero vp"><div class="vp-stack">'+ph.map((p,i)=>'<div class="vp-ph" style="--i:'+i+'">'+fill(img(p))+'</div>').join('')+'</div><div class="vp-shade"></div>'
+ +'<div class="vp-txt"><small>'+esc(b[1]).toUpperCase()+' · CHENNAI</small><h1>'+T(b)+'</h1></div>'
+ +'<div class="vp-panel"><b>Choose your view</b>'+ph.map((p,i)=>'<div class="vp-o" style="--i:'+i+'"><span>'+fill(img(p))+'</span>'+esc(i?o[i-1]:'Overview')+'</div>').join('')+'</div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Every angle</div><h2 style="margin:8px 0 24px">See it your way</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51};
 };

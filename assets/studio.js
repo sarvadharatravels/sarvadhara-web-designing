@@ -92,7 +92,7 @@ function L4(b,name){
  +'<div class="stats" style="margin-top:32px"><div><b>01</b><span>Personal service</span></div><div><b>02</b><span>Quality first</span></div><div><b>03</b><span>Always on time</span></div></div></div>'
  +'<div class="stack reveal"><div class="a">'+img(g,'kb')+'</div><div class="b floaty">'+img(altPhoto(b,1))+'</div><div class="c"><b>★ 4.9</b>Customer rating</div></div></div>'
  +'<section class="sec band"><div class="wrap"><div style="margin-bottom:20px"><div class="kick">What we do</div><h2>Services &amp; offerings</h2></div>'
- +'<div class="svc">'+o.map((x,i)=>'<div class="reveal"><div class="n">0'+(i+1)+'</div><h3>'+b[9][i]+' '+esc(x)+'</h3><p>'+esc(x)+' with the personal attention '+esc(name)+' is known for.</p></div>').join('')+'</div></div></section>'
+ +'<div class="svc">'+o.map((x,i)=>'<div class="reveal"><div class="n">0'+(i+1)+'</div><h3>'+esc(x)+'</h3><p>'+esc(x)+' with the personal attention '+esc(name)+' is known for.</p></div>').join('')+'</div></div></section>'
  +'<section class="sec"><div class="wrap"><div class="kick">Gallery</div><h2 style="margin:8px 0 24px">A glimpse of '+esc(name)+'</h2><div class="strip">'+[g,altPhoto(b,2),altPhoto(b,3),altPhoto(b,5)].map(x=>'<div>'+fill(img(x))+'</div>').join('')+'</div></div></section>'
  +'<section class="sec" style="background:var(--acc);color:#fff;text-align:center"><div class="wrap"><h2 style="font-style:italic">“'+t+'”</h2><p style="opacity:.8;margin:14px 0 22px">We would love to hear from you.</p><span class="btn">'+esc(b[7])+'</span></div></section>'
  +footer(b,name);
@@ -100,6 +100,11 @@ function L4(b,name){
 const FX=window.__FXBUILD?window.__FXBUILD({esc,img,altPhoto,svcPic,nav,footer,isShop,S}):{};
 const PLUS=window.__PLUSBUILD?window.__PLUSBUILD({esc,img,svcPic,nav,footer,isShop,S}):{};
 const LAYOUT=Object.assign({L1,L2,L3,L4},PLUS,FX);
+/* professional look: the business initials replace the emoji logo, and numbered markers replace emoji icons */
+function proBiz(b,name){ const c=b.slice(); const w=String(name||b[5]).replace(/[^A-Za-z0-9\u0B80-\u0BFF ]/g,' ').trim().split(/\s+/).filter(x=>x&&!/^(the|and|of|a|an)$/i.test(x));
+  c[4]='<b class="mono">'+esc((w.length>1?w[0][0]+w[1][0]:(w[0]||'S').slice(0,2)).toUpperCase())+'</b>';
+  c[9]=(b[9]||[]).map((_,i)=>'<em class="ix">'+String(i+1).padStart(2,'0')+'</em>'); return c; }
+Object.keys(LAYOUT).forEach(k=>{ const f=LAYOUT[k]; LAYOUT[k]=(b,name)=>f(proBiz(b,name),name); });
 const TPLS=DESIGNS.concat([
  {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
  {k:'L14',name:'Heritage',desc:'Indian motifs · arched photos',pal:14,fx:0},
@@ -144,7 +149,10 @@ const TPLS=DESIGNS.concat([
  {k:'L45',name:'Step Story',desc:'Numbered steps · a slow pour',pal:0,fx:1},
  {k:'L46',name:'Sky Flight',desc:'Sunset clouds · a plane flies by',pal:0,fx:1},
  {k:'L47',name:'Product Over Type',desc:'Photo rises out of giant red type',pal:0,fx:1},
- {k:'L48',name:'Property Explorer',desc:'Level picker · 360° tour buttons',pal:0,fx:1}
+ {k:'L48',name:'Property Explorer',desc:'Level picker · 360° tour buttons',pal:0,fx:1},
+ {k:'L49',name:'Menu Book',desc:'Open menu page · falling sprinkles',pal:0,fx:1},
+ {k:'L50',name:'Golden Hour',desc:'Italic serif name · sunset photo',pal:0,fx:1},
+ {k:'L51',name:'View Picker',desc:'Glass panel switches the view',pal:0,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
@@ -152,7 +160,7 @@ const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
 const FXT=['futuristic','animated'];
 /* every template belongs to exactly one style group */
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
- L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],L40:['futuristic'],L41:['futuristic'],L42:['futuristic'],L43:['futuristic'],L44:['futuristic'],L45:['futuristic'],L46:['futuristic'],L47:['futuristic'],L48:['futuristic'],
+ L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],L40:['futuristic'],L41:['futuristic'],L42:['futuristic'],L43:['futuristic'],L44:['futuristic'],L45:['futuristic'],L46:['futuristic'],L47:['futuristic'],L48:['futuristic'],L49:['futuristic'],L50:['futuristic'],L51:['futuristic'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
 const CATS=[['all','All'],['animated','Animated'],['futuristic','Interactive & Futuristic'],['static','Static & fast']];
 const CATN=Object.fromEntries(CATS);
@@ -212,7 +220,7 @@ function fitThumbs(){
 let group='All', query='';
 function drawBiz(){
  const list=B.filter(b=>(group==='All'||b[2]===group)&&(!query||(b[1]+' '+b[5]).toLowerCase().includes(query)));
- $('#bizgrid').innerHTML=list.map(b=>'<button type="button" class="biz'+(b===S.biz?' on':'')+'" data-id="'+b[0]+'" title="'+esc(b[1])+'" aria-pressed="'+(b===S.biz)+'"><img loading="lazy" decoding="async" src="'+thumbUrl(b)+'" alt=""><span>'+b[4]+' '+esc(b[1])+'</span></button>').join('')||'<div class="none">No match. Try another word.</div>';
+ $('#bizgrid').innerHTML=list.map(b=>'<button type="button" class="biz'+(b===S.biz?' on':'')+'" data-id="'+b[0]+'" title="'+esc(b[1])+'" aria-pressed="'+(b===S.biz)+'"><img loading="lazy" decoding="async" src="'+thumbUrl(b)+'" alt=""><span>'+esc(b[1])+'</span></button>').join('')||'<div class="none">No match. Try another word.</div>';
  $('#bizcount').textContent=B.length+' types';
 }
 function drawChips(){ $('#chips').innerHTML=['All',...GROUPS].map(g=>'<button type="button" class="chip'+(g===group?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join(''); }
@@ -246,7 +254,7 @@ function drawDesigns(){
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
   const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({futuristic:'<span class="fxb">INTERACTIVE</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small><span class="ttags">'+(TAGS[d.k]||[]).map(t=>'<i>'+esc(CATN[t])+'</i>').join('')+'</span></div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({futuristic:'<span class="fxb">INTERACTIVE</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small>'+esc(d.desc)+'</small></div></button>';
  }).join('');
  if(!PHONE.matches) watchMinis();
  const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
