@@ -282,7 +282,10 @@ function fillMini(m){
  const sh=document.getElementById('studioShell');
  if(PHONE.matches && sh && sh.dataset.m!=='tpl') return; /* phones: build template previews only on the Template step */
  const d=TPLS[+m.dataset.i], b=S.biz, p=PAL[S.palUser?S.pal:d.pal], fx=d.k in FX;
- m.innerHTML='<div class="S '+d.k+(fx?' FX':'')+'" style="'+tplStyle(p,d.k)+'">'+LAYOUT[d.k](b,S.name||b[5]).split(picUrl(b[3])).join(thumbUrl(b))+'</div>';
+ let html=LAYOUT[d.k](b,S.name||b[5]).split(picUrl(b[3])).join(thumbUrl(b));
+ if(PHONE.matches){ for(let n=0;n<=6;n++) html=html.split(picUrl('biz/'+b[0]+'-'+n)).join(thumbUrl(b)); }
+ m.innerHTML='<div class="S '+d.k+(fx?' FX':'')+'" style="'+tplStyle(p,d.k)+'">'+html+'</div>';
+ if(PHONE.matches) m.querySelectorAll('.S > section, .S > footer, .S > .ft, .S > .bp-tick, .S > .pf-tl, .S > .st-steps, .S > .cp-scenes, .S > .pl-feat').forEach(e=>e.remove());
  m.querySelectorAll('img').forEach(im=>{im.decoding='async';});
 }
 function watchMinis(){
@@ -311,9 +314,9 @@ function drawDesigns(){
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
   const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+(PHONE.matches?'<img class="tshot" loading="lazy" decoding="async" alt="" src="assets/tpl/t'+String(i).padStart(2,'0')+'.webp">':'<div class="mini" data-i="'+i+'"></div>')+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({futuristic:'<span class="fxb">INTERACTIVE</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small class="sig">&#10022; '+esc(d.sig||d.desc)+'</small>'+(d.why?'<p class="why">'+esc(d.why)+'</p>':'')+(d.for?'<small class="for">Best for: '+esc(d.for)+'</small>':'')+'</div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+'<div class="mini" data-i="'+i+'"></div>'+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({futuristic:'<span class="fxb">INTERACTIVE</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small class="sig">&#10022; '+esc(d.sig||d.desc)+'</small>'+(d.why?'<p class="why">'+esc(d.why)+'</p>':'')+(d.for?'<small class="for">Best for: '+esc(d.for)+'</small>':'')+'</div></button>';
  }).join('');
- if(!PHONE.matches) watchMinis();
+ watchMinis();
  const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
  fitThumbs();
 }
@@ -347,7 +350,7 @@ function setTab(m){
  document.querySelectorAll('.s3tabs button').forEach(x=>{ const k=ORDER.indexOf(x.dataset.m); x.classList.toggle('done',k>=0&&k<at); });
  document.querySelectorAll('.s3tabs button').forEach(x=>{x.classList.toggle('on',x.dataset.m===m);x.setAttribute('aria-selected',String(x.dataset.m===m));});
  const nx=$('#s3next'); if(ORDER.includes(m)) nx.textContent=NEXT[m];
- if(m==='tpl'){ requestAnimationFrame(()=>{fitThumbs();const on=$('#designs .dz.on');if(on)on.scrollIntoView({block:'nearest'});}); }
+ if(m==='tpl'){ requestAnimationFrame(()=>{fitThumbs(); if(PHONE.matches) watchMinis();const on=$('#designs .dz.on');if(on)on.scrollIntoView({block:'nearest'});}); }
  if(m==='preview'){ requestAnimationFrame(()=>{fitStage();render(false);}); }
  const pane=document.querySelector('.s3pane[data-pane="'+m+'"]'); if(pane) pane.scrollTop=0;
 }
