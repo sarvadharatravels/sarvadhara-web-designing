@@ -423,5 +423,23 @@ function L51(b,name){ const o=b[8], g=b[3];
  +'<section class="sec"><div class="wrap"><div class="kick">Every angle</div><h2 style="margin:8px 0 24px">See it your way</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51};
+/* ===== L52 Sky Tower: an interactive 3D tower that turns slowly; every floor is a service. Tap a floor (on the tower or in the list) to lift it out and see it ===== */
+function L52(b,name){ const o=b[8], g=b[3], n=o.slice(0,6), id='tw'+Math.floor(Math.random()*1e9);
+ const ins=n.map((x,i)=>'<input class="tw-in" type="radio" name="'+id+'" id="'+id+'-'+i+'"'+(i===0?' checked':'')+'>').join('');
+ const face=c=>'<span class="tw-fc '+c+'"></span>';
+ const floors=n.map((x,i)=>'<label class="tw-f" for="'+id+'-'+i+'" style="--i:'+i+'" aria-label="'+esc(x)+'">'+face('fr')+face('bk')+face('rt')+face('lf')+'<span class="tw-tp"></span></label>').join('');
+ const stars=Array.from({length:26},(_,i)=>'<i style="left:'+((i*53)%100)+'%;top:'+((i*31)%60)+'%;--d:'+(i%7)+'s"></i>').join('');
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero tw">'+ins+'<div class="tw-sky">'+stars+'</div>'
+ +'<div class="tw-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>Welcome to '+esc(name)+'. Every floor of our tower is something we do. Tap a floor to step inside.</p>'
+ +'<div class="tw-pk"><small>Explore the floors</small>'+n.map((x,i)=>'<label for="'+id+'-'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(x)+'</span><i>&rarr;</i></label>').join('')+'</div>'
+ +'<div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Chat on WhatsApp</span></div></div>'
+ +'<div class="tw-stage"><div class="tw-glow"></div><div class="tw-fit"><div class="tw-tw">'+floors
+ +'<div class="tw-crown">'+face('fr')+face('bk')+face('rt')+face('lf')+'<span class="tw-tp"></span><i class="tw-spire"></i></div><div class="tw-base"></div></div></div>'
+ +'<div class="tw-info">'+n.map((x,i)=>'<div class="tw-ic"><div class="tw-ph">'+fill(img(svcPic(b,i)))+'</div><div><small>FLOOR '+String(i+1).padStart(2,'0')+'</small><b>'+esc(x)+'</b><p>'+esc(x)+' at '+esc(name)+'.</p></div></div>').join('')+'</div>'
+ +'<span class="tw-hint">&#9757; Tap a floor</span></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Floor by floor</div><h2 style="margin:8px 0 24px">Everything under one roof</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52};
 };

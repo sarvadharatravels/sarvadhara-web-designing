@@ -150,7 +150,8 @@ const META={
  L37:{pal:6,sig:'Sky turns from day to sunset',best:[G_STAY],for:'Beach resorts, homestays, farm stays',why:'Captures the golden-hour feeling guests travel for.'},
  L42:{pal:8,sig:'Giant word behind a spinning showcase',best:[G_SHOP,G_FOOD],for:'Sports, cakes, cosmetics, one star product',why:'Spins your star product into the spotlight.'},
  L50:{pal:1,sig:'Big italic name over a sunset photo',best:[G_BUILD,G_STAY],for:'Luxury apartments, villas, resorts',why:'A luxury property-brochure feel built around one big name.'},
- L51:{pal:2,sig:'Choose-your-view glass panel',best:[G_BUILD,G_STAY],for:'Towers, resorts, farm stays',why:'Visitors switch between views of your place in one tap.'}
+ L51:{pal:2,sig:'Choose-your-view glass panel',best:[G_BUILD,G_STAY],for:'Towers, resorts, farm stays',why:'Visitors switch between views of your place in one tap.'},
+ L52:{pal:4,sig:'Interactive 3D tower, tap a floor',best:[G_BUILD,G_SVC,G_STAY],for:'Builders, apartments, hotels, malls, IT parks',why:'Visitors turn your services into floors of a 3D tower and tap one to step inside.'}
 };
 const ALL_TPLS=DESIGNS.concat([
  {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
@@ -199,7 +200,8 @@ const ALL_TPLS=DESIGNS.concat([
  {k:'L48',name:'Property Explorer',desc:'Level picker · 360° tour buttons',pal:0,fx:1},
  {k:'L49',name:'Menu Book',desc:'Open menu page · falling sprinkles',pal:0,fx:1},
  {k:'L50',name:'Golden Hour',desc:'Italic serif name · sunset photo',pal:0,fx:1},
- {k:'L51',name:'View Picker',desc:'Glass panel switches the view',pal:0,fx:1}
+ {k:'L51',name:'View Picker',desc:'Glass panel switches the view',pal:0,fx:1},
+ {k:'L52',name:'Sky Tower',desc:'Interactive 3D tower · tap a floor',pal:0,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
@@ -207,7 +209,7 @@ const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
 const FXT=['futuristic','animated'];
 /* every template belongs to exactly one style group */
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
- L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],L40:['futuristic'],L41:['futuristic'],L42:['futuristic'],L43:['futuristic'],L44:['futuristic'],L45:['futuristic'],L46:['futuristic'],L47:['futuristic'],L48:['futuristic'],L49:['futuristic'],L50:['futuristic'],L51:['futuristic'],
+ L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],L40:['futuristic'],L41:['futuristic'],L42:['futuristic'],L43:['futuristic'],L44:['futuristic'],L45:['futuristic'],L46:['futuristic'],L47:['futuristic'],L48:['futuristic'],L49:['futuristic'],L50:['futuristic'],L51:['futuristic'],L52:['futuristic'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
 const ORDER_KEYS=Object.keys(META).sort((x,y)=>{const g=k=>({static:0,animated:1,futuristic:2})[(TAGS[k]||['futuristic'])[0]]; return g(x)-g(y)||(+x.slice(1))-(+y.slice(1));});
 const TPLS=ORDER_KEYS.map(k=>ALL_TPLS.find(d=>d.k===k)).filter(Boolean).map(d=>Object.assign(d,{pal:META[d.k].pal,sig:META[d.k].sig,best:META[d.k].best,for:META[d.k].for,why:META[d.k].why}));
