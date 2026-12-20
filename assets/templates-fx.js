@@ -441,5 +441,19 @@ function L52(b,name){ const o=b[8], g=b[3], n=o.slice(0,6), id='tw'+Math.floor(M
  +'<section class="sec"><div class="wrap"><div class="kick">Floor by floor</div><h2 style="margin:8px 0 24px">Everything under one roof</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52};
+/* ===== L53 Scroll Story: full-screen scenes that change as you scroll (scroll-driven CSS; plays on its own where the browser has no scroll timelines) ===== */
+function L53(b,name){ const o=b[8], g=b[3];
+ const lines=['Made with care, from start to finish.','Done right, every single time.','Honest prices, no surprises.','Close to home, open every week.'];
+ const sc=[{p:g,k:esc(b[1]),h:T(b),t:'Welcome to '+esc(name)+'. Scroll to see our story.',top:1}].concat([0,1,2,3].map(i=>({p:svcPic(b,i),k:String(i+1).padStart(2,'0')+' · '+esc(name),h:esc(o[i])+'.',t:lines[i]})));
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="ss"><div class="ss-stage">'
+ +sc.map((x,i)=>'<div class="ss-sc" style="--i:'+i+'">'+fill(img(x.p))+'</div>').join('')+'<div class="ss-shade"></div>'
+ +sc.map((x,i)=>'<div class="ss-tx" style="--i:'+i+'"><small>'+x.k+'</small>'+(x.top?'<h1>'+x.h+'</h1>':'<h2>'+x.h+'</h2>')+'<p>'+x.t+'</p>'+(i===4?'<span class="btn">'+esc(b[7])+'</span>':'')+'</div>').join('')
+ +'<span class="ss-pill">'+esc(b[7])+'</span><span class="ss-hint">Scroll &darr;</span>'
+ +'<div class="ss-dots">'+sc.map((x,i)=>'<i style="--i:'+i+'"></i>').join('')+'</div><div class="ss-bar"><i></i></div>'
+ +'</div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">The full story</div><h2 style="margin:8px 0 24px">Everything we do</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53};
 };

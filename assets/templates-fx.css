@@ -1059,8 +1059,82 @@
 .S.m.L52 .cta{margin:16px 0 6px}
 /* gentle and static modes */
 .S.mo-static.L52 .tw-f{transition:none}
+/* --- L53 Scroll Story --- */
+.S.L53{--bg:#070806}
+.S.L53 .ss{position:relative;margin-top:-78px;view-timeline-name:--ss;view-timeline-axis:block}
+.S.L53 .ss-stage{position:sticky;top:0;height:680px;overflow:hidden;background:#050605}
+.S.L53 .ss-sc{position:absolute;inset:0;opacity:0}.S.L53 .ss-sc[style*="--i:0"]{opacity:1}
+.S.L53 .ss-sc img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.S.L53 .ss-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,4,.78),rgba(4,6,4,.25) 55%,transparent),linear-gradient(0deg,rgba(4,6,4,.6),transparent 45%)}
+.S.L53 .ss-tx{position:absolute;left:56px;bottom:90px;max-width:560px;opacity:0;color:#fff}.S.L53 .ss-tx[style*="--i:0"]{opacity:1}
+.S.L53 .ss-tx small{font:600 11px Grotesk,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--pri2)}
+.S.L53 .ss-tx h1,.S.L53 .ss-tx h2{font:400 72px/1.02 Playfair,'Playfair Display',Georgia,serif;margin:12px 0 10px;letter-spacing:-.01em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.S.L53 .ss-tx h1{font-size:62px}
+.S.L53 .ss-tx p{margin:0;color:#e3e8dc;font-size:16px;max-width:440px}
+.S.L53 .ss-tx .btn{margin-top:20px}
+.S.L53 .ss-pill{position:absolute;right:28px;top:96px;padding:8px 16px;border-radius:999px;background:var(--pri2);color:#0b1008;font:700 12px Grotesk,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.S.L53 .ss-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:500 11px Grotesk,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#dfe6d6;opacity:.85}
+.S.L53 .ss-dots{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.S.L53 .ss-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.S.L53 .ss-dots i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--pri2);opacity:0}.S.L53 .ss-dots i[style*="--i:0"]::after{opacity:1}
+.S.L53 .ss-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.S.L53 .ss-bar i{display:block;height:100%;background:var(--pri2);transform-origin:0 0;transform:scaleX(.2)}
+/* scroll-driven: the story section is tall, the stage stays pinned and the scenes change as you scroll */
+@supports (animation-timeline: view()){
+ .S:not(.mo-static).L53 .ss{height:3000px}
+ .S:not(.mo-static).L53 .ss-sc[style*="--i:0"]{animation:sssc0 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-sc[style*="--i:1"]{animation:sssc1 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-sc[style*="--i:2"]{animation:sssc2 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-sc[style*="--i:3"]{animation:sssc3 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-sc[style*="--i:4"]{animation:sssc4 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-tx[style*="--i:0"]{animation:sstx0 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-tx[style*="--i:1"]{animation:sstx1 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-tx[style*="--i:2"]{animation:sstx2 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-tx[style*="--i:3"]{animation:sstx3 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-tx[style*="--i:4"]{animation:sstx4 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-dots i[style*="--i:0"]::after{animation:sssc0 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-dots i[style*="--i:1"]::after{animation:sssc1 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-dots i[style*="--i:2"]::after{animation:sssc2 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-dots i[style*="--i:3"]::after{animation:sssc3 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-dots i[style*="--i:4"]::after{animation:sssc4 linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-sc img{animation:sszoom linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-bar i{animation:ssbar linear both;animation-timeline:--ss;animation-range:contain 0% contain 100%}
+ .S:not(.mo-static).L53 .ss-hint{animation:sshint linear both;animation-timeline:--ss;animation-range:contain 0% contain 8%}
+}
+/* no scroll timelines (older iPhones): the scenes play on their own */
+@supports not (animation-timeline: view()){
+ .S:not(.mo-static).L53 :is(.ss-sc,.ss-tx)[style*="--i:0"],.S:not(.mo-static).L53 .ss-dots i[style*="--i:0"]::after{animation:sscyc 20s infinite;animation-delay:-1s}
+ .S:not(.mo-static).L53 :is(.ss-sc,.ss-tx)[style*="--i:1"],.S:not(.mo-static).L53 .ss-dots i[style*="--i:1"]::after{animation:sscyc 20s infinite;animation-delay:3s}
+ .S:not(.mo-static).L53 :is(.ss-sc,.ss-tx)[style*="--i:2"],.S:not(.mo-static).L53 .ss-dots i[style*="--i:2"]::after{animation:sscyc 20s infinite;animation-delay:7s}
+ .S:not(.mo-static).L53 :is(.ss-sc,.ss-tx)[style*="--i:3"],.S:not(.mo-static).L53 .ss-dots i[style*="--i:3"]::after{animation:sscyc 20s infinite;animation-delay:11s}
+ .S:not(.mo-static).L53 :is(.ss-sc,.ss-tx)[style*="--i:4"],.S:not(.mo-static).L53 .ss-dots i[style*="--i:4"]::after{animation:sscyc 20s infinite;animation-delay:15s}
+ .S:not(.mo-static).L53 .ss-sc img{animation:sszoom 20s ease-in-out infinite alternate}
+ .S:not(.mo-static).L53 .ss-bar i{animation:ssbar 20s linear infinite}
+ .S.L53 .ss-hint{display:none}
+}
+@keyframes sscyc{0%{opacity:0}5%,20%{opacity:1}25%,100%{opacity:0}}
+@keyframes sszoom{from{transform:scale(1.16)}to{transform:scale(1.02)}}
+@keyframes ssbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sshint{to{opacity:0}}
+@keyframes sssc0{0%{opacity:1}18.0%{opacity:1}22.0%,100%{opacity:0}}
+@keyframes sssc1{0%,18.0%{opacity:0}22.0%{opacity:1}38.0%{opacity:1}42.0%,100%{opacity:0}}
+@keyframes sssc2{0%,38.0%{opacity:0}42.0%{opacity:1}58.0%{opacity:1}62.0%,100%{opacity:0}}
+@keyframes sssc3{0%,58.0%{opacity:0}62.0%{opacity:1}78.0%{opacity:1}82.0%,100%{opacity:0}}
+@keyframes sssc4{0%,78.0%{opacity:0}82.0%{opacity:1}100%{opacity:1}}
+@keyframes sstx0{0%{opacity:1;transform:none}18.0%{opacity:1;transform:none}22.0%,100%{opacity:0;transform:translateY(24px)}}
+@keyframes sstx1{0%,18.0%{opacity:0;transform:translateY(24px)}22.0%{opacity:1;transform:none}38.0%{opacity:1;transform:none}42.0%,100%{opacity:0;transform:translateY(24px)}}
+@keyframes sstx2{0%,38.0%{opacity:0;transform:translateY(24px)}42.0%{opacity:1;transform:none}58.0%{opacity:1;transform:none}62.0%,100%{opacity:0;transform:translateY(24px)}}
+@keyframes sstx3{0%,58.0%{opacity:0;transform:translateY(24px)}62.0%{opacity:1;transform:none}78.0%{opacity:1;transform:none}82.0%,100%{opacity:0;transform:translateY(24px)}}
+@keyframes sstx4{0%,78.0%{opacity:0;transform:translateY(24px)}82.0%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+.S.m.L53 .ss{margin-top:-70px}
+.S.m.L53 .ss-stage{height:640px}
+.S.m.L53 .ss-tx{left:20px;right:20px;bottom:70px}
+.S.m.L53 .ss-tx h1{font-size:40px}.S.m.L53 .ss-tx h2{font-size:46px}.S.m.L53 .ss-tx p{font-size:14.5px}
+.S.m.L53 .ss-pill{right:14px;top:84px;font-size:11px;padding:7px 12px}
+.S.m.L53 .ss-dots{right:12px}
+.S.m.L53 .ss-shade{background:linear-gradient(0deg,rgba(4,6,4,.85),rgba(4,6,4,.25) 60%,rgba(4,6,4,.35))}
 /* thumbnails: the card-label rule (.dz .th b) must not move bold text inside these templates */
-.S.FX:is(.L24,.L25,.L26,.L27,.L28,.L29,.L30,.L31,.L32,.L33,.L34,.L35,.L36,.L37,.L38,.L39,.L40,.L41,.L42,.L43,.L44,.L45,.L46,.L47,.L48,.L49,.L50,.L51,.L52) b{position:static;text-shadow:none}
+.S.FX:is(.L24,.L25,.L26,.L27,.L28,.L29,.L30,.L31,.L32,.L33,.L34,.L35,.L36,.L37,.L38,.L39,.L40,.L41,.L42,.L43,.L44,.L45,.L46,.L47,.L48,.L49,.L50,.L51,.L52,.L53) b{position:static;text-shadow:none}
 .S.FX:is(.L33,.L36,.L45,.L47) b{color:inherit}
 .S.FX.L28 .hud-dial b{position:relative}
 
