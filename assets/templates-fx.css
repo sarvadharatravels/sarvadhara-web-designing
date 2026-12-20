@@ -1450,6 +1450,7 @@
 .S.L61 .nb-cta h2{font:700 52px/1 Poppins,sans-serif;text-transform:uppercase;letter-spacing:-.03em;margin:0 0 12px;color:#fff}
 .S.L61 .nb-cta p{margin:0 0 22px;font-size:18px}
 .S.L61 .nb-cta .btn{background:#fff;color:#111}
+.S.mo-lively.L61 .btn{animation:none}
 .S.m.L61 .nb-nav{padding:14px 16px}.S.m.L61 .nb-nav span{display:none}.S.m.L61 .nb-nav b{font-size:17px}
 .S.m.L61 .hero.nb{grid-template-columns:1fr;padding:36px 16px 56px;gap:36px}
 .S.m.L61 .nb-txt h1{font-size:44px}
