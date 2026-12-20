@@ -542,5 +542,16 @@ function L61(b,name){ const o=b[8], g=b[3];
  +'<section class="nb-cta"><div class="wrap"><h2>Talk to us today</h2><p>'+esc(name)+' · Chennai, Tamil Nadu · Call or WhatsApp</p><span class="btn">'+esc(b[7])+'</span></div></section>'
  +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61};
+/* ===== L62 Living Window: the photo, a giant word and a window frame sit at different depths and shift with the mouse or phone tilt, like looking into a real room ===== */
+function L62(b,name){ const o=b[8], g=b[3];
+ const word=String(b[1]).split(/[\s&,]+/)[0].toUpperCase().slice(0,10);
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero lw" data-lw><div class="lw-back">'+fill(img(g))+'</div><div class="lw-word" aria-hidden="true">'+esc(word)+'</div><div class="lw-shade"></div>'
+ +'<div class="lw-dust" aria-hidden="true">'+Array.from({length:14},(_,i)=>'<i style="--i:'+i+'"></i>').join('')+'</div><div class="lw-frame" aria-hidden="true"><i></i></div>'
+ +'<div class="lw-txt"><div class="kick">'+esc(b[1])+' · '+esc(name)+'</div><h1>'+T(b)+'</h1><p>'+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more. Move around and step inside.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Take the tour</span></div></div>'
+ +'<div class="lw-hint" aria-hidden="true">Move to look around</div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Inside</div><h2 style="margin:8px 0 24px">Every corner, up close</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62};
 };

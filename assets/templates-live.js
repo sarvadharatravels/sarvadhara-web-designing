@@ -1,4 +1,4 @@
-/* Live effects for templates that need a little script (Fluid Light L54 and Text Scramble L56).
+/* Live effects for templates that need a little script (Fluid Light L54, Text Scramble L56 and Living Window L62).
    Templates are drawn as HTML strings many times (thumbnails, laptop, phone), so everything here works
    by watching the page instead of being called by the template code. */
 (function(){
@@ -92,6 +92,39 @@
    puff(h, x, y, 34 * Math.cos(t * 0.7 + i), 22 * Math.cos(t * 1.1 + i * 2));
   }
  }, 140);
+
+ /* ---------- L62 Living Window: layers shift with the mouse, phone tilt, or a slow drift ---------- */
+ var lwMove = 0;
+ function lwSet(h, x, y){ h.style.setProperty('--mx', Math.max(-1, Math.min(1, x)).toFixed(3)); h.style.setProperty('--my', Math.max(-1, Math.min(1, y)).toFixed(3)); }
+ document.addEventListener('pointermove', function(e){
+  var h = e.target.closest && e.target.closest('.S.L62 .hero.lw');
+  if (!h || isStatic(h) || h.closest('.mini')) return;
+  var r = h.getBoundingClientRect(); if (!r.width) return;
+  lwMove = performance.now();
+  var k = rootOf(h).classList.contains('mo-subtle') ? 0.5 : 1;
+  lwSet(h, ((e.clientX - r.left) / r.width * 2 - 1) * k, ((e.clientY - r.top) / r.height * 2 - 1) * k);
+ }, { passive: true });
+ window.addEventListener('deviceorientation', function(e){
+  if (e.gamma == null) return;
+  lwMove = performance.now();
+  document.querySelectorAll('.S.L62 .hero.lw').forEach(function(h){
+   if (isStatic(h) || h.closest('.mini')) return;
+   var k = rootOf(h).classList.contains('mo-subtle') ? 0.5 : 1;
+   lwSet(h, (e.gamma / 25) * k, ((e.beta - 45) / 25) * k);
+  });
+ }, { passive: true });
+ var lwT0 = performance.now();
+ setInterval(function(){
+  if (document.hidden || performance.now() - lwMove < 3000) return;
+  var t = (performance.now() - lwT0) / 1000, shown = 0;
+  document.querySelectorAll('.S.L62 .hero.lw').forEach(function(h, i){
+   if (shown > 2 || isStatic(h) || h.closest('.mini')) return;
+   var r = h.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+   shown++;
+   var k = rootOf(h).classList.contains('mo-subtle') ? 0.45 : 0.8;
+   lwSet(h, Math.sin(t * 0.45 + i) * k, Math.sin(t * 0.33 + i * 2) * 0.6 * k);
+  });
+ }, 120);
 
  /* watch for templates being drawn */
  function scan(){ document.querySelectorAll('.S.L56 [data-scr]').forEach(function(el, i){ if (!el._scrSeen){ el._scrSeen = 1; scramble(el, 120 + (i % 8) * 70); } }); }

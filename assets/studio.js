@@ -160,7 +160,8 @@ const META={
  L58:{pal:30,sig:'Round photo plate, printed-menu list',best:[G_FOOD,G_SHOP],for:'Restaurants, mess, sweets, caterers, tiffin centres',why:'Warm and homely, it serves your food on a plate and lists the menu like a real menu card.'},
  L59:{pal:7,sig:'Booking card right in the first screen',best:[G_HEALTH,G_SVC],for:'Clinics, dentists, labs, physiotherapy, consultants',why:'Calm and trustworthy, and visitors can ask for an appointment without scrolling.'},
  L60:{pal:17,sig:'Giant serif headline, arch photos',best:[G_BEAUTY,G_SHOP],for:'Boutiques, sarees, bridal, jewellery, salons',why:'Reads like a fashion magazine, so your collection looks premium.'},
- L61:{pal:29,sig:'Graph paper, bold capitals, highlighter',best:[G_EDU,G_SVC],for:'Coaching centres, tuition, driving schools, training',why:'Loud, clear and energetic, it tells students exactly where to start.'}
+ L61:{pal:29,sig:'Graph paper, bold capitals, highlighter',best:[G_EDU,G_SVC],for:'Coaching centres, tuition, driving schools, training',why:'Loud, clear and energetic, it tells students exactly where to start.'},
+ L62:{pal:24,sig:'Look into the room: layers move as you move',best:[G_STAY,G_BUILD,G_BEAUTY],for:'Hotels, resorts, banquet halls, real estate, spas',why:'The photo feels three-dimensional, as if visitors are already standing inside.'}
 };
 const ALL_TPLS=DESIGNS.concat([
  {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
@@ -219,7 +220,8 @@ const ALL_TPLS=DESIGNS.concat([
  {k:'L58',name:'Spice Plate',desc:'Round photo plate · menu-card list',pal:0,fx:1},
  {k:'L59',name:'Care Desk',desc:'Booking card in the first screen',pal:0,fx:1},
  {k:'L60',name:'Arch Studio',desc:'Giant serif headline · arch photos',pal:0,fx:1},
- {k:'L61',name:'Notebook Bold',desc:'Graph paper · bold capitals · highlighter',pal:0,fx:1}
+ {k:'L61',name:'Notebook Bold',desc:'Graph paper · bold capitals · highlighter',pal:0,fx:1},
+ {k:'L62',name:'Living Window',desc:'Layers move with you · window into the room',pal:0,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1,L59:1,L60:1};
@@ -227,12 +229,13 @@ const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1,L59:1,L60:
 const FXT=['futuristic','animated'];
 /* every template belongs to exactly one style group */
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
- L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],L40:['futuristic'],L41:['futuristic'],L42:['futuristic'],L43:['futuristic'],L44:['futuristic'],L45:['futuristic'],L46:['futuristic'],L47:['futuristic'],L48:['futuristic'],L49:['futuristic'],L50:['futuristic'],L51:['futuristic'],L52:['futuristic'],L53:['futuristic'],L54:['futuristic'],L55:['futuristic'],L56:['futuristic'],L57:['futuristic'],L58:['futuristic'],L59:['futuristic'],L60:['futuristic'],L61:['futuristic'],
+ L20:['futuristic'],L21:['premium'],L22:['futuristic'],L23:['premium'],L24:['premium'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['premium'],L31:['futuristic'],L32:['premium'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],L40:['futuristic'],L41:['futuristic'],L42:['futuristic'],L43:['premium'],L44:['futuristic'],L45:['futuristic'],L46:['futuristic'],L47:['futuristic'],L48:['futuristic'],L49:['futuristic'],L50:['futuristic'],L51:['futuristic'],L52:['premium'],L53:['premium'],L54:['premium'],L55:['premium'],L56:['futuristic'],L57:['futuristic'],L58:['futuristic'],L59:['futuristic'],L60:['futuristic'],L61:['futuristic'],
+ L62:['premium'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
-const ORDER_KEYS=Object.keys(META).sort((x,y)=>{const g=k=>({static:0,animated:1,futuristic:2})[(TAGS[k]||['futuristic'])[0]]; return g(x)-g(y)||(+x.slice(1))-(+y.slice(1));});
+const ORDER_KEYS=Object.keys(META).sort((x,y)=>{const g=k=>({static:0,animated:1,futuristic:2,premium:3})[(TAGS[k]||['futuristic'])[0]]; return g(x)-g(y)||(+x.slice(1))-(+y.slice(1));});
 const TPLS=ORDER_KEYS.map(k=>ALL_TPLS.find(d=>d.k===k)).filter(Boolean).map(d=>Object.assign(d,{pal:META[d.k].pal,sig:META[d.k].sig,best:META[d.k].best,for:META[d.k].for,why:META[d.k].why}));
 
-const CATS=[['all','All'],['animated','Animated'],['futuristic','Interactive & Futuristic'],['static','Static & fast']];
+const CATS=[['all','All'],['premium','Premium'],['animated','Animated'],['futuristic','Interactive & Futuristic'],['static','Static & fast']];
 const CATN=Object.fromEntries(CATS);
 const MOTION={static:'Static',subtle:'Subtle',lively:'Lively'};
 const motionOf=k=>S.motion||((TAGS[k]||[])[0]==='static'?'static':'lively');
@@ -334,7 +337,7 @@ function drawDesigns(){
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
   const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
   const fx=d.k in FX;
-  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+'<div class="mini" data-i="'+i+'"></div>'+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({futuristic:'<span class="fxb">INTERACTIVE</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small class="sig">&#10022; '+esc(d.sig||d.desc)+'</small>'+(d.why?'<p class="why">'+esc(d.why)+'</p>':'')+(d.for?'<small class="for">Best for: '+esc(d.for)+'</small>':'')+'</div></button>';
+  return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+'<div class="mini" data-i="'+i+'"></div>'+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({premium:'<span class="fxb prem">&#9733; PREMIUM</span>',futuristic:'<span class="fxb">INTERACTIVE</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small class="sig">&#10022; '+esc(d.sig||d.desc)+'</small>'+(d.why?'<p class="why">'+esc(d.why)+'</p>':'')+(d.for?'<small class="for">Best for: '+esc(d.for)+'</small>':'')+'</div></button>';
  }).join('');
  watchMinis();
  const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
