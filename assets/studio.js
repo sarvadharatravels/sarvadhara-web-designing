@@ -156,7 +156,11 @@ const META={
  L54:{pal:13,sig:'Glowing mist follows the cursor',best:[G_STAY,G_BEAUTY],for:'Resorts, hill stays, spas, camping',why:'A calm, magical first look that reacts to every move of the visitor.'},
  L55:{pal:0,sig:'Photo wall turns as you scroll',best:[G_BUILD,G_SHOP,G_STAY],for:'Architects, interior designers, showrooms, photographers',why:'Shows a whole portfolio in one smooth, scroll-driven spin.'},
  L56:{pal:4,sig:'Letters shuffle, then settle',best:[G_SVC,G_EDU],for:'Agencies, software, gaming, coaching',why:'A sharp digital entrance that makes your words feel alive.'},
- L57:{pal:10,sig:'Photos open up as you scroll',best:[G_BUILD,G_SVC],for:'Builders, architects, interior designers, real estate',why:'Each photo is revealed like a curtain lifting, clean and premium.'}
+ L57:{pal:10,sig:'Photos open up as you scroll',best:[G_BUILD,G_SVC],for:'Builders, architects, interior designers, real estate',why:'Each photo is revealed like a curtain lifting, clean and premium.'},
+ L58:{pal:14,sig:'Round photo plate, printed-menu list',best:[G_FOOD,G_SHOP],for:'Restaurants, mess, sweets, caterers, tiffin centres',why:'Warm and homely, it serves your food on a plate and lists the menu like a real menu card.'},
+ L59:{pal:7,sig:'Booking card right in the first screen',best:[G_HEALTH,G_SVC],for:'Clinics, dentists, labs, physiotherapy, consultants',why:'Calm and trustworthy, and visitors can ask for an appointment without scrolling.'},
+ L60:{pal:8,sig:'Giant serif headline, arch photos',best:[G_BEAUTY,G_SHOP],for:'Boutiques, sarees, bridal, jewellery, salons',why:'Reads like a fashion magazine, so your collection looks premium.'},
+ L61:{pal:6,sig:'Graph paper, bold capitals, highlighter',best:[G_EDU,G_SVC],for:'Coaching centres, tuition, driving schools, training',why:'Loud, clear and energetic, it tells students exactly where to start.'}
 };
 const ALL_TPLS=DESIGNS.concat([
  {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
@@ -211,15 +215,19 @@ const ALL_TPLS=DESIGNS.concat([
  {k:'L54',name:'Fluid Light',desc:'Glowing mist follows the cursor',pal:0,fx:1},
  {k:'L55',name:'Scroll Carousel',desc:'A curved photo wall turns as you scroll',pal:0,fx:1},
  {k:'L56',name:'Text Scramble',desc:'Headline letters shuffle, then settle',pal:0,fx:1},
- {k:'L57',name:'Mask Reveal',desc:'Photos open up as you scroll',pal:0,fx:1}
+ {k:'L57',name:'Mask Reveal',desc:'Photos open up as you scroll',pal:0,fx:1},
+ {k:'L58',name:'Spice Plate',desc:'Round photo plate · menu-card list',pal:0,fx:1},
+ {k:'L59',name:'Care Desk',desc:'Booking card in the first screen',pal:0,fx:1},
+ {k:'L60',name:'Arch Studio',desc:'Giant serif headline · arch photos',pal:0,fx:1},
+ {k:'L61',name:'Notebook Bold',desc:'Graph paper · bold capitals · highlighter',pal:0,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
-const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};
+const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1,L59:1,L60:1};
 /* style tags: what each template is good for */
 const FXT=['futuristic','animated'];
 /* every template belongs to exactly one style group */
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
- L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],L40:['futuristic'],L41:['futuristic'],L42:['futuristic'],L43:['futuristic'],L44:['futuristic'],L45:['futuristic'],L46:['futuristic'],L47:['futuristic'],L48:['futuristic'],L49:['futuristic'],L50:['futuristic'],L51:['futuristic'],L52:['futuristic'],L53:['futuristic'],
+ L20:['futuristic'],L21:['futuristic'],L22:['futuristic'],L23:['futuristic'],L24:['futuristic'],L25:['futuristic'],L26:['futuristic'],L27:['futuristic'],L28:['futuristic'],L29:['futuristic'],L30:['futuristic'],L31:['futuristic'],L32:['futuristic'],L33:['futuristic'],L34:['futuristic'],L35:['futuristic'],L36:['futuristic'],L37:['futuristic'],L38:['futuristic'],L39:['futuristic'],L40:['futuristic'],L41:['futuristic'],L42:['futuristic'],L43:['futuristic'],L44:['futuristic'],L45:['futuristic'],L46:['futuristic'],L47:['futuristic'],L48:['futuristic'],L49:['futuristic'],L50:['futuristic'],L51:['futuristic'],L52:['futuristic'],L53:['futuristic'],L58:['futuristic'],L59:['futuristic'],L60:['futuristic'],L61:['futuristic'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
 const ORDER_KEYS=Object.keys(META).sort((x,y)=>{const g=k=>({static:0,animated:1,futuristic:2})[(TAGS[k]||['futuristic'])[0]]; return g(x)-g(y)||(+x.slice(1))-(+y.slice(1));});
 const TPLS=ORDER_KEYS.map(k=>ALL_TPLS.find(d=>d.k===k)).filter(Boolean).map(d=>Object.assign(d,{pal:META[d.k].pal,sig:META[d.k].sig,best:META[d.k].best,for:META[d.k].for,why:META[d.k].why}));
