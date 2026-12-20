@@ -503,18 +503,18 @@ function L58(b,name){ const o=b[8], g=b[3], food=/food|restaurant|cafe|bakery|sw
  const w=T(b).split(' '), cut=Math.max(1,Math.ceil(w.length*0.55));
  return '<div class="sp-nav"><b>'+esc(name)+'</b><span>'+(food?'Menu':isShop(b)?'Products':'Services')+'</span><span>About</span><span>Visit</span><i class="btn">'+esc(b[7])+'</i></div>'
  +'<div class="hero sp"><div class="sp-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+w.slice(0,cut).join(' ')+' <em>'+w.slice(cut).join(' ')+'</em></h1>'
- +'<p>'+esc(o[0])+', '+esc(o[1])+' and '+esc(o[2])+', made fresh every day at '+esc(name)+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">See '+(food?'the menu':isShop(b)?'products':'services')+'</span></div></div>'
+ +'<p>'+esc(o[0])+', '+esc(o[1])+' and '+esc(o[2])+(food?', made fresh every day at ':', with friendly service at ')+esc(name)+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">See '+(food?'the menu':isShop(b)?'products':'services')+'</span></div></div>'
  +'<div class="sp-plate"><div class="sp-main">'+fill(img(g))+'</div>'+[0,1,2].map(i=>'<div class="sp-bowl b'+i+'">'+fill(img(svcPic(b,i)))+'</div>').join('')+'</div></div>'
- +'<section class="sp-menu"><div class="wrap"><div class="kick">Today at '+esc(name)+'</div><h2>'+(food?'On the menu':isShop(b)?'What we sell':'What we do')+'</h2>'
+ +'<section class="sp-menu"><div class="wrap"><div class="kick">'+(food?'Today at ':'At ')+esc(name)+'</div><h2>'+(food?'On the menu':isShop(b)?'What we sell':'What we do')+'</h2>'
  +'<div class="sp-list">'+o.map((x,i)=>'<div class="sp-li"><span class="sp-th">'+fill(img(svcPic(b,i)))+'</span><b>'+esc(x)+'</b><i></i><small>Ask us</small></div>').join('')+'</div></div></section>'
- +'<section class="sp-visit"><div class="wrap sp-vrow"><div><small>Find us</small><b>Chennai, Tamil Nadu</b></div><div><small>Open</small><b>Mon – Sat</b></div><div><small>Order</small><b>Call or WhatsApp</b></div></div></section>'
+ +'<section class="sp-visit"><div class="wrap sp-vrow"><div><small>Find us</small><b>Chennai, Tamil Nadu</b></div><div><small>Open</small><b>Mon – Sat</b></div><div><small>'+(food?'Order':'Talk to us')+'</small><b>Call or WhatsApp</b></div></div></section>'
  +more(b,name)+footer(b,name); }
 
 /* ===== L59 Care Desk: clean and calm, an info bar on top and an appointment card right in the hero ===== */
 function L59(b,name){ const o=b[8], g=b[3];
  return '<div class="cd-top"><span>Open Mon – Sat</span><span>Call or WhatsApp us</span></div>'
- +'<div class="cd-nav"><b><i class="cd-plus"></i>'+esc(name)+'</b><span>Services</span><span>About</span><span>Contact</span><i class="btn">'+esc(b[7])+'</i></div>'
- +'<div class="hero cd"><div class="cd-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(o[0])+', '+esc(o[1])+' and '+esc(o[2])+', with appointments that respect your time.</p>'
+ +'<div class="cd-nav"><b><i class="cd-plus"></i>'+esc(name)+'</b><span>'+(isShop(b)?'Products':'Services')+'</span><span>About</span><span>Contact</span><i class="btn">'+esc(b[7])+'</i></div>'
+ +'<div class="hero cd"><div class="cd-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(o[0])+', '+esc(o[1])+' and '+esc(o[2])+', with quick replies and no long waits.</p>'
  +'<div class="cd-pic">'+fill(img(g))+'</div></div>'
  +'<div class="cd-book"><h3>'+esc(b[7])+'</h3><label>Your name</label><span class="in">Full name</span><label>Phone</label><span class="in">+91</span><label>I need</label><span class="in sel">'+esc(o[0])+'</span><span class="btn">Request a time</span><small>We confirm on WhatsApp</small></div></div>'
  +'<section class="sec cd-svc"><div class="wrap"><div class="kick">How we help</div><h2>Our services</h2><div class="cd-grid">'+o.map((x,i)=>'<div class="cd-c"><div class="ph">'+fill(img(svcPic(b,i)))+'</div><b>'+esc(x)+'</b><p>'+esc(x)+' at '+esc(name)+', explained clearly and done with care.</p></div>').join('')+'</div></div></section>'
@@ -522,12 +522,12 @@ function L59(b,name){ const o=b[8], g=b[3];
  +more(b,name)+footer(b,name); }
 
 /* ===== L60 Arch Studio: fashion-magazine feel, centred name, giant serif headline and two arch-shaped photos ===== */
-function L60(b,name){ const o=b[8], g=b[3];
+function L60(b,name){ const o=b[8], g=b[3], col=isShop(b)||b[2]==='Beauty & Fitness';
  const w=T(b).split(' '), mid=Math.max(1,Math.floor(w.length/2));
- return '<div class="ar-nav"><div><span>New in</span><span>'+esc(o[0])+'</span></div><b>'+esc(name)+'</b><div><span>Visit</span><i class="btn">'+esc(b[7])+'</i></div></div>'
- +'<div class="hero ar2"><div class="ar-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+w.slice(0,mid).join(' ')+' <em>'+w.slice(mid).join(' ')+'</em></h1><p>'+esc(o[0])+', '+esc(o[1])+' and '+esc(o[2])+', chosen with care at '+esc(name)+'.</p><span class="ar-link">View the collection →</span></div>'
+ return '<div class="ar-nav"><div><span>'+(col?'New in':'About')+'</span><span>'+esc(o[0])+'</span></div><b>'+esc(name)+'</b><div><span>Visit</span><i class="btn">'+esc(b[7])+'</i></div></div>'
+ +'<div class="hero ar2"><div class="ar-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+w.slice(0,mid).join(' ')+' <em>'+w.slice(mid).join(' ')+'</em></h1><p>'+esc(o[0])+', '+esc(o[1])+' and '+esc(o[2])+', chosen with care at '+esc(name)+'.</p><span class="ar-link">'+(col?'View the collection':'See our work')+' →</span></div>'
  +'<div class="ar-arches"><div class="ar-a">'+fill(img(g))+'</div><div class="ar-a s">'+fill(img(svcPic(b,0)))+'</div></div></div>'
- +'<section class="ar-coll"><div class="wrap"><div class="kick">Collections</div><h2>Our collections</h2><div class="ar-grid">'+[1,2,3,4].map(i=>'<div class="ar-it"><div class="ph">'+fill(img(svcPic(b,i)))+'</div><b>'+esc(o[i])+'</b><small>At '+esc(name)+'</small></div>').join('')+'</div></div></section>'
+ +'<section class="ar-coll"><div class="wrap"><div class="kick">'+(col?'Collections':'Highlights')+'</div><h2>'+(col?'Our collections':'Our work')+'</h2><div class="ar-grid">'+[1,2,3,4].map(i=>'<div class="ar-it"><div class="ph">'+fill(img(svcPic(b,i)))+'</div><b>'+esc(o[i])+'</b><small>At '+esc(name)+'</small></div>').join('')+'</div></div></section>'
  +'<section class="ar-visit"><div class="wrap"><h2>Come see it in person</h2><p>'+esc(name)+' · Chennai, Tamil Nadu · Open Mon – Sat</p><span class="btn">'+esc(b[7])+'</span></div></section>'
  +more(b,name)+footer(b,name); }
 
@@ -535,7 +535,7 @@ function L60(b,name){ const o=b[8], g=b[3];
 function L61(b,name){ const o=b[8], g=b[3];
  const w=T(b).split(' '), hi=Math.min(w.length-1,1);
  const h=w.map((x,i)=>i===hi?'<mark>'+x+'</mark>':x).join(' ');
- return '<div class="nb-nav"><b>'+esc(name)+'</b><span>'+(isShop(b)?'Products':'Courses')+'</span><span>About</span><span>Contact</span><i class="btn">'+esc(b[7])+'</i></div>'
+ return '<div class="nb-nav"><b>'+esc(name)+'</b><span>'+(b[2]==='Education'?'Courses':isShop(b)?'Products':'Services')+'</span><span>About</span><span>Contact</span><i class="btn">'+esc(b[7])+'</i></div>'
  +'<div class="hero nb"><div class="nb-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+h+'</h1><p>'+esc(o[0])+', '+esc(o[1])+' and '+esc(o[2])+' at '+esc(name)+', with clear steps and quick replies.</p><span class="btn">'+esc(b[7])+'</span></div>'
  +'<div class="nb-side"><div class="nb-pic">'+fill(img(g))+'</div><div class="nb-card"><h3>Start here</h3><ul>'+[0,1,2].map(i=>'<li>'+esc(o[i])+'</li>').join('')+'</ul></div></div></div>'
  +'<section class="nb-dark"><div class="wrap"><h2>'+(isShop(b)?'Products':'What we offer')+'</h2><div class="nb-grid">'+o.map((x,i)=>'<div class="nb-c"><em>'+String(i+1).padStart(2,'0')+'</em><b>'+esc(x)+'</b><p>'+esc(x)+' at '+esc(name)+', explained simply.</p></div>').join('')+'</div></div></section>'
