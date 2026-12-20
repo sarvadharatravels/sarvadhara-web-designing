@@ -1468,6 +1468,8 @@
 /* thumbnails: the card-label rule (.dz .th b) must not move bold text inside these templates */
 .S.FX:is(.L24,.L25,.L26,.L27,.L28,.L29,.L30,.L31,.L32,.L33,.L34,.L35,.L36,.L37,.L38,.L39,.L40,.L41,.L42,.L43,.L44,.L45,.L46,.L47,.L48,.L49,.L50,.L51,.L52,.L53,.L54,.L55,.L56,.L57,.L58,.L59,.L60,.L61) b{position:static;text-shadow:none}
 .S.FX:is(.L33,.L36,.L45,.L47,.L57,.L58,.L59,.L60,.L61) b{color:inherit}
+.S.FX:is(.L33,.L36,.L45,.L47,.L49,.L59,.L60,.L61) .fxm-q p{color:var(--fg)}
+.S.FX:is(.L33,.L36,.L45,.L47,.L49,.L59,.L60,.L61) .fxm-cta .btn.o{color:var(--fg);border-color:color-mix(in srgb,var(--fg) 40%,transparent)}
 .S.FX.L28 .hud-dial b{position:relative}
 
 /* ======================= professional finish for every template ======================= */
