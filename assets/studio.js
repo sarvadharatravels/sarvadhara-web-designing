@@ -152,7 +152,11 @@ const META={
  L50:{pal:1,sig:'Big italic name over a sunset photo',best:[G_BUILD,G_STAY],for:'Luxury apartments, villas, resorts',why:'A luxury property-brochure feel built around one big name.'},
  L51:{pal:2,sig:'Choose-your-view glass panel',best:[G_BUILD,G_STAY],for:'Towers, resorts, farm stays',why:'Visitors switch between views of your place in one tap.'},
  L52:{pal:4,sig:'Interactive 3D tower, tap a floor',best:[G_BUILD,G_SVC,G_STAY],for:'Builders, apartments, hotels, malls, IT parks',why:'Visitors turn your services into floors of a 3D tower and tap one to step inside.'},
- L53:{pal:9,sig:'Full-screen scenes change as you scroll',best:[G_FOOD,G_SHOP,G_STAY],for:'Juice shops, restaurants, product brands, resorts',why:'Tells your story scene by scene as visitors scroll, like a brand film.'}
+ L53:{pal:9,sig:'Full-screen scenes change as you scroll',best:[G_FOOD,G_SHOP,G_STAY],for:'Juice shops, restaurants, product brands, resorts',why:'Tells your story scene by scene as visitors scroll, like a brand film.'},
+ L54:{pal:13,sig:'Glowing mist follows the cursor',best:[G_STAY,G_BEAUTY],for:'Resorts, hill stays, spas, camping',why:'A calm, magical first look that reacts to every move of the visitor.'},
+ L55:{pal:0,sig:'Photo wall turns as you scroll',best:[G_BUILD,G_SHOP,G_STAY],for:'Architects, interior designers, showrooms, photographers',why:'Shows a whole portfolio in one smooth, scroll-driven spin.'},
+ L56:{pal:4,sig:'Letters shuffle, then settle',best:[G_SVC,G_EDU],for:'Agencies, software, gaming, coaching',why:'A sharp digital entrance that makes your words feel alive.'},
+ L57:{pal:10,sig:'Photos open up as you scroll',best:[G_BUILD,G_SVC],for:'Builders, architects, interior designers, real estate',why:'Each photo is revealed like a curtain lifting, clean and premium.'}
 };
 const ALL_TPLS=DESIGNS.concat([
  {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
@@ -203,7 +207,11 @@ const ALL_TPLS=DESIGNS.concat([
  {k:'L50',name:'Golden Hour',desc:'Italic serif name · sunset photo',pal:0,fx:1},
  {k:'L51',name:'View Picker',desc:'Glass panel switches the view',pal:0,fx:1},
  {k:'L52',name:'Sky Tower',desc:'Interactive 3D tower · tap a floor',pal:0,fx:1},
- {k:'L53',name:'Scroll Story',desc:'Full-screen scenes change as you scroll',pal:0,fx:1}
+ {k:'L53',name:'Scroll Story',desc:'Full-screen scenes change as you scroll',pal:0,fx:1},
+ {k:'L54',name:'Fluid Light',desc:'Glowing mist follows the cursor',pal:0,fx:1},
+ {k:'L55',name:'Scroll Carousel',desc:'A curved photo wall turns as you scroll',pal:0,fx:1},
+ {k:'L56',name:'Text Scramble',desc:'Headline letters shuffle, then settle',pal:0,fx:1},
+ {k:'L57',name:'Mask Reveal',desc:'Photos open up as you scroll',pal:0,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1};

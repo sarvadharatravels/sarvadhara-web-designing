@@ -455,5 +455,47 @@ function L53(b,name){ const o=b[8], g=b[3];
  +'<section class="sec"><div class="wrap"><div class="kick">The full story</div><h2 style="margin:8px 0 24px">Everything we do</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53};
+/* ===== L54 Fluid Light: night photo, glowing mist that follows the cursor (a finger on phones), centred serif headline ===== */
+function L54(b,name){ const o=b[8], g=b[3];
+ return '<div class="fl-nav"><span>Home</span><span>'+esc(o[0])+'</span><b>'+esc(name).toUpperCase()+'</b><span>Gallery</span><span>Contact</span></div>'
+ +'<div class="hero fl"><div class="fl-bg">'+fill(img(g,'kb'))+'</div><div class="fl-shade"></div><div class="fl-mist"><i></i><i></i><i></i></div><div class="fl-trail"></div><i class="fl-lines"></i>'
+ +'<div class="fl-txt"><small>'+esc(b[1])+' · '+esc(name)+'</small><h1>'+T(b)+'</h1><div class="fl-form"><span>Your name</span><span>Phone number</span><i class="btn">'+esc(b[7])+' →</i></div></div>'
+ +'<div class="fl-bar"><div><b>4.9★</b><small>Customer rating</small></div><div class="mid"><b>'+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more</b><small>Every visit at '+esc(name)+' is looked after in person, so all you have to do is enjoy it.</small></div><div class="r"><b>1200+</b><small>Happy customers</small></div></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">Worth the trip</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L55 Scroll Carousel: a curved wall of photos that turns as you scroll, then zooms out into a gallery ===== */
+function L55(b,name){ const o=b[8], g=b[3];
+ const ph=[g].concat([0,1,2,3,4,5].map(i=>svcPic(b,i))).concat([g,svcPic(b,0),svcPic(b,1)]);
+ return '<div class="sc-nav"><b>'+esc(name)+'</b><span>Work</span><span>'+esc(o[0])+'</span><span>About</span><i class="btn">'+esc(b[7])+'</i></div>'
+ +'<div class="hero sc"><div class="sc-txt"><div class="kick">'+esc(b[1])+' · our portfolio</div><h1>'+T(b)+'</h1><p>Scroll to turn the wall. '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+', one photo at a time.</p></div>'
+ +'<div class="sc-stage"><div class="sc-ring">'+ph.map((p,i)=>'<div class="sc-it" style="--i:'+i+'">'+fill(img(p))+'<span><em>'+String(i+1).padStart(2,'0')+'</em>'+esc(i===0?name:o[(i-1)%6])+'</span></div>').join('')+'</div></div></div>'
+ +'<section class="sc-zoom"><div class="wrap"><div class="kick">Explore</div><h2>Three ways to start</h2></div><div class="sc-zin">'+[0,1,2].map(i=>'<div class="sc-z" style="--i:'+i+'">'+fill(img(i===1?g:svcPic(b,i)))+'<span>'+esc(o[i]).toUpperCase()+'</span></div>').join('')+'</div></section>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Services</div><h2 style="margin:8px 0 24px">What we offer</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L56 Text Scramble: digital headline whose letters shuffle, then settle into the real words ===== */
+function L56(b,name){ const o=b[8];
+ const w=(S.tag||b[6]).split(' '), h=Math.ceil(w.length/2);
+ const l1=esc(w.slice(0,h).join(' ')), l2=esc(w.slice(h).join(' '));
+ return '<div class="tx-nav"><b data-scr>'+esc(name).toUpperCase()+'</b><span data-scr>WORK</span><span data-scr>SERVICES</span><span data-scr>CONTACT</span><i class="btn" data-scr>'+esc(b[7]).toUpperCase()+'</i></div>'
+ +'<div class="hero tx"><i class="tx-glow"></i><i class="tx-glow g2"></i><div class="tx-txt"><h1><span class="o" data-scr>'+l1+'</span><span data-scr>'+l2+'</span></h1>'
+ +'<div class="tx-side"><p>'+esc(name)+' — '+esc(o[0]).toLowerCase()+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+', done with care and delivered on time.</p><span class="btn">'+esc(b[7])+'</span></div></div>'
+ +'<div class="tx-tags"><span>'+esc(b[1]).toUpperCase()+'</span><span>CHENNAI · INDIA</span><span>OPEN 7 DAYS</span></div>'
+ +'<div class="tx-row">'+[0,1].map(i=>'<div class="tx-card">'+fill(img(svcPic(b,i)))+'<span><em data-scr>'+esc(o[i]).toUpperCase()+'</em><small>0'+(i+1)+' / 06</small></span></div>').join('')+'</div></div>'
+ +'<section class="sec tx-list"><div class="wrap"><div class="kick">Services</div>'+o.map((x,i)=>'<div class="tx-li"><small>0'+(i+1)+'</small><b data-scr>'+esc(x).toUpperCase()+'</b><span>→</span></div>').join('')+'</div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L57 Mask Reveal: photos open up through a shape as they scroll into view ===== */
+function L57(b,name){ const o=b[8], g=b[3];
+ const w=T(b).split(' '); const last=w.pop();
+ return '<div class="mr-nav"><b>'+esc(name)+'</b><span>About</span><span>Services</span><span>Projects</span><span>Contact</span><i class="btn">'+esc(b[7])+'</i></div>'
+ +'<div class="hero mr"><div class="mr-txt"><small>'+esc(b[1])+'</small><h1><span class="mr-l"><span>'+w.join(' ')+'</span></span> <span class="mr-l"><em>'+last+'</em></span></h1></div>'
+ +'<div class="mr-pic"><div class="mr-mask">'+fill(img(g))+'</div></div>'
+ +'<div class="mr-sub"><p>'+esc(name)+' brings '+esc(o[0]).toLowerCase()+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+' together, with honest prices and careful work.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Our projects</span></div></div></div>'
+ +'<section class="sec mr-rows"><div class="wrap">'+[0,1,2].map(i=>'<div class="mr-row'+(i%2?' rev':'')+'"><div class="mr-ph">'+fill(img(svcPic(b,i)))+'</div><div class="mr-rt"><small>0'+(i+1)+'</small><h3>'+esc(o[i])+'</h3><p>'+esc(o[i])+' at '+esc(name)+', planned with you and finished with care.</p></div></div>').join('')+'</div></section>'
+ +'<section class="sec"><div class="wrap"><div class="kick">More services</div><h2 style="margin:8px 0 24px">Everything in one place</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57};
 };
