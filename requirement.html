@@ -165,6 +165,26 @@ details.more>fieldset{margin:0 14px 14px}
       <label class="card"><input type="checkbox" name="type" value="Website redesign"><b>Website redesign</b><small>A new look for a website you already have</small></label>
       <label class="card"><input type="checkbox" name="type" value="Not sure, please advise"><b>Not sure, please advise</b><small>We will recommend from your answers</small></label>
     </div>
+    <p class="note" style="margin-top:18px">Who will update the website after it goes live?</p>
+    <div class="opts" id="adminPick">
+      <label class="opt"><input type="radio" name="admin" value="Sarvadhara Sai updates it for me">You update it for me (I send changes on WhatsApp)</label>
+      <label class="opt"><input type="radio" name="admin" value="I want an admin login to update it myself">I want an admin login to update it myself</label>
+      <label class="opt"><input type="radio" name="admin" value="Not sure, please advise">Not sure</label>
+    </div>
+    <div id="adminWhat" class="hide" style="margin-top:12px">
+      <p class="note">What do you want to control from your admin page? (tick all that apply)</p>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="adminCtl" value="Edit text">Edit text</label>
+        <label class="opt"><input type="checkbox" name="adminCtl" value="Change photos">Change photos</label>
+        <label class="opt"><input type="checkbox" name="adminCtl" value="Services and prices">Services &amp; prices</label>
+        <label class="opt"><input type="checkbox" name="adminCtl" value="Add or remove products">Add / remove products</label>
+        <label class="opt"><input type="checkbox" name="adminCtl" value="Offers and announcements">Offers &amp; announcements</label>
+        <label class="opt"><input type="checkbox" name="adminCtl" value="Show or hide pages">Show / hide pages</label>
+        <label class="opt"><input type="checkbox" name="adminCtl" value="Blog posts">Blog posts</label>
+        <label class="opt"><input type="checkbox" name="adminCtl" value="See enquiries and bookings">See enquiries &amp; bookings</label>
+      </div>
+      <p class="note" style="margin-top:10px">An admin login makes it a dynamic website, which is quoted separately. We will confirm the price before we start.</p>
+    </div>
   </fieldset>
 
   <fieldset data-sec="Goals, budget &amp; timeline">
@@ -210,29 +230,33 @@ details.more>fieldset{margin:0 14px 14px}
   </fieldset>
   <fieldset data-sec="3. Pages">
     <legend><span>C</span>Pages</legend>
-    <p class="note">Number of pages required</p>
+    <p class="note">How many pages? Every design comes as a standard website of 1 to 7 pages; each menu button opens its own page. A 1-page website has all sections on one scrolling page. More than 7 pages is custom work, quoted separately.</p>
     <div class="opts" id="numPages">
-      <label class="opt"><input type="radio" name="numPages" value="1">1</label>
+      <label class="opt"><input type="radio" name="numPages" value="1">1 page</label>
       <label class="opt"><input type="radio" name="numPages" value="2">2</label>
       <label class="opt"><input type="radio" name="numPages" value="3">3</label>
-      <label class="opt"><input type="radio" name="numPages" value="4–5">4–5</label>
-      <label class="opt"><input type="radio" name="numPages" value="6–7">6–7</label>
-      <label class="opt"><input type="radio" name="numPages" value="8–10">8–10</label>
-      <label class="opt"><input type="radio" name="numPages" value="10+">10+</label>
-      <label class="opt"><input type="radio" name="numPages" value="Not sure">Not sure</label>
+      <label class="opt"><input type="radio" name="numPages" value="4">4</label>
+      <label class="opt"><input type="radio" name="numPages" value="5">5</label>
+      <label class="opt"><input type="radio" name="numPages" value="6">6</label>
+      <label class="opt"><input type="radio" name="numPages" value="7">7</label>
+      <label class="opt"><input type="radio" name="numPages" value="Other">More than 7 (custom)</label>
+      <label class="opt"><input type="radio" name="numPages" value="Not sure, please suggest">Not sure, please suggest</label>
     </div>
-    <p class="note">Pages to include (tick all that apply)</p>
-    <div class="opts">
-      <label class="opt"><input type="checkbox" name="pages" value="Home">Home</label>
-      <label class="opt"><input type="checkbox" name="pages" value="About Us">About Us</label>
-      <label class="opt"><input type="checkbox" name="pages" value="Services / Products">Services / Products</label>
-      <label class="opt"><input type="checkbox" name="pages" value="Gallery">Gallery</label>
-      <label class="opt"><input type="checkbox" name="pages" value="Testimonials">Testimonials</label>
-      <label class="opt"><input type="checkbox" name="pages" value="FAQs">FAQs</label>
+    <div id="pgNumWrap" class="hide" style="margin-top:10px;max-width:220px"><label class="f" for="pgNum">How many pages?</label><input type="number" id="pgNum" name="pgNum" min="8" max="200" inputmode="numeric" placeholder="e.g. 12"></div>
+    <div id="pgCustom" class="hide" style="margin-top:12px"><label class="f">For the custom website</label>
+      <div class="opts"><label class="opt"><input type="radio" name="customDesign" value="Same look as my chosen template, with more pages">Same look as my chosen template, with more pages</label><label class="opt"><input type="radio" name="customDesign" value="A completely new design made for us">A completely new design made for us</label></div></div>
+    <p class="note" id="pgHint" style="margin-top:14px">Which pages? We tick the usual ones for you; change them if you like.</p>
+    <div class="opts" id="pageList">
+      <label class="opt"><input type="checkbox" name="pages" value="Home" checked disabled>Home</label>
       <label class="opt"><input type="checkbox" name="pages" value="Contact">Contact</label>
-      <label class="opt"><input type="checkbox" name="pages" value="Blog / News">Blog / News</label>
+      <label class="opt"><input type="checkbox" name="pages" value="Services / Products">Services / Products</label>
+      <label class="opt"><input type="checkbox" name="pages" value="About Us">About Us</label>
+      <label class="opt"><input type="checkbox" name="pages" value="Gallery">Gallery</label>
+      <label class="opt"><input type="checkbox" name="pages" value="Reviews">Reviews</label>
+      <label class="opt"><input type="checkbox" name="pages" value="FAQs">FAQs</label>
     </div>
-    <div style="margin-top:12px"><label class="f" for="pagesOther">Other pages</label><input type="text" id="pagesOther" name="pagesOther"></div>
+        <p class="note" id="pgCount" aria-live="polite" style="margin-top:10px"></p>
+    <div style="margin-top:12px"><label class="f" for="pagesOther">Any other pages? Write their names (e.g. Offers, Careers, a page for each service)</label><input type="text" id="pagesOther" name="pagesOther"></div>
   </fieldset>
 
   <fieldset class="hide" data-sec="4. Other services required">
@@ -575,10 +599,11 @@ details.more>fieldset{margin:0 14px 14px}
     add('Existing website',val('existing')); add('Areas served',val('areas'));
     add('Domain',radio('domain')); add('Domain name',val('domainName'));
     var ty=checked('type'); if(ty.length){ head('Type of website'); L.push(ty.join(', ')); }
+    if(radio('admin')){ head('Website updates'); add('Who updates the website',radio('admin')); if(radio('admin').indexOf('admin login')>=0){ var ac=checked('adminCtl'); add('Admin page controls',ac.length?ac.join(', '):'Not chosen yet'); } }
     var gl=checked('goal'); if(gl.length||val('audience')||val('likes')||val('keywords')||radio('content')||val('budget')||val('launch')||radio('reach')||val('bestTime')){ head('Goals, budget & timeline');
       if(gl.length) add('Website should',gl.join(', ')); add('Customers',val('audience')); add('Websites they like',val('likes')); add('Search words',val('keywords'));
       add('Website text',radio('content')); add('Budget',val('budget')); add('Wanted live by',val('launch')); add('Best way to reach',radio('reach')); add('Best time',val('bestTime')); }
-    var pg=checked('pages'); if(radio('numPages')||pg.length||val('pagesOther')) head('Pages'); add('Number of pages',radio('numPages'));
+    var pg=checked('pages'); if(radio('numPages')||pg.length||val('pagesOther')) head('Pages'); var np=radio('numPages'); if(np==='Other') np=(val('pgNum')||'More than 7')+' (custom, quote separately)'; add('Number of pages',np==='1'?'1 (one-page website)':np); if(radio('numPages')==='Other') add('Custom website',radio('customDesign')||'Not chosen yet');
     if(pg.length) add('Pages',pg.join(', ')); add('Other pages',val('pagesOther'));
     var sv=checked('svc'); if(sv.length){ head('Other services required'); L.push(sv.join(', ')); }
     var pay=radio('pay'); if(pay){ head('Online payment on your website'); L.push('Online payment: '+pay);
@@ -704,6 +729,32 @@ details.more>fieldset{margin:0 14px 14px}
   document.getElementById('clearBtn').addEventListener('click',function(){ if(confirm('Clear all answers on this form?')){ try{localStorage.removeItem(KEY);}catch(x){} location.reload(); } });
   window.__reqBuild=build;
 })();
+</script>
+<script>
+/* pages: 1 to 7 standard, more is custom. Choosing a number ticks the usual pages; the count line keeps the total in view */
+(function(){
+  var f=document.getElementById('numPages'), list=document.getElementById('pageList'), out=document.getElementById('pgCount'),
+      wrap=document.getElementById('pgNumWrap'), num=document.getElementById('pgNum');
+  if(!f||!list) return;
+  var boxes=[].slice.call(list.querySelectorAll('input:not([disabled])'));
+  function names(){ return ['Home'].concat(boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;})); }
+  function want(){ var r=f.querySelector('input:checked'); if(!r) return 0; if(r.value==='Other') return parseInt(num.value,10)||0; return parseInt(r.value,10)||0; }
+  function show(){ var n=names(), w=want(), extra=w>n.length?w-n.length:0;
+    var t=(w===1)?'1 page: a one-page website (all sections on one scrolling page).'
+      :(w||n.length)+' pages: '+n.join(', ')+(extra?', plus '+extra+' more (tell us their names below).':'.')+(w>7||(!w&&n.length>7)?' More than 7 pages is custom work; we will quote it separately.':'');
+    out.textContent=t; }
+  function tick(v){ boxes.forEach(function(b,i){ b.checked=i<v-1; }); }
+  var cust=document.getElementById('pgCustom');
+  f.addEventListener('change',function(e){ wrap.classList.toggle('hide',e.target.value!=='Other'); cust.classList.toggle('hide',e.target.value!=='Other');
+    var v=want(); if(v) tick(v); if(e.target.value==='Other') num.focus(); show(); });
+  num.addEventListener('input',function(){ var v=want(); if(v) tick(v); show(); });
+  list.addEventListener('change',function(){ var n=names().length, w=want(); if(w<=7&&n<=7){ var r=f.querySelector('input[value="'+n+'"]'); if(r) r.checked=true; } show(); });
+  show();
+})();
+</script>
+<script>
+(function(){ var a=document.getElementById('adminPick'), w=document.getElementById('adminWhat'); if(!a||!w) return;
+  a.addEventListener('change',function(e){ w.classList.toggle('hide',e.target.value.indexOf('admin login')<0); }); })();
 </script>
 </body>
 </html>
