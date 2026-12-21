@@ -161,7 +161,21 @@ const META={
  L59:{pal:7,sig:'Booking card right in the first screen',best:[G_HEALTH,G_SVC],for:'Clinics, dentists, labs, physiotherapy, consultants',why:'Calm and trustworthy, and visitors can ask for an appointment without scrolling.'},
  L60:{pal:17,sig:'Giant serif headline, arch photos',best:[G_BEAUTY,G_SHOP],for:'Boutiques, sarees, bridal, jewellery, salons',why:'Reads like a fashion magazine, so your collection looks premium.'},
  L61:{pal:29,sig:'Graph paper, bold capitals, highlighter',best:[G_EDU,G_SVC],for:'Coaching centres, tuition, driving schools, training',why:'Loud, clear and energetic, it tells students exactly where to start.'},
- L62:{pal:24,sig:'Look into the room: layers move as you move',best:[G_STAY,G_BUILD,G_BEAUTY],for:'Hotels, resorts, banquet halls, real estate, spas',why:'The photo feels three-dimensional, as if visitors are already standing inside.'}
+ L62:{pal:24,sig:'Look into the room: layers move as you move',best:[G_STAY,G_BUILD,G_BEAUTY],for:'Hotels, resorts, banquet halls, real estate, spas',why:'The photo feels three-dimensional, as if visitors are already standing inside.'},
+ L63:{pal:31,sig:'Nature photo, one italic word, three colour panels',best:[G_BUILD,G_STAY],for:'Landscaping, gardens, nurseries, farm stays, eco resorts',why:'Calm and natural, it makes outdoor work and green places feel premium.'},
+ L64:{pal:32,sig:'Giant word behind the vehicle, trip booking bar',best:[G_STAY,G_SVC],for:'Bus operators, travels, car rentals, tempo travellers, logistics',why:'Puts your vehicle front and centre, with a booking bar visitors can use straight away.'},
+ L65:{pal:33,sig:'App-style search and a deck of cards you swipe',best:[G_STAY,G_FOOD,G_SHOP],for:'Homestays, hotels, travel agencies, restaurants',why:'Feels like the booking apps people already use, so browsing is natural on phones.'},
+ L66:{pal:30,sig:'Before / after slider in the first screen',best:[G_BUILD,G_BEAUTY,G_SVC],for:'Interior designers, builders, renovation, painting, salons',why:'Proves your work at a glance: visitors drag to see the change.'},
+ L67:{pal:34,sig:'Food-app menu: tap + and it flies to the order bar',best:[G_FOOD],for:'Fast food, cloud kitchens, restaurants, bakeries, juice shops',why:'Ordering feels as easy as a food app, with every order coming to your WhatsApp.'},
+ L68:{pal:35,sig:'Big promise, then three steps where the photo changes',best:[G_SVC,G_BUILD],for:'Packers & movers, cleaning, logistics, home services',why:'Explains your process simply, so worried customers feel it is handled.'},
+ L69:{pal:19,sig:'Products hang on a line and sway; tap to pick colour and size',best:[G_SHOP,G_BEAUTY],for:'Clothing, boutiques, tailors, sarees, kids wear',why:'A playful shop window that makes browsing your collection fun.'},
+ L70:{pal:8,sig:'Layers stack up and open as you scroll; pick favourites',best:[G_FOOD],for:'Cake shops, ice cream, bakeries, desserts, juice',why:'Lets customers build what they want, then sends it to you on WhatsApp.'},
+ L71:{pal:27,sig:'Your work on a laptop and a phone, with a face-scan unlock',best:[G_SVC],for:'Web designers, agencies, photographers, software, app makers',why:'Shows your work exactly as clients will see it, on both screens.'},
+ L72:{pal:36,sig:'Dark cinematic screen, red light streak, words blur in',best:[G_SVC,G_BEAUTY],for:'Creative studios, events, photographers, tattoo, music',why:'A bold, film-like first impression for brands that want to stand out.'},
+ L73:{pal:37,sig:'Round photo in a soft blob, bubbles, before / after switch',best:[G_BEAUTY,G_SHOP,G_HEALTH],for:'Pet grooming, salons, spas, vets, cleaning',why:'Friendly and fun, it shows the result your customers come for.'},
+ L74:{pal:38,sig:'Candle-lit first screen, reservation bar, courses line',best:[G_FOOD,G_SVC],for:'Fine dining, restaurants, banquet halls, caterers',why:'Sets the mood of an evening out before guests even arrive.'},
+ L75:{pal:39,sig:'Product in a bright circle, pieces burst out, flavour buttons',best:[G_FOOD,G_SHOP],for:'Snacks, sweets, chips, juices, packaged products',why:'Loud and tasty, it makes one product impossible to miss.'},
+ L76:{pal:40,sig:'Grey everyday scene opens into a bright getaway as you scroll',best:[G_STAY],for:'Travel agencies, tour operators, resorts, holiday packages',why:'Sells the feeling of escaping, which is what travellers really buy.'}
 };
 const ALL_TPLS=DESIGNS.concat([
  {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
@@ -221,16 +235,30 @@ const ALL_TPLS=DESIGNS.concat([
  {k:'L59',name:'Care Desk',desc:'Booking card in the first screen',pal:0,fx:1},
  {k:'L60',name:'Arch Studio',desc:'Giant serif headline · arch photos',pal:0,fx:1},
  {k:'L61',name:'Notebook Bold',desc:'Graph paper · bold capitals · highlighter',pal:0,fx:1},
- {k:'L62',name:'Living Window',desc:'Layers move with you · window into the room',pal:0,fx:1}
+ {k:'L62',name:'Living Window',desc:'Layers move with you · window into the room',pal:0,fx:1},
+ {k:'L63',name:'Garden Palette',desc:'Nature photo · italic word · colour panels',pal:0,fx:1},
+ {k:'L64',name:'Road Coach',desc:'Vehicle hero · trip booking bar · look inside',pal:0,fx:1},
+ {k:'L65',name:'Swipe Stack',desc:'App-style search · swipeable card deck',pal:0,fx:1},
+ {k:'L66',name:'Renovate',desc:'Before / after slider · numbered services',pal:0,fx:1},
+ {k:'L67',name:'Quick Order',desc:'Food-app menu · add-to-order animation',pal:0,fx:1},
+ {k:'L68',name:'Move Steps',desc:'Big promise · steps change as you scroll',pal:0,fx:1},
+ {k:'L69',name:'Clothesline',desc:'Products on a line · colour and size picker',pal:0,fx:1},
+ {k:'L70',name:'Layer Builder',desc:'Layers stack up · pick your favourites',pal:0,fx:1},
+ {k:'L71',name:'Device Duo',desc:'Laptop + phone showcase · face-scan unlock',pal:0,fx:1},
+ {k:'L72',name:'Ember',desc:'Dark cinematic · light streak · blurred words',pal:0,fx:1},
+ {k:'L73',name:'Makeover',desc:'Soft blob photo · bubbles · before / after',pal:0,fx:1},
+ {k:'L74',name:'Dining Noir',desc:'Candle-lit hero · reservation bar · courses',pal:0,fx:1},
+ {k:'L75',name:'Snack Burst',desc:'Product burst · giant word · flavour buttons',pal:0,fx:1},
+ {k:'L76',name:'Escape',desc:'Everyday to getaway · opens as you scroll',pal:0,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
-const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1,L59:1,L60:1};
+const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1,L59:1,L60:1,L63:1,L65:1,L66:1,L67:1,L68:1,L69:1,L70:1,L71:1,L73:1,L75:1};
 /* style tags: what each template is good for */
 const FXT=['futuristic','animated'];
 /* every template belongs to exactly one style group */
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
  L20:['premium'],L21:['premium'],L22:['premium'],L23:['premium'],L24:['premium'],L25:['premium'],L26:['premium'],L27:['premium'],L28:['premium'],L29:['futuristic'],L30:['premium'],L31:['premium'],L32:['premium'],L33:['premium'],L34:['premium'],L35:['premium'],L36:['premium'],L37:['premium'],L38:['futuristic'],L39:['premium'],L40:['futuristic'],L41:['premium'],L42:['premium'],L43:['premium'],L44:['premium'],L45:['futuristic'],L46:['premium'],L47:['premium'],L48:['premium'],L49:['futuristic'],L50:['premium'],L51:['premium'],L52:['premium'],L53:['premium'],L54:['premium'],L55:['premium'],L56:['premium'],L57:['premium'],L58:['futuristic'],L59:['futuristic'],L60:['premium'],L61:['futuristic'],
- L62:['premium'],
+ L62:['premium'],L63:['premium'],L64:['premium'],L65:['premium'],L66:['premium'],L67:['premium'],L68:['premium'],L69:['premium'],L70:['premium'],L71:['premium'],L72:['premium'],L73:['premium'],L74:['premium'],L75:['premium'],L76:['premium'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
 const ORDER_KEYS=Object.keys(META).sort((x,y)=>{const g=k=>({static:0,animated:1,futuristic:2,premium:3})[(TAGS[k]||['futuristic'])[0]]; return g(x)-g(y)||(+x.slice(1))-(+y.slice(1));});
 const TPLS=ORDER_KEYS.map(k=>ALL_TPLS.find(d=>d.k===k)).filter(Boolean).map(d=>Object.assign(d,{pal:META[d.k].pal,sig:META[d.k].sig,best:META[d.k].best,for:META[d.k].for,why:META[d.k].why}));

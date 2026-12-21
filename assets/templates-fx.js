@@ -553,5 +553,154 @@ function L62(b,name){ const o=b[8], g=b[3];
  +'<section class="sec"><div class="wrap"><div class="kick">Inside</div><h2 style="margin:8px 0 24px">Every corner, up close</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62};
+
+/* ======================= Templates from the reels shared in Dec 2026 (L63 - L76) ======================= */
+const split2=t=>{const w=String(t).split(' '), m=Math.max(1,Math.ceil(w.length/2)); return [w.slice(0,m).join(' '),w.slice(m).join(' ')];};
+const first=s=>String(s).split(/[\s&,]+/)[0];
+const svcWord=b=>b[2]==='Education'?'Courses':isShop(b)?'Products':'Services';
+
+/* ===== L63 Garden Palette: full-bleed nature photo, one italic word, three glass links on the photo, then three colour panels ===== */
+function L63(b,name){ const o=b[8], g=b[3], h=split2(T(b));
+ return '<nav class="gp-nav"><b>'+esc(name)+'</b><div class="links gp-links"><span>'+svcWord(b)+'</span><span>About</span><span>Gallery</span><span>Contact</span></div><i class="btn">'+esc(b[7])+'</i><div class="burger">☰</div></nav>'
+ +'<div class="hero gp"><div class="gp-bg">'+fill(img(g))+'</div><div class="gp-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+esc(h[0])+' <em>'+esc(h[1])+'</em></h1><p>'+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+', rooted in care.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Our approach →</span></div></div>'
+ +'<div class="gp-tabs">'+[0,1,2].map(i=>'<div class="gp-tab"><i>'+b[9][i]+'</i><span>'+esc(o[i])+'</span><em>→</em></div>').join('')+'</div></div>'
+ +'<section class="gp-sw"><div class="wrap gp-swrow">'+[['Grounded','gp-c1',0],['Warm','gp-c2',1],['Fresh','gp-c3',2]].map(x=>'<div class="gp-s '+x[1]+' reveal"><small>'+x[0]+'</small><b>'+esc(o[x[2]])+'</b><p>'+esc(o[x[2]])+' planned around you, done properly by '+esc(name)+'.</p></div>').join('')+'</div></section>'
+ +'<section class="sec gp-work"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2>Everything we do, <em>outside and in</em></h2><div class="gp-grid">'+o.map((x,i)=>'<div class="gp-it reveal"><div class="ph">'+fill(img(svcPic(b,i)))+'</div><b>'+esc(x)+'</b><span>Explore →</span></div>').join('')+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L64 Road Coach: giant word behind the vehicle, a booking bar for the trip, and a look-inside strip ===== */
+function L64(b,name){ const o=b[8], g=b[3];
+ const word=first(b[1]).toUpperCase().slice(0,8);
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero rc"><div class="rc-word" aria-hidden="true">'+esc(word)+'</div><div class="rc-road" aria-hidden="true"></div>'
+ +'<div class="rc-veh">'+fill(img(g))+'<i class="rc-glint"></i></div>'
+ +'<div class="rc-txt"><div class="kick">'+esc(b[1])+' · '+esc(name)+'</div><h1>'+T(b)+'</h1></div>'
+ +'<div class="rc-book"><div class="rc-tabs">'+o.slice(0,3).map((x,i)=>'<span'+(i?'':' class="on"')+'>'+esc(x)+'</span>').join('')+'</div>'
+ +'<div class="rc-fields"><div><small>From</small><b>Chennai</b></div><i class="rc-swap">⇄</i><div><small>To</small><b>Where to?</b></div><div><small>Date</small><b>Choose a date</b></div><div><small>Travellers</small><b>2 people</b></div><span class="btn">'+esc(b[7])+'</span></div></div></div>'
+ +'<section class="sec rc-in"><div class="wrap"><div class="rc-inhd"><div><div class="kick">Look inside</div><h2>Step in before you book</h2></div><p>Clean, comfortable and checked before every trip. Swipe to look around.</p></div></div>'
+ +'<div class="rc-pan"><div class="rc-belt">'+[1,2,3,4,5,6].map(i=>'<div class="rc-pv">'+fill(img(svcPic(b,i-1)))+'<span>'+esc(o[i-1])+'</span></div>').join('')+'</div></div></section>'
+ +'<section class="sec"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">Choose your ride</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L65 Swipe Stack: app-style search pill, category chips and a deck of cards you swipe through ===== */
+function L65(b,name){ const o=b[8], g=b[3];
+ const deck=[0,1,2,3].map(i=>'<div class="sw-card" style="--n:'+i+'"><div class="ph">'+fill(img(i?svcPic(b,i-1):g))+'</div><span class="sw-fav">♡</span><span class="sw-badge">Customer favourite</span><div class="sw-info"><b>'+esc(i?o[i-1]:name)+'</b><small>Chennai · ★ 4.9</small><i class="sw-go">→</i></div></div>').join('');
+ return '<nav class="sw-nav"><b><i>'+b[4]+'</i>'+esc(name)+'</b><div class="links sw-links"><span>'+svcWord(b)+'</span><span>About</span><span>Contact</span></div><span class="sw-av">'+esc(name.trim().slice(0,1).toUpperCase())+'</span><div class="burger">☰</div></nav>'
+ +'<div class="hero sw"><div class="sw-left"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1>'
+ +'<div class="sw-search"><span>⌕</span><div><b>What are you looking for?</b><small>'+esc(o[0])+' · '+esc(o[1])+' · and more</small></div><i class="btn">→</i></div>'
+ +'<div class="sw-cats">'+o.slice(0,5).map((x,i)=>'<span'+(i?'':' class="on"')+'><i>'+b[9][i]+'</i>'+esc(x)+'</span>').join('')+'</div></div>'
+ +'<div class="sw-deck" data-sw>'+deck+'<div class="sw-hint">Swipe or tap to see more</div></div></div>'
+ +'<section class="sec sw-near"><div class="wrap"><div class="sw-row-hd"><h2>Discover more</h2><span>See all →</span></div><div class="sw-row">'+o.map((x,i)=>'<div class="sw-mini reveal"><div class="ph">'+fill(img(svcPic(b,i)))+'</div><b>'+esc(x)+'</b><small>'+esc(name)+'</small></div>').join('')+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L66 Renovate: before / after slider in the first screen and a numbered service list with a photo that follows ===== */
+function L66(b,name){ const o=b[8], g=b[3], h=split2(T(b));
+ return '<nav class="rf-nav"><b><i>'+b[4]+'</i>'+esc(name)+'</b><div class="links rf-links"><span>Projects</span><span>'+svcWord(b)+'</span><span>Process</span><span>About</span></div><i class="btn">'+esc(b[7])+' ↗</i><div class="burger">☰</div></nav>'
+ +'<div class="hero rf"><div class="rf-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+esc(h[0])+'<em>'+esc(h[1])+'</em></h1><p>'+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+', from first idea to final finish.</p><span class="btn">'+esc(b[7])+'</span></div>'
+ +'<div class="rf-ba" data-ba style="--ba:50%"><div class="rf-after">'+fill(img(g))+'</div><div class="rf-before">'+fill(img(g))+'</div><i class="rf-handle"><span>⇆</span></i><em class="rf-l">Before</em><em class="rf-r">After</em></div>'
+ +'<div class="rf-bar"><span>↓ Scroll or drag to see the change</span><div class="rf-ticks">'+Array.from({length:18},()=>'<i></i>').join('')+'</div><span>Full view ⛶</span></div></div>'
+ +'<section class="sec rf-svc"><div class="wrap rf-split"><div><div class="kick">What we do</div><h2>Our <em>'+svcWord(b).toLowerCase()+'.</em></h2><div class="rf-list">'+o.map((x,i)=>'<div class="rf-li'+(i?'':' on')+'" data-i="'+i+'"><em>'+String(i+1).padStart(2,'0')+'</em><b>'+esc(x)+'</b><i>→</i></div>').join('')+'</div></div>'
+ +'<div class="rf-pics">'+o.map((x,i)=>'<div class="rf-pic'+(i?'':' on')+'">'+fill(img(svcPic(b,i)))+'</div>').join('')+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L67 Quick Order: delivery-app menu, tap + and the dish flies into the order bar ===== */
+function L67(b,name){ const o=b[8], g=b[3];
+ return '<nav class="qo-nav"><b><i>'+b[4]+'</i>'+esc(name)+'</b><div class="links qo-links"><span>Menu</span><span>Reviews</span><span>Contact</span></div><span class="btn">'+esc(b[7])+'</span><div class="burger">☰</div></nav>'
+ +'<div class="hero qo"><div class="qo-top"><div class="qo-ph">'+fill(img(g))+'<span class="qo-ico l">←</span><span class="qo-ico r">♡</span></div>'
+ +'<div class="qo-head"><h1>'+esc(name)+' <i>✓</i></h1><p>★ 4.9 (1,200+) · Open today · '+esc(b[1])+'</p><p class="qo-free">● '+esc(T(b))+'</p></div></div>'
+ +'<div class="qo-menu" data-qo><div class="qo-tabs"><span class="on">'+(isShop(b)?'Menu':svcWord(b))+'</span><span>Reviews</span><span>Info</span></div>'
+ +'<div class="qo-chips"><span class="on">All</span>'+o.slice(0,4).map(x=>'<span>'+esc(first(x))+'</span>').join('')+'</div>'
+ +'<div class="qo-list">'+o.map((x,i)=>'<div class="qo-it"><div class="qo-th">'+fill(img(svcPic(b,i)))+'</div><div><b>'+esc(x)+'</b><small>Made fresh at '+esc(name)+'</small></div><i class="qo-add" aria-label="Add">+</i></div>').join('')+'</div>'
+ +'<div class="qo-bar"><span>🛍 <b class="qo-n">0</b> added</span><b>Order on WhatsApp →</b></div></div></div>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L68 Move Steps: a big promise, then three steps where the photo changes as you scroll ===== */
+function L68(b,name){ const o=b[8], g=b[3], h=split2(T(b));
+ const steps=[['Plan',o[0]],['Do',o[1]],['Done',o[2]]];
+ return '<nav class="ms-nav"><b>'+esc(name)+'</b><div class="links ms-links"><span>'+svcWord(b)+'</span><span>How it works</span><span>About</span></div><i class="btn">'+esc(b[7])+' →</i><div class="burger">☰</div></nav>'
+ +'<div class="hero ms"><div class="ms-ph">'+fill(img(g))+'</div><div class="ms-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+esc(h[0])+'<b>'+esc(h[1])+'</b></h1><p>'+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+'. We take care of it.</p><span class="btn">'+esc(b[7])+' →</span></div>'
+ +'<div class="ms-prog"><small>↓ Scroll to see how</small><div>'+steps.map((s,i)=>'<span'+(i?'':' class="on"')+'>'+s[0]+'</span>').join('')+'</div></div></div>'
+ +'<section class="ms-how" data-ms><div class="wrap ms-grid"><div class="ms-stick"><div class="ms-pics">'+[0,1,2].map(i=>'<div class="ms-pic'+(i?'':' on')+'">'+fill(img(svcPic(b,i)))+'</div>').join('')+'</div></div>'
+ +'<div class="ms-steps">'+steps.map((s,i)=>'<div class="ms-step'+(i?'':' on')+'" data-i="'+i+'"><em>0'+(i+1)+' · '+s[0]+'</em><h2>'+esc(s[1])+'</h2><p>'+esc(s[1])+' by '+esc(name)+', handled carefully with clear updates at every step.</p></div>').join('')+'</div></div></section>'
+ +'<section class="sec"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">Everything, handled</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L69 Clothesline: products hang on a line and sway; tap one to see it big, pick a colour and size ===== */
+function L69(b,name){ const o=b[8], g=b[3];
+ return '<nav class="cl-nav"><b>'+esc(name)+'</b><div class="links cl-links"><span>New in</span><span>'+svcWord(b)+'</span><span>About</span></div><span class="cl-bag">Bag · 0</span><div class="burger">☰</div></nav>'
+ +'<div class="hero cl" data-cl><div class="kick">'+esc(b[1])+' · new collection</div><div class="cl-line" aria-hidden="true"></div>'
+ +'<div class="cl-row">'+[0,1,2,3,4].map(i=>'<div class="cl-it'+(i===2?' on':'')+'" data-i="'+i+'" data-name="'+esc(o[i])+'" style="--d:'+i+'"><i class="cl-hook"></i><div class="ph">'+fill(img(svcPic(b,i)))+'</div><span class="cl-tag">'+esc(first(o[i]))+'</span></div>').join('')+'</div>'
+ +'<div class="cl-det"><div><h1>'+esc(o[2])+'</h1><p>'+esc(T(b))+'</p></div><div class="cl-pick"><div class="cl-dots"><i class="on" style="--c:var(--pri)"></i><i style="--c:var(--acc)"></i><i style="--c:var(--pri2)"></i></div><div class="cl-sz"><span>S</span><span class="on">M</span><span>L</span><span>XL</span></div><span class="btn">'+esc(b[7])+'</span></div></div></div>'
+ +'<section class="sec cl-grid-s"><div class="wrap"><div class="kick">The collection</div><h2>All '+svcWord(b).toLowerCase()+'</h2><div class="cl-grid">'+o.map((x,i)=>'<div class="cl-g reveal"><div class="ph">'+fill(img(svcPic(b,i)))+'</div><b>'+esc(x)+'</b><small>At '+esc(name)+'</small></div>').join('')+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L70 Layer Builder: round layers stack up one by one and open apart as you scroll; pick what you want ===== */
+function L70(b,name){ const o=b[8], g=b[3];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero lb" data-lb><div class="lb-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>Build your favourite, layer by layer, at '+esc(name)+'. Scroll to see what goes in.</p><span class="btn">'+esc(b[7])+'</span></div>'
+ +'<div class="lb-stack">'+[5,4,3,2,1,0].map(i=>'<div class="lb-l" style="--i:'+i+'"><div class="lb-disc">'+fill(img(i?svcPic(b,i-1):g))+'</div><span>'+esc(i?o[i-1]:name)+'</span></div>').join('')+'</div></div>'
+ +'<section class="sec lb-pick"><div class="wrap"><div class="kick">Make it yours</div><h2>Pick your favourites</h2><div class="lb-opts">'+o.map((x,i)=>'<span class="lb-o'+(i<2?' on':'')+'"><i>'+b[9][i]+'</i>'+esc(x)+'</span>').join('')+'</div><div class="lb-send"><span><b class="lb-n">2</b> picked</span><span class="btn">Send on WhatsApp</span></div></div></section>'
+ +'<section class="sec"><div class="wrap"><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L71 Device Duo: your work on a laptop and a phone side by side, with a face-scan unlock on the phone ===== */
+function L71(b,name){ const o=b[8], g=b[3];
+ const scr=(i,cls)=>'<div class="dd-scr '+cls+'"><div class="dd-bar"><b>'+esc(name)+'</b><i></i><i></i></div><div class="dd-pics">'+[0,1,2,3,4,5].map(k=>'<div class="dd-p'+(k===i?' on':'')+'">'+fill(img(svcPic(b,k)))+'</div>').join('')+'</div><div class="dd-cap">'+esc(o[i])+'</div></div>';
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero dd" data-dd data-names="'+o.map(esc).join('|')+'"><div class="dd-head"><span class="dd-count"><b class="dd-k">01</b> / 06 · <span class="dd-name">'+esc(o[0])+'</span></span><h1>'+T(b)+'</h1></div>'
+ +'<div class="dd-stage"><div class="dd-lap">'+scr(0,'l')+'<i class="dd-base"></i></div><div class="dd-phone">'+scr(0,'p')+'<div class="dd-face" aria-hidden="true"><i></i><span>Face ID</span></div><i class="dd-notch"></i></div></div>'
+ +'<div class="dd-ctl"><span class="dd-prev">←</span><span class="dd-next">→</span><span class="btn">'+esc(b[7])+'</span></div></div>'
+ +'<section class="sec dd-work"><div class="wrap"><div class="kick">Selected work</div><h2>'+svcWord(b)+' we are proud of</h2><div class="dd-grid">'+o.map((x,i)=>'<div class="dd-w reveal"><div class="ph">'+fill(img(svcPic(b,i)))+'</div><em>'+String(i+1).padStart(2,'0')+'</em><b>'+esc(x)+'</b></div>').join('')+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L72 Ember: dark cinematic first screen, a red light streak and words that blur in and out ===== */
+function L72(b,name){ const o=b[8], g=b[3];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero em" data-em><div class="em-bg">'+fill(img(g))+'</div><div class="em-glow"></div><i class="em-streak"></i><i class="em-streak s2"></i>'
+ +'<div class="em-words" aria-hidden="true">'+o.slice(0,4).map((x,i)=>'<span style="--i:'+i+'">'+esc(x)+'</span>').join('')+'</div>'
+ +'<div class="em-txt"><div class="kick">'+esc(b[1])+' · '+esc(name)+'</div><h1>'+T(b)+'</h1><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">See our work</span></div></div>'
+ +'<div class="em-side"><span>01 Work</span><span>02 Studio</span><span>03 Contact</span></div></div>'
+ +'<section class="sec em-list"><div class="wrap">'+o.map((x,i)=>'<div class="em-row reveal"><em>'+String(i+1).padStart(2,'0')+'</em><b>'+esc(x)+'</b><div class="em-th">'+fill(img(svcPic(b,i)))+'</div><i>↗</i></div>').join('')+'</div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L73 Makeover: a round photo in a soft blob, rising bubbles and a before / after switch ===== */
+function L73(b,name){ const o=b[8], g=b[3];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero mk" data-mk><div class="mk-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and lots of care at '+esc(name)+'.</p><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">See prices on WhatsApp</span></div></div>'
+ +'<div class="mk-art"><div class="mk-blob"><div class="mk-ph">'+fill(img(g))+'</div></div><div class="mk-bub" aria-hidden="true">'+Array.from({length:12},(_,i)=>'<i style="--i:'+i+'"></i>').join('')+'</div>'
+ +'<div class="mk-sw"><span class="on" data-v="after">After</span><span data-v="before">Before</span></div></div></div>'
+ +'<div class="mk-trail'+(/^(pets|vet)$/.test(b[0])?'':' dots')+'" aria-hidden="true">'+'<i></i>'.repeat(9)+'</div>'
+ +'<section class="sec mk-steps"><div class="wrap"><div class="kick">How it works</div><h2>Your visit, step by step</h2><div class="mk-grid">'+o.map((x,i)=>'<div class="mk-c reveal"><div class="ph">'+fill(img(svcPic(b,i)))+'</div><em>Step '+(i+1)+'</em><b>'+esc(x)+'</b></div>').join('')+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L74 Dining Noir: candle-lit first screen, a reservation strip, and courses that fill a line as you scroll ===== */
+function L74(b,name){ const o=b[8], g=b[3], h=split2(T(b));
+ return '<nav class="dn-nav"><b>'+esc(name)+'</b><div class="links dn-links"><span>'+svcWord(b)+'</span><span>Our story</span><span>Gallery</span><span>Visit</span></div><i class="btn">'+esc(b[7])+'</i><div class="burger">☰</div></nav>'
+ +'<div class="hero dn"><div class="dn-bg">'+fill(img(g))+'</div><div class="dn-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+esc(h[0])+' <em>'+esc(h[1])+'</em></h1><p>An evening at '+esc(name)+', from the first course to the last.</p></div>'
+ +'<div class="dn-res"><div><small>Date</small><b>Tonight</b></div><div><small>Guests</small><b>2 people</b></div><div><small>Time</small><b>8:00 PM</b></div><span class="btn">'+esc(b[7])+'</span></div></div>'
+ +'<section class="dn-courses" data-dn><div class="wrap"><div class="kick">The experience</div><h2>Course by course</h2><div class="dn-line"><i></i></div>'
+ +'<div class="dn-list">'+o.slice(0,4).map((x,i)=>'<div class="dn-c reveal"><div class="dn-ph">'+fill(img(svcPic(b,i)))+'</div><em>'+['I','II','III','IV'][i]+'</em><b>'+esc(x)+'</b><p>Prepared with care and served the way it should be.</p></div>').join('')+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L75 Snack Burst: one product in a bright circle, pieces burst out, flavour buttons change the colour ===== */
+function L75(b,name){ const o=b[8], g=b[3];
+ const word=first(o[0]).toUpperCase().slice(0,9);
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero sb" data-sb><div class="sb-word" aria-hidden="true">'+esc(word)+'</div>'
+ +'<div class="sb-prod"><div class="sb-circ">'+fill(img(g))+'</div><div class="sb-bits" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<i style="--i:'+i+'"></i>').join('')+'</div></div>'
+ +'<div class="sb-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><div class="sb-fl">'+o.slice(0,4).map((x,i)=>'<span'+(i?'':' class="on"')+' style="--h:'+(i*70)+'deg">'+esc(first(x))+'</span>').join('')+'</div><span class="btn">'+esc(b[7])+'</span></div></div>'
+ +'<section class="sec sb-why"><div class="wrap sb-row">'+o.slice(0,3).map((x,i)=>'<div class="sb-c reveal"><em>'+b[9][i]+'</em><b>'+esc(x)+'</b><p>Fresh batches every day at '+esc(name)+'.</p></div>').join('')+'</div></section>'
+ +'<section class="sec"><div class="wrap"><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L76 Escape: the first screen starts grey and busy; scroll and a circle opens onto the bright, calm view ===== */
+function L76(b,name){ const o=b[8], g=b[3];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero es" data-es style="--p:0"><div class="es-stage"><div class="es-dull">'+fill(img(svcPic(b,1)))+'</div><div class="es-bright">'+fill(img(g))+'</div>'
+ +'<div class="es-a"><div class="kick">Monday again?</div><h2>Swap the everyday<br>for somewhere better.</h2><small>↓ Scroll to escape</small></div>'
+ +'<div class="es-b"><div class="kick">'+esc(b[1])+' · '+esc(name)+'</div><h1>'+T(b)+'</h1><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">See packages</span></div></div></div></div>'
+ +'<section class="sec es-pk"><div class="wrap"><div class="kick">Where to next</div><h2 style="margin:8px 0 24px">Pick your escape</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62,L63,L64,L65,L66,L67,L68,L69,L70,L71,L72,L73,L74,L75,L76};
 };

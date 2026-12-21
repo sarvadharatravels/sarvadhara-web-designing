@@ -1,4 +1,4 @@
-/* Live effects for templates that need a little script (Fluid Light L54, Text Scramble L56 and Living Window L62).
+/* Live effects for templates that need a little script (Fluid Light L54, Text Scramble L56, Living Window L62 and the reel templates L63 - L76).
    Templates are drawn as HTML strings many times (thumbnails, laptop, phone), so everything here works
    by watching the page instead of being called by the template code. */
 (function(){
@@ -140,4 +140,219 @@
   }).observe(document.documentElement, { childList: true, subtree: true });
  }
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
+})();
+
+/* Live effects for the reel templates (L63 - L76): swipe deck, before / after, add to order, scroll steps,
+   clothesline, layer builder, device slider, ember glow, makeover switch, course line, flavours and escape scroll.
+   Like the effects above, everything works by watching the page, so the same code runs in the studio and on built sites.
+   Taps and choices always work; automatic movement is skipped for visitors who ask for less motion. */
+(function(){
+ 'use strict';
+ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var rootOf = function(el){ return el && el.closest ? el.closest('.S') : null; };
+ var still = function(el){ var r = rootOf(el); return reduce || !r || r.classList.contains('mo-static') || !!el.closest('.mini'); };
+ var Q = function(sel, el){ return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+ var touched = new WeakMap(); var touch = function(el){ touched.set(el, performance.now()); };
+ var idle = function(el, ms){ return performance.now() - (touched.get(el) || 0) > (ms || 6000); };
+ var near = function(el, sel){ return el.closest ? el.closest(sel) : null; };
+ /* the box that scrolls this template: the studio screen or the browser window */
+ var boxes = new WeakMap();
+ function scroller(el){
+  if (boxes.has(el)) return boxes.get(el);
+  var p = el.parentElement, box = null;
+  while (p && p !== document.body && p !== document.documentElement){
+   var o = getComputedStyle(p).overflowY;
+   if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 2){ box = p; break; }
+   p = p.parentElement;
+  }
+  boxes.set(el, box); return box;
+ }
+ function view(el){ var b = scroller(el); if (b){ var r = b.getBoundingClientRect(); return { top: r.top, h: r.height }; } return { top: 0, h: innerHeight }; }
+ function shown(el){ var r = el.getBoundingClientRect(), v = view(el); return r.width > 0 && r.bottom > v.top && r.top < v.top + v.h; }
+
+ /* ---------- pick one in a row (tabs, chips, sizes, colours, flavours) ---------- */
+ var ONE = '.S.L64 .rc-tabs span,.S.L65 .sw-cats span,.S.L67 .qo-tabs span,.S.L67 .qo-chips span,.S.L69 .cl-sz span,.S.L69 .cl-dots i,.S.L75 .sb-fl span,.S.L73 .mk-sw span';
+ document.addEventListener('click', function(e){
+  var t = e.target;
+  var one = near(t, ONE);
+  if (one){
+   Q(':scope > *', one.parentElement).forEach(function(x){ x.classList.toggle('on', x === one); });
+   var hero = near(one, '.hero');
+   if (one.matches('.L69 .cl-dots i') && hero){ var k = Q(':scope > i', one.parentElement).indexOf(one); hero.style.setProperty('--tint', ['none', 'grayscale(.7) brightness(.85)', 'hue-rotate(70deg) saturate(1.2)'][k] || 'none'); }
+   if (one.matches('.L75 .sb-fl span') && hero) hero.style.setProperty('--h', one.style.getPropertyValue('--h') || '0deg');
+   if (one.matches('.L73 .mk-sw span') && hero){ hero.classList.toggle('before', one.getAttribute('data-v') === 'before'); touch(hero); }
+  }
+  /* L65: tap the deck for the next card */
+  var deck = near(t, '.S.L65 .sw-deck');
+  if (deck && !deck._drag) nextCard(deck);
+  /* L66: service list moves the photo */
+  var li = near(t, '.S.L66 .rf-li'); if (li) rfPick(li);
+  /* L67: add to order */
+  var add = near(t, '.S.L67 .qo-add'); if (add) addToOrder(add);
+  /* L69: pick a hanging item */
+  var it = near(t, '.S.L69 .cl-it'); if (it) clPick(it);
+  /* L70: pick favourites */
+  var lo = near(t, '.S.L70 .lb-o');
+  if (lo){ lo.classList.toggle('on'); var sec = near(lo, 'section'); var n = sec && sec.querySelector('.lb-n'); if (n) n.textContent = Q('.lb-o.on', sec).length; }
+  /* L71: previous / next */
+  var dd = near(t, '.S.L71 .dd-prev,.S.L71 .dd-next');
+  if (dd){ var h = near(dd, '.hero.dd'); touch(h); ddGo(h, dd.classList.contains('dd-next') ? 1 : -1); }
+ });
+
+ /* ---------- L65 Swipe Stack ---------- */
+ function nextCard(deck){
+  var cards = Q('.sw-card', deck), n = cards.length;
+  var top = cards.filter(function(c){ return +c.style.getPropertyValue('--n') === 0; })[0];
+  if (!top || top.classList.contains('out')) return;
+  touch(deck);
+  top.classList.add('out');
+  setTimeout(function(){
+   cards.forEach(function(c){ var k = +c.style.getPropertyValue('--n'); c.style.setProperty('--n', c === top ? n - 1 : k - 1); });
+   top.classList.remove('out');
+  }, 380);
+ }
+ document.addEventListener('pointerdown', function(e){
+  var deck = near(e.target, '.S.L65 .sw-deck'); if (!deck) return;
+  deck._x = e.clientX; deck._drag = false;
+ }, { passive: true });
+ document.addEventListener('pointerup', function(e){
+  Q('.S.L65 .sw-deck').forEach(function(d){
+   if (d._x == null) return;
+   if (Math.abs(e.clientX - d._x) > 40){ d._drag = true; nextCard(d); setTimeout(function(){ d._drag = false; }, 50); }
+   d._x = null;
+  });
+  Q('.S.L66 .rf-ba').forEach(function(b){ b._down = false; });
+ }, { passive: true });
+
+ /* ---------- L66 Renovate: drag the before / after line ---------- */
+ function baSet(b, x){
+  var r = b.getBoundingClientRect(); if (!r.width) return;
+  b.classList.add('used');
+  b.style.setProperty('--ba', Math.max(3, Math.min(97, (x - r.left) / r.width * 100)).toFixed(1) + '%');
+ }
+ document.addEventListener('pointerdown', function(e){ var b = near(e.target, '.S.L66 .rf-ba'); if (b){ b._down = true; baSet(b, e.clientX); } }, { passive: true });
+ document.addEventListener('pointermove', function(e){
+  var b = near(e.target, '.S.L66 .rf-ba');
+  if (b && (b._down || e.pointerType === 'mouse')) baSet(b, e.clientX);
+  var li = near(e.target, '.S.L66 .rf-li'); if (li && !li.classList.contains('on')) rfPick(li);
+  var em = near(e.target, '.S.L72 .hero.em');
+  if (em && !still(em)){ var r = em.getBoundingClientRect(); if (r.width){ touch(em); em.style.setProperty('--mx', ((e.clientX - r.left) / r.width).toFixed(3)); em.style.setProperty('--my', ((e.clientY - r.top) / r.height).toFixed(3)); } }
+ }, { passive: true });
+ function rfPick(li){
+  var sec = near(li, 'section'); if (!sec) return;
+  var i = +li.getAttribute('data-i');
+  Q('.rf-li', sec).forEach(function(x){ x.classList.toggle('on', x === li); });
+  Q('.rf-pic', sec).forEach(function(p, k){ p.classList.toggle('on', k === i); });
+ }
+
+ /* ---------- L67 Quick Order: the dish flies into the order bar ---------- */
+ function addToOrder(add){
+  var menu = near(add, '.qo-menu'), row = near(add, '.qo-it'); if (!menu || !row) return;
+  var th = row.querySelector('.qo-th'), bar = menu.querySelector('.qo-bar'), cnt = menu.querySelector('.qo-n');
+  var bump = function(){ if (cnt) cnt.textContent = (+cnt.textContent || 0) + 1; if (bar){ bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); } };
+  if (still(add) || !th || !bar){ bump(); return; }
+  var off = function(el){ var x = 0, y = 0; while (el && el !== menu){ x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x, y: y }; };
+  var a = off(th), z = off(bar);
+  var f = document.createElement('div');
+  f.className = 'qo-fly';
+  f.style.cssText = 'left:' + a.x + 'px;top:' + a.y + 'px;width:' + th.offsetWidth + 'px;height:' + th.offsetHeight + 'px';
+  f.innerHTML = th.innerHTML;
+  menu.appendChild(f);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+   f.style.transform = 'translate(' + (z.x + 24 - a.x) + 'px,' + (z.y + 6 - a.y) + 'px) scale(.35)';
+   f.style.opacity = '.2';
+  }); });
+  setTimeout(function(){ f.remove(); bump(); }, 720);
+ }
+
+ /* ---------- L69 Clothesline ---------- */
+ function clPick(it){
+  var hero = near(it, '.hero.cl'); if (!hero) return;
+  Q('.cl-it', hero).forEach(function(x){ x.classList.toggle('on', x === it); });
+  var h = hero.querySelector('.cl-det h1'); if (h) h.textContent = it.getAttribute('data-name') || h.textContent;
+ }
+
+ /* ---------- L71 Device Duo ---------- */
+ function ddGo(h, step){
+  if (!h) return;
+  var names = (h.getAttribute('data-names') || '').split('|');
+  var k = ((+h.getAttribute('data-k') || 0) + step + 6) % 6;
+  h.setAttribute('data-k', k);
+  Q('.dd-scr', h).forEach(function(s){ Q('.dd-p', s).forEach(function(p, i){ p.classList.toggle('on', i === k); }); var c = s.querySelector('.dd-cap'); if (c) c.textContent = names[k] || ''; });
+  var kk = h.querySelector('.dd-k'); if (kk) kk.textContent = '0' + (k + 1);
+  var nm = h.querySelector('.dd-name'); if (nm) nm.textContent = names[k] || '';
+ }
+
+ /* ---------- scroll-driven: steps (L68), layers (L70), course line (L74), escape (L76) ---------- */
+ function prog(el, startAt){ /* 0 when the element's top reaches startAt of the view, 1 when its bottom reaches the view's bottom */
+  var r = el.getBoundingClientRect(), v = view(el);
+  var top = r.top - v.top, span = r.height - v.h * (1 - startAt);
+  return Math.max(0, Math.min(1, (v.h * startAt - top) / Math.max(1, span)));
+ }
+ function onScroll(){
+  Q('.S.L76 .hero.es').forEach(function(h){
+   if (still(h)){ h.classList.remove('go'); return; }
+   h.classList.add('go');
+   var r = h.getBoundingClientRect(), v = view(h), st = h.querySelector('.es-stage');
+   var p = Math.max(0, Math.min(1, (v.top - r.top) / Math.max(1, r.height - (st ? st.getBoundingClientRect().height : v.h))));
+   h.style.setProperty('--p', p.toFixed(3));
+  });
+  Q('.S.L68 [data-ms]').forEach(function(sec){
+   if (!shown(sec)) return;
+   var v = view(sec), mid = v.top + v.h * 0.5, best = 0, bd = 1e9;
+   var steps = Q('.ms-step', sec);
+   steps.forEach(function(s, i){ var r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd){ bd = d; best = i; } });
+   steps.forEach(function(s, i){ s.classList.toggle('on', i === best); });
+   Q('.ms-pic', sec).forEach(function(p, i){ p.classList.toggle('on', i === best); });
+   var root = rootOf(sec); if (root) Q('.ms-prog span', root).forEach(function(p, i){ p.classList.toggle('on', i === best); });
+  });
+  Q('.S.L70 .hero.lb').forEach(function(h){
+   if (still(h)){ h.style.setProperty('--o', 1); return; }
+   var r = h.getBoundingClientRect(), v = view(h);
+   var o = Math.max(0, Math.min(1, (v.top + v.h * 0.15 - r.top) / (r.height * 0.45) + 0.35));
+   h.style.setProperty('--o', o.toFixed(3));
+  });
+  Q('.S.L74 [data-dn]').forEach(function(sec){
+   if (still(sec)){ sec.style.setProperty('--dp', 1); return; }
+   sec.style.setProperty('--dp', prog(sec, 0.85).toFixed(3));
+  });
+ }
+ var ticking = false;
+ function kick(){ if (ticking) return; ticking = true; requestAnimationFrame(function(){ ticking = false; onScroll(); }); }
+ document.addEventListener('scroll', kick, { passive: true, capture: true });
+ window.addEventListener('resize', kick, { passive: true });
+
+ /* ---------- gentle automatic movement in big previews and on built sites ---------- */
+ setInterval(function(){
+  if (document.hidden || reduce) return;
+  Q('.S.mo-lively.L65 .sw-deck').forEach(function(d){ if (!still(d) && shown(d) && idle(d)) nextCard(d); });
+  Q('.S.mo-lively.L71 .hero.dd').forEach(function(h){ if (!still(h) && shown(h) && idle(h)) ddGo(h, 1); });
+  Q('.S.mo-lively.L73 .hero.mk').forEach(function(h){
+   if (still(h) || !shown(h) || !idle(h, 8000)) return;
+   var b = !h.classList.contains('before'); h.classList.toggle('before', b);
+   Q('.mk-sw span', h).forEach(function(s){ s.classList.toggle('on', (s.getAttribute('data-v') === 'before') === b); });
+  });
+ }, 3600);
+ var t0 = performance.now();
+ setInterval(function(){
+  if (document.hidden || reduce) return;
+  var t = (performance.now() - t0) / 1000;
+  Q('.S.mo-lively.L66 .rf-ba:not(.used)').forEach(function(b, i){
+   if (still(b) || !shown(b)) return;
+   b.style.setProperty('--ba', (50 + Math.sin(t * 0.9 + i) * 28).toFixed(1) + '%');
+  });
+  Q('.S.L72 .hero.em').forEach(function(h, i){
+   if (still(h) || !idle(h, 2500) || !shown(h)) return;
+   h.style.setProperty('--mx', (0.5 + Math.sin(t * 0.5 + i) * 0.3).toFixed(3));
+   h.style.setProperty('--my', (0.42 + Math.sin(t * 0.37 + i) * 0.16).toFixed(3));
+  });
+ }, 120);
+
+ /* templates are drawn after load in the studio: set the scroll-driven states once they appear */
+ if (window.MutationObserver){
+  var pend = 0;
+  new MutationObserver(function(){ if (pend) return; pend = setTimeout(function(){ pend = 0; kick(); }, 120); })
+   .observe(document.documentElement, { childList: true, subtree: true });
+ }
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kick); else kick();
 })();

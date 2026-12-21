@@ -144,18 +144,28 @@ const PAL=[
  {n:'Neon Lime',pri:'#84cc16',pri2:'#22d3ee',acc:'#0a0f0a',card:'#f3fbe7',bg:'#ffffff'},
  {n:'Graph Blue',pri:'#1d4ed8',pri2:'#fde047',acc:'#0f172a',card:'#eef2fd',bg:'#ffffff'},
  {n:'Terracotta',pri:'#c2410c',pri2:'#fcd34d',acc:'#3b1406',card:'#fff1e6',bg:'#fffaf3'},
+ {n:'Garden Lime',pri:'#1f5a43',pri2:'#c9e66e',acc:'#173c31',card:'#ede2ce',bg:'#faf7f0'},
+ {n:'Coach Red',pri:'#d62828',pri2:'#ffb703',acc:'#111111',card:'#f4f4f4',bg:'#ffffff'},
+ {n:'Stay Coral',pri:'#ff385c',pri2:'#ffd1dc',acc:'#222222',card:'#f7f7f7',bg:'#ffffff'},
+ {n:'Fresh Green',pri:'#00a650',pri2:'#c8f0d8',acc:'#1c1c1c',card:'#f4f7f5',bg:'#ffffff'},
+ {n:'Moving Orange',pri:'#e4572e',pri2:'#f6d6c8',acc:'#1d1d1b',card:'#f3ece4',bg:'#fbf8f4'},
+ {n:'Ember Red',pri:'#ff2d20',pri2:'#ff8a5b',acc:'#0a0a0a',card:'#141012',bg:'#070607'},
+ {n:'Paw Teal',pri:'#0f9b8e',pri2:'#ffd6c2',acc:'#1f2d3a',card:'#eef8f6',bg:'#fffaf6'},
+ {n:'Wine Noir',pri:'#8c1c2b',pri2:'#d8b26e',acc:'#0d0809',card:'#1a1113',bg:'#0d0809'},
+ {n:'Snack Yellow',pri:'#e63946',pri2:'#ffd23f',acc:'#1b1b1b',card:'#fff7d6',bg:'#fffdf3'},
+ {n:'Lagoon',pri:'#0ea5b7',pri2:'#ffe08a',acc:'#06222a',card:'#e8f7f9',bg:'#ffffff'},
 ];
 /* colour moods that suit each business, best first */
-const BIZPAL={hotel:[0,12,2],resort:[13,7,0,25],homestay:[9,12,0,19,25],travel:[13,2,5,25],carrental:[10,2,3],tours:[9,5,13,25],
-grocery:[9,1,5],supermarket:[1,3,2],fruits:[5,9,1],organic:[9,1,12,18,19],restaurant:[3,12,0,30],biryani:[6,3,12,30],cafe:[12,10,0,19],bakery:[12,6,8],cakes:[8,12,11,21],pizza:[3,5,10],sweets:[6,14,8,30],icecream:[8,13,11,21],juice:[5,9,6,21],catering:[0,14,3,30],cloudkitchen:[5,3,10],
-fashion:[10,8,3,17],saree:[14,8,0,17],jewellery:[0,14,10,24],footwear:[10,5,2],watches:[10,0,2,24],mobile:[2,15,4,27],electronics:[2,10,15,27],furniture:[12,10,9],homedecor:[12,9,10],books:[14,2,12],toys:[5,13,11,21],flowers:[8,9,11,17],pets:[5,7,13],gifts:[3,8,0],sports:[3,2,5,20],
+const BIZPAL={hotel:[0,12,2],resort:[13,7,0,25,40],homestay:[9,12,0,19,25,33],travel:[13,2,5,25,40],carrental:[10,2,3,32],tours:[9,5,13,25,40],
+grocery:[9,1,5],supermarket:[1,3,2],fruits:[5,9,1],organic:[9,1,12,18,19,31],restaurant:[3,12,0,30,38],biryani:[6,3,12,30],cafe:[12,10,0,19],bakery:[12,6,8],cakes:[8,12,11,21],pizza:[3,5,10,34],sweets:[6,14,8,30,39],icecream:[8,13,11,21],juice:[5,9,6,21,39],catering:[0,14,3,30],cloudkitchen:[5,3,10,34],
+fashion:[10,8,3,17],saree:[14,8,0,17],jewellery:[0,14,10,24],footwear:[10,5,2],watches:[10,0,2,24],mobile:[2,15,4,27],electronics:[2,10,15,27],furniture:[12,10,9],homedecor:[12,9,10],books:[14,2,12],toys:[5,13,11,21],flowers:[8,9,11,17],pets:[5,7,13,37],gifts:[3,8,0],sports:[3,2,5,20],
 construction:[5,10,6],builders:[2,0,10],realestate:[2,0,9],interior:[12,10,0],architecture:[10,2,12],solar:[6,13,9],hardware:[5,10,2],
 school:[2,3,9,29],preschool:[5,8,13],college:[14,2,10],coaching:[2,4,5,29],tuition:[13,1,5,29],
 hospital:[7,2,13],clinic:[7,13,1],dental:[13,7,11],pharmacy:[1,7,2],lab:[7,2,11],ayurveda:[9,12,6,18],
 salon:[8,11,10,17,16],barber:[10,12,3],spa:[7,9,8,18],gym:[3,10,5,20],yoga:[9,11,6,18],
-photography:[10,0,4],wedding:[14,8,0,17],events:[4,11,0,28],music:[11,14,4],art:[11,5,8],
-courier:[3,6,2],logistics:[2,10,5],export:[2,9,10],lawyer:[14,10,2],ca:[2,9,10],insurance:[2,7,1],software:[4,15,2,22,23],digital:[4,11,15,23,28],printing:[15,4,5],cleaning:[13,7,1],mechanic:[3,10,5,20],temple:[14,6,0],
-pg:[13,9,2],tiffin:[6,9,3,30],dairy:[13,1,12],meat:[2,3,13],optical:[10,2,15],tailor:[8,14,11,17],bikes:[3,10,5,20],cars:[10,3,2,20,27],perfume:[0,11,14,16,24],electrician:[5,2,10],landscape:[9,1,7,19],driving:[5,2,3,29],abroad:[2,11,13,22],academy:[1,3,5],physio:[7,13,1],vet:[7,5,9],eye:[13,7,2],eldercare:[7,12,9],makeup:[8,0,11,17],tattoo:[10,3,4],coworking:[10,15,5,26],banquet:[14,0,8],packers:[5,2,10],security:[10,2,3],ngo:[5,9,7],startup:[4,15,2,22,23]};
+photography:[10,0,4],wedding:[14,8,0,17],events:[4,11,0,28,36],music:[11,14,4],art:[11,5,8],
+courier:[3,6,2],logistics:[2,10,5,32],export:[2,9,10],lawyer:[14,10,2],ca:[2,9,10],insurance:[2,7,1],software:[4,15,2,22,23],digital:[4,11,15,23,28],printing:[15,4,5],cleaning:[13,7,1,35],mechanic:[3,10,5,20],temple:[14,6,0],
+pg:[13,9,2],tiffin:[6,9,3,30],dairy:[13,1,12],meat:[2,3,13],optical:[10,2,15],tailor:[8,14,11,17],bikes:[3,10,5,20],cars:[10,3,2,20,27],perfume:[0,11,14,16,24],electrician:[5,2,10],landscape:[9,1,7,19,31],driving:[5,2,3,29],abroad:[2,11,13,22],academy:[1,3,5],physio:[7,13,1],vet:[7,5,9,37],eye:[13,7,2],eldercare:[7,12,9],makeup:[8,0,11,17],tattoo:[10,3,4,36],coworking:[10,15,5,26],banquet:[14,0,8,38],packers:[5,2,10,35],security:[10,2,3],ngo:[5,9,7],startup:[4,15,2,22,23]};
 window.__DATA={B,GROUPS,DESIGNS,PAL,BIZPAL};
 })();
 
