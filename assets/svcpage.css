@@ -1,8 +1,8 @@
 /* Sarvadhara Sai service pages: light, fast, readable */
-@font-face{font-family:Playfair;src:url(fonts/PlayfairDisplay-VariableFont_wght.ttf);font-weight:400 900;font-display:swap}
-@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600;font-display:swap}
-@font-face{font-family:Cinzel;src:url(fonts/Cinzel-VariableFont_wght.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Playfair;src:url(fonts/PlayfairDisplay-VariableFont_wght.woff2) format('woff2'),url(fonts/PlayfairDisplay-VariableFont_wght.ttf) format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.woff2) format('woff2'),url(fonts/Poppins-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.woff2) format('woff2'),url(fonts/Poppins-SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Cinzel;src:url(fonts/Cinzel-VariableFont_wght.woff2) format('woff2'),url(fonts/Cinzel-VariableFont_wght.ttf) format('truetype');font-weight:400 900;font-display:swap}
 :root{--bg:#1A060B;--bg2:#24090f;--card:#2c0d14;--line:rgba(243,223,168,.16);--fg:#f6ede4;--mut:#cdb9ad;--gold:#d9b36a;--gold2:#f3dfa8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}

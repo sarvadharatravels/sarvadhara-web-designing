@@ -74,8 +74,10 @@ body.at-studio .bar{opacity:0;pointer-events:none}
 .arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .arrow.prev{left:clamp(10px,2vw,28px)}.arrow.next{right:clamp(10px,2vw,28px)}
 .arrow[disabled]{opacity:.25;pointer-events:none}
-.dots{position:fixed;right:clamp(14px,2.4vw,30px);bottom:26px;z-index:36;display:flex;gap:9px;transition:opacity .35s}
+.dots{position:fixed;right:clamp(14px,2.4vw,30px);bottom:26px;z-index:36;display:flex;gap:16px;transition:opacity .35s}
 .dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:all .35s var(--ease)}
+/* bigger tap area round each dot (the dot itself looks the same) */
+.dots button{position:relative}.dots button:after{content:"";position:absolute;inset:-8px}
 .dots button.on{background:var(--gold2);transform:scale(1.35);box-shadow:0 0 10px rgba(243,223,168,.7)}
 
 
