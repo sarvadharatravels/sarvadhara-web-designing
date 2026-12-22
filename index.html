@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sarvadhara Sai Web Designing | Business Website Design for India &amp; Worldwide</title>
-<meta name="description" content="All your website needs, at one door. Business websites, catalogues with WhatsApp ordering, booking forms, Google listing, digital e-cards and NFC cards — for businesses across India and worldwide.">
+<title>Business Website Design for India & Worldwide | Sarvadhara Sai</title>
+<meta name="description" content="All your website needs at one door: business websites, WhatsApp catalogues, booking forms, Google listing, e-cards and NFC cards, for India and worldwide.">
 <meta name="theme-color" content="#1A060B">
 <link rel="canonical" href="https://web.sarvadharasai.in/">
 <meta property="og:type" content="website">
@@ -23,38 +23,39 @@
   </script>
 
 <style>
-@font-face{font-family:Cinzel;src:url(assets/fonts/Cinzel-VariableFont_wght.ttf);font-weight:400 900;font-display:swap}
-@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Regular.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Medium.ttf);font-weight:500;font-display:swap}
-@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-SemiBold.ttf);font-weight:600;font-display:swap}
-@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Bold.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-VariableFont_wght.ttf);font-weight:400 900;font-display:swap}
-@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf);font-weight:400 900;font-style:italic;font-display:swap}
-@font-face{font-family:Cormorant;src:url(assets/fonts/Cormorant-Italic.ttf);font-style:italic;font-display:swap}
+@font-face{font-family:Cinzel;src:url(assets/fonts/Cinzel-VariableFont_wght.woff2) format('woff2'),url(assets/fonts/Cinzel-VariableFont_wght.ttf) format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Regular.woff2) format('woff2'),url(assets/fonts/Poppins-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Medium.woff2) format('woff2'),url(assets/fonts/Poppins-Medium.ttf) format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-SemiBold.woff2) format('woff2'),url(assets/fonts/Poppins-SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Bold.woff2) format('woff2'),url(assets/fonts/Poppins-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-VariableFont_wght.woff2) format('woff2'),url(assets/fonts/PlayfairDisplay-VariableFont_wght.ttf) format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-Italic-VariableFont_wght.woff2) format('woff2'),url(assets/fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf) format('truetype');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Cormorant;src:url(assets/fonts/Cormorant-Italic.woff2) format('woff2'),url(assets/fonts/Cormorant-Italic.ttf) format('truetype');font-style:italic;font-display:swap}
 </style>
-<link rel="stylesheet" href="assets/studio-inline.css?v=2">
+<link rel="stylesheet" href="assets/studio-inline.css?v=3">
 <link rel="stylesheet" href="assets/templates-fx.css?v=19">
 <link rel="stylesheet" href="assets/dashboard.css?v=6">
 <link rel="stylesheet" href="assets/templates-plus.css?v=3">
 <link rel="stylesheet" href="assets/studio3d.css?v=24">
 <link rel="stylesheet" href="assets/site.css?v=1">
-<link rel="stylesheet" href="assets/cine.css?v=25">
+<link rel="stylesheet" href="assets/cine.css?v=26">
 </head>
 <body class="cine">
+<script>/* phones: set the upright layout before the first frame, so the opening film does not jump into place */if(innerWidth/innerHeight<0.85)document.body.classList.add('port');</script>
 
 <div id="stage" aria-hidden="true">
   <div class="fill"></div>
   <img class="film bgfill" id="v-opening-bg" src="assets/film/opening-first.jpg?v=14" alt="" decoding="async" aria-hidden="true">
-  <video class="film show" id="v-opening" data-key="opening" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
-  <script>(function(){var src='assets/film/opening.mp4?v=14';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg?v=14';var lazy=matchMedia('(max-width:900px)').matches&&location.hash&&location.hash!=='#opening';if(lazy){v.dataset.keep=src;}else{v.src=src;}v.muted=true;v.defaultMuted=true;})();</script>
+  <video class="film show" id="v-opening" data-key="opening" width="1920" height="1056" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+  <script>(function(){var src=matchMedia('(max-width:900px)').matches?'assets/film/opening-m.mp4?v=1':'assets/film/opening.mp4?v=14';var v=document.getElementById('v-opening');var b=document.getElementById('v-opening-bg');v.poster='assets/film/opening-first.jpg?v=14';var lazy=matchMedia('(max-width:900px)').matches&&location.hash&&location.hash!=='#opening';if(lazy){v.dataset.keep=src;}else{v.src=src;}v.muted=true;v.defaultMuted=true;})();</script>
 </div>
 <div id="shade" aria-hidden="true"></div>
 
 <header class="bar" id="bar">
-  <a class="brand" href="#opening" data-go="opening" aria-label="Sarvadhara Sai Web Designing, opening"><img src="assets/img/globe.png" alt="Sarvadhara Sai Web Designing logo" width="44" height="44"><span><b>Sarvadhara Sai</b><small>Web Designing</small></span></a>
+  <a class="brand" href="#opening" data-go="opening" ><img src="assets/img/globe.webp" alt="Sarvadhara Sai Web Designing logo" width="44" height="44"><span><b>Sarvadhara Sai</b><small>Web Designing</small></span></a>
   <div class="tools">
-    <button type="button" class="pill snd wait" id="snd" aria-pressed="false" aria-label="Turn sound on"><i></i><i></i><i></i><i></i><span>Tap for sound</span></button>
-    <button type="button" class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
+    <button type="button" class="pill snd wait" id="snd" aria-pressed="false"><i></i><i></i><i></i><i></i><span>Tap for sound</span></button>
+    <button type="button" class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
   </div>
 </header>
 <nav class="menu" id="menu" aria-label="Our services">
@@ -69,7 +70,7 @@
 
   <section id="dashboard" class="scene panel dash-panel" aria-labelledby="dashH">
     <div class="dashwrap">
-      <img class="dashlogo" src="assets/img/globe.png" alt="Sarvadhara Sai Web Designing logo">
+      <img class="dashlogo" src="assets/img/globe.webp" alt="Sarvadhara Sai Web Designing logo">
       <p class="eyebrow">Sarvadhara Sai Web Designing</p>
       <h2 class="h-xl" id="dashH">Welcome to your <em>website dashboard</em></h2>
       <p class="lead">Design your own website, see what we offer, or send us your requirements.</p>
@@ -104,7 +105,7 @@
   <section id="studio" class="scene panel studio-scene" aria-label="Design studio: design your website yourself">
     <div id="app" class="on s3app">
       <header class="top">
-        <div class="brand"><img src="assets/img/globe.png" alt="Sarvadhara Sai Web Designing logo"><div><b>SARVADHARA SAI</b><small>Website design studio</small></div></div>
+        <div class="brand"><img src="assets/img/globe.webp" alt="Sarvadhara Sai Web Designing logo"><div><b>SARVADHARA SAI</b><small>Website design studio</small></div></div>
         <div class="sp"></div>
         <div class="pill">Pick a design · Free live preview · Send in 1 minute</div>
         <button class="backdash" type="button" id="studioMenu" aria-expanded="false" aria-controls="menu">Services</button>
@@ -182,7 +183,7 @@
                 <div class="s3float">
                   <div class="lap" id="lap">
                     <div class="lap-lid">
-                      <div class="lap-back" aria-hidden="true"><img src="assets/img/globe.png" alt="Sarvadhara Sai Web Designing logo"></div>
+                      <div class="lap-back" aria-hidden="true"><img src="assets/img/globe.webp" alt="Sarvadhara Sai Web Designing logo"></div>
                       <i class="lid-e lid-top" aria-hidden="true"></i><i class="lid-e lid-l" aria-hidden="true"></i><i class="lid-e lid-r" aria-hidden="true"></i>
                       <div class="lap-face">
                         <i class="lap-cam" aria-hidden="true"></i>
