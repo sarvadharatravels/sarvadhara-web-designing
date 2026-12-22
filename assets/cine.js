@@ -283,11 +283,12 @@ if(prodForm) prodForm.addEventListener('submit',e=>{
   if(!phone&&!email) miss.push('your mobile number or email');
   if(email&&!emailOk(email)) miss.push('a valid email address');
   if(phone&&phone.replace(/\D/g,'').length<10) miss.push('a valid mobile number');
+  if(!$('#prodAgree').checked) miss.push('your agreement to the Terms & Conditions');
   if(miss.length){ err.hidden=false; err.textContent='Please add '+miss.join(', ')+'.'; return; }
   err.hidden=true;
   const it=SVCN[product]||{code:'SVC',group:''};
   const reference=window.SSWMail?SSWMail.ref(it.code):(it.code+'-'+Date.now().toString(36).toUpperCase());
-  const message=['Acknowledgement number: '+reference,'Service: '+product+(it.group?' ('+it.group+')':''),'Service code: '+it.code,'','What they need:',details,'','Name: '+name,'Mobile: '+(phone||'not given'),'Email: '+(email||'not given')].join('\n');
+  const message=['Acknowledgement number: '+reference,'Service: '+product+(it.group?' ('+it.group+')':''),'Service code: '+it.code,'','What they need:',details,'','Name: '+name,'Mobile: '+(phone||'not given'),'Email: '+(email||'not given'),'','Terms & Conditions: agreed (ticked before sending on '+new Date().toISOString()+', web.sarvadharasai.in/terms.html)'].join('\n');
   const subject='['+it.code+'] '+product+' – '+name+' – '+reference;
   const btn=$('#prodSend');
   btn.disabled=true; btn.textContent='Sending...';

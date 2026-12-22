@@ -137,3 +137,7 @@ body.at-panel #playFallback{display:none!important}
 .menu .menu-g{margin:12px 8px 4px;font:600 .64rem Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d9b36a}
 .menu button.web:after{content:" →";color:#d9b36a}
 @media (prefers-reduced-motion:reduce){.prodform,.pf-send:after{animation:none}}
+/* terms agreement tick box on the service form */
+.pf-agree{display:flex;align-items:flex-start;gap:10px;margin:14px 0 2px;color:#e7dac2;font-size:.86rem;line-height:1.5;cursor:pointer}
+.pf-agree input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:#d9b36a;cursor:pointer}
+.pf-agree a{color:#f6e3ad;text-decoration:underline;text-underline-offset:2px}

@@ -114,6 +114,8 @@ details.more>summary small{display:block;margin-top:4px;opacity:.75;line-height:
 details.more>summary:after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(217,179,106,.6);color:#d9b36a;font-size:1.2rem;transition:transform .3s}
 details.more[open]>summary:after{transform:translateY(-50%) rotate(45deg)}
 details.more>fieldset{margin:0 14px 14px}
+.opt.agree{align-items:flex-start;line-height:1.5}
+.opt.agree a{color:var(--gold2,#f3dfa8);text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -469,6 +471,7 @@ details.more>fieldset{margin:0 14px 14px}
   <fieldset data-sec="20. Confirmation" class="confirm">
     <legend><span>04</span>Send</legend>
     <label class="opt" style="margin-top:6px"><input type="checkbox" id="confirm" name="confirm" required>These details are correct and may be used to plan my website.</label>
+    <label class="opt agree" style="margin-top:6px"><input type="checkbox" id="agreeTerms" required><span>I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> of Sarvadhara Sai Web Designing.</span></label>
     <p class="err hide" id="formErr" role="alert"></p>
   </fieldset>
 
@@ -635,6 +638,7 @@ details.more>fieldset{margin:0 14px 14px}
     if(document.getElementById('draftFaq').checked || fs.length){ head('FAQs'); if(document.getElementById('draftFaq').checked) L.push('Please draft FAQs if left blank'); L=L.concat(fs); }
     if(val('else')){ head('Anything else'); L.push(val('else')); }
     head('Confirmation'); L.push(document.getElementById('confirm').checked?'I confirm the details are correct.':'Not confirmed');
+    L.push(document.getElementById('agreeTerms').checked?'Terms & Conditions: agreed (ticked before sending on '+new Date().toISOString()+', web.sarvadharasai.in/terms.html)':'Terms & Conditions: not agreed');
     return L.join('\n');
   }
 
@@ -667,8 +671,9 @@ details.more>fieldset{margin:0 14px 14px}
     [['biz','Business name'],['person','Your name'],['phone','Mobile / WhatsApp']].forEach(function(f){ if(!val(f[0])) miss.push(f[1]); });
     if(!val('email') || !emailOk(val('email'))) miss.push('Email');
     if(!document.getElementById('confirm').checked) miss.push('the confirmation tick');
+    if(!document.getElementById('agreeTerms').checked) miss.push('agreement to the Terms & Conditions');
     if(miss.length){ err.textContent='Please fill: '+miss.join(', ')+'.'; err.classList.remove('hide');
-      var first=!val('biz')?'biz':!val('person')?'person':!val('phone')?'phone':(!val('email')||!emailOk(val('email')))?'email':'confirm';
+      var first=!val('biz')?'biz':!val('person')?'person':!val('phone')?'phone':(!val('email')||!emailOk(val('email')))?'email':!document.getElementById('confirm').checked?'confirm':'agreeTerms';
       var el=document.getElementById(first); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'}); return; }
     err.classList.add('hide');
     if(!window.SSWMail){ err.textContent='This page could not prepare the email. Please write to info@sarvadharasai.in.'; err.classList.remove('hide'); return; }
