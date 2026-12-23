@@ -417,3 +417,31 @@
   Q('.S:not(.mo-static).L82 .hero.rv').forEach(function(h, i){ if (still(h) || drag || !shown(h) || !idle(h, 4000)) return; h.style.setProperty('--ry', (-30 + Math.sin(tt * 0.35 + i) * 22).toFixed(1) + 'deg'); });
  }, 100);
 })();
+
+/* Cabin Walk (L83): switch the cabin class, and walk down the aisle as the page scrolls */
+(function(){
+ 'use strict';
+ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var Q = function(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+ var still = function(el){ var r = el.closest('.S'); return reduce || !r || r.classList.contains('mo-static') || !!el.closest('.mini'); };
+ document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('.S.L83 .cw-tabs span') : null; if (!t) return;
+  Array.prototype.forEach.call(t.parentElement.children, function(x){ x.classList.toggle('on', x === t); });
+  var w = t.closest('.cw-walk'); w.setAttribute('data-c', t.getAttribute('data-c'));
+  var n = w.querySelector('.cw-nm'), d = w.querySelector('.cw-ds'); if (n) n.textContent = t.textContent; if (d) d.textContent = t.getAttribute('data-d');
+ });
+ function box(el){ var p = el.parentElement; while (p && p !== document.body){ var o = getComputedStyle(p).overflowY; if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 2) return p; p = p.parentElement; } return null; }
+ function tick(){
+  Q('.S.L83 [data-cw]').forEach(function(w){
+   if (still(w)){ w.classList.remove('go'); w.style.setProperty('--z', 0); return; }
+   w.classList.add('go');
+   var bx = box(w), vt = bx ? bx.getBoundingClientRect().top : 0, r = w.getBoundingClientRect(), st = w.querySelector('.cw-stage');
+   var p = Math.max(0, Math.min(1, (vt - r.top) / Math.max(1, r.height - (st ? st.offsetHeight : 600))));
+   w.style.setProperty('--z', p.toFixed(3));
+  });
+ }
+ var busy = false; function kick(){ if (busy) return; busy = true; requestAnimationFrame(function(){ busy = false; tick(); }); }
+ document.addEventListener('scroll', kick, { passive: true, capture: true }); window.addEventListener('resize', kick, { passive: true });
+ if (window.MutationObserver) new MutationObserver(kick).observe(document.documentElement, { childList: true, subtree: true });
+ kick();
+})();

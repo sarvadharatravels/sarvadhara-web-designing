@@ -97,6 +97,7 @@ In the Design Studio customers can filter templates by style (Premium, Animated,
 | T71 | L80 | Chef's Counter | Premium | One dish on a plate at a time, then pick your seats | Shows your best items one by one, then lets guests choose seats or slots. | Restaurants, chef tables, cafés, events, salons with time slots | P44 | assets/templates-fx.js → function L80 | assets/templates-fx.css (.S.L80); taps and effects in assets/templates-live.js |
 | T72 | L81 | Light Beam | Premium | Twisting beam of light behind a giant thin name | A bold, modern first look that makes a small company feel big. | IT services, AI and digital agencies, startups, consultancies | P45 | assets/templates-fx.js → function L81 | assets/templates-fx.css (.S.L81); taps and effects in assets/templates-live.js |
 | T73 | L82 | Room View | Premium | 3D room you drag to turn, with day and night lighting | Guests see the room from every side before they book. | Hotels, hostels, PGs, homestays, interior designers, real estate | P46 | assets/templates-fx.js → function L82 | assets/templates-fx.css (.S.L82); taps and effects in assets/templates-live.js |
+| T74 | L83 | Cabin Walk | Premium | Aerial plane over the clouds, then walk down the cabin aisle as you scroll | Customers step inside before they fly and pick the cabin that suits them. | Air ticketing, travel agencies, tour operators, bus and train operators | P47 | assets/templates-fx.js → function L83 | assets/templates-fx.css (.S.L83); class tabs and the scroll walk in assets/templates-live.js |
 
 Groups: Premium (3D depth, cinematic and reel-style effects, from the reels and posts shared), Animated, Interactive & Futuristic, Static & fast. T numbers follow the studio order and can change when templates are added; the L key never changes, so design codes always use the L key.
 
@@ -110,6 +111,6 @@ Taken from the reels and posts shared for the templates: P16 Plum Noir · P17 Bl
 
 Added with the Dec 2026 reel templates (T54 to T67): P31 Garden Lime · P32 Coach Red · P33 Stay Coral · P34 Fresh Green · P35 Moving Orange · P36 Ember Red · P37 Paw Teal · P38 Wine Noir · P39 Snack Yellow · P40 Lagoon
 
-Added with the 23 Dec 2026 reel templates (T68 to T73): P41 Starlit Night · P42 Build Red · P43 Cloud Sky · P44 Counter Indigo · P45 Beam Cobalt · P46 Room Coral
+Added with the 23 Dec 2026 reel templates (T68 to T74): P41 Starlit Night · P42 Build Red · P43 Cloud Sky · P44 Counter Indigo · P45 Beam Cobalt · P46 Room Coral · P47 Cabin Sky
 
 The hex values for every set are in PAL in assets/data.js. Old design codes keep working, because the first 16 numbers did not change.

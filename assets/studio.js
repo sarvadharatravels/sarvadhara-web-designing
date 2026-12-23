@@ -181,7 +181,8 @@ const META={
  L79:{pal:43,sig:'Plane over drifting clouds, trip search and a seat map',best:[G_STAY,G_SVC],for:'Travel agencies, air ticketing, bus operators, tour operators',why:'Visitors search a trip and pick their own seat, like a real booking site.'},
  L80:{pal:44,sig:'One dish on a plate at a time, then pick your seats',best:[G_FOOD,G_SVC,G_BEAUTY],for:'Restaurants, chef tables, cafés, events, salons with time slots',why:'Shows your best items one by one, then lets guests choose seats or slots.'},
  L81:{pal:45,sig:'Twisting beam of light behind a giant thin name',best:[G_SVC,G_EDU],for:'IT services, AI and digital agencies, startups, consultancies',why:'A bold, modern first look that makes a small company feel big.'},
- L82:{pal:46,sig:'3D room you drag to turn, with day and night lighting',best:[G_STAY,G_BUILD],for:'Hotels, hostels, PGs, homestays, interior designers, real estate',why:'Guests see the room from every side before they book.'}
+ L82:{pal:46,sig:'3D room you drag to turn, with day and night lighting',best:[G_STAY,G_BUILD],for:'Hotels, hostels, PGs, homestays, interior designers, real estate',why:'Guests see the room from every side before they book.'},
+ L83:{pal:47,sig:'Aerial plane over the clouds, then walk down the cabin aisle as you scroll',best:[G_STAY,G_SVC],for:'Air ticketing, travel agencies, tour operators, bus and train operators',why:'Customers step inside before they fly and pick the cabin that suits them.'}
 };
 const ALL_TPLS=DESIGNS.concat([
  {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
@@ -261,7 +262,8 @@ const ALL_TPLS=DESIGNS.concat([
  {k:'L79',name:'Sky Seats',desc:'Plane over clouds · trip search · seat map',pal:0,fx:1},
  {k:'L80',name:"Chef's Counter",desc:'One dish at a time · pick your seats',pal:0,fx:1},
  {k:'L81',name:'Light Beam',desc:'Twisting light beam · giant thin name',pal:0,fx:1},
- {k:'L82',name:'Room View',desc:'3D room · drag to turn · day and night',pal:0,fx:1}
+ {k:'L82',name:'Room View',desc:'3D room · drag to turn · day and night',pal:0,fx:1},
+ {k:'L83',name:'Cabin Walk',desc:'Aerial plane · walk the aisle · cabin classes',pal:0,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1,L59:1,L60:1,L63:1,L65:1,L66:1,L67:1,L68:1,L69:1,L70:1,L71:1,L73:1,L75:1,L78:1,L79:1,L80:1};
@@ -270,7 +272,7 @@ const FXT=['futuristic','animated'];
 /* every template belongs to exactly one style group */
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
  L20:['premium'],L21:['premium'],L22:['premium'],L23:['premium'],L24:['premium'],L25:['premium'],L26:['premium'],L27:['premium'],L28:['premium'],L29:['futuristic'],L30:['premium'],L31:['premium'],L32:['premium'],L33:['premium'],L34:['premium'],L35:['premium'],L36:['premium'],L37:['premium'],L38:['futuristic'],L39:['premium'],L40:['futuristic'],L41:['premium'],L42:['premium'],L43:['premium'],L44:['premium'],L45:['futuristic'],L46:['premium'],L47:['premium'],L48:['premium'],L49:['futuristic'],L50:['premium'],L51:['premium'],L52:['premium'],L53:['premium'],L54:['premium'],L55:['premium'],L56:['premium'],L57:['premium'],L58:['futuristic'],L59:['futuristic'],L60:['premium'],L61:['futuristic'],
- L62:['premium'],L63:['premium'],L64:['premium'],L65:['premium'],L66:['premium'],L67:['premium'],L68:['premium'],L69:['premium'],L70:['premium'],L71:['premium'],L72:['premium'],L73:['premium'],L74:['premium'],L75:['premium'],L76:['premium'],L77:['premium'],L78:['premium'],L79:['premium'],L80:['premium'],L81:['premium'],L82:['premium'],
+ L62:['premium'],L63:['premium'],L64:['premium'],L65:['premium'],L66:['premium'],L67:['premium'],L68:['premium'],L69:['premium'],L70:['premium'],L71:['premium'],L72:['premium'],L73:['premium'],L74:['premium'],L75:['premium'],L76:['premium'],L77:['premium'],L78:['premium'],L79:['premium'],L80:['premium'],L81:['premium'],L82:['premium'],L83:['premium'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
 const ORDER_KEYS=Object.keys(META).sort((x,y)=>{const g=k=>({static:0,animated:1,futuristic:2,premium:3})[(TAGS[k]||['futuristic'])[0]]; return g(x)-g(y)||(+x.slice(1))-(+y.slice(1));});
 const TPLS=ORDER_KEYS.map(k=>ALL_TPLS.find(d=>d.k===k)).filter(Boolean).map(d=>Object.assign(d,{pal:META[d.k].pal,sig:META[d.k].sig,best:META[d.k].best,for:META[d.k].for,why:META[d.k].why}));
