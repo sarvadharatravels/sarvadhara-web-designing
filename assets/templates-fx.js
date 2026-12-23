@@ -775,26 +775,18 @@ function L82(b,name){ const o=b[8], g=b[3];
  +'<section class="sec"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">Every room includes</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-/* ===== L83 Cabin Walk: an aerial plane over the clouds, then visitors walk down the cabin aisle as they scroll and switch the cabin class ===== */
+/* ===== L83 Cabin Walk: real cabin photos; visitors glide from the wing view down the aisle, through each cabin class, to a window seat as they scroll ===== */
 function L83(b,name){ const o=b[8], g=b[3];
- const P=(x,y,d)=>[(500+(x-500)*d).toFixed(1),(250+(y-250)*d).toFixed(1)];
- const poly=(pts,d,c)=>'<polygon class="'+c+'" points="'+pts.map(p=>P(p[0],p[1],d).join(',')).join(' ')+'"/>';
- let rows=''; for(let k=7;k>=0;k--){ const d=0.22+k*0.11;
-  rows+=poly([[90,345],[330,345],[330,560],[90,560]],d,'cw-st')+poly([[90,345],[330,345],[330,372],[90,372]],d,'cw-cu')+poly([[100,300],[320,300],[320,350],[100,350]],d,'cw-hd')
-       +poly([[670,345],[910,345],[910,560],[670,560]],d,'cw-st')+poly([[670,345],[910,345],[910,372],[670,372]],d,'cw-cu')+poly([[680,300],[900,300],[900,350],[680,350]],d,'cw-hd')
-       +'<rect class="cw-wn" x="'+P(14,170,d)[0]+'" y="'+P(14,170,d)[1]+'" width="'+(30*d).toFixed(1)+'" height="'+(70*d).toFixed(1)+'" rx="'+(12*d).toFixed(1)+'"/>'
-       +'<rect class="cw-wn" x="'+(+P(986,170,d)[0]-30*d).toFixed(1)+'" y="'+P(986,170,d)[1]+'" width="'+(30*d).toFixed(1)+'" height="'+(70*d).toFixed(1)+'" rx="'+(12*d).toFixed(1)+'"/>'; }
- const cls=[['Economy','Window or aisle · meal options · cabin bag'],['Premium economy','Extra legroom · wider seat · priority check-in'],['Business','Flat-bed seat · lounge access · priority boarding']];
+ const sc=[['economy','Economy','Window or aisle · meal options · cabin bag'],['premium','Premium economy','Extra legroom · wider seat · priority check-in'],['business','Business','Flat-bed seat · lounge access · priority boarding'],['window','Your window seat','Choose your seat when you book with '+name]];
  return '<div class="fxnav">'+nav(b,name)+'</div>'
- +'<div class="hero cw"><i class="cw-cl c1" aria-hidden="true"></i><i class="cw-cl c2" aria-hidden="true"></i>'
- +'<svg class="cw-plane" viewBox="0 0 300 300" aria-hidden="true"><path class="pb" d="M150 20 C160 20 166 34 166 54 L166 120 L280 170 L280 190 L166 160 L166 230 L200 256 L200 270 L150 258 L100 270 L100 256 L134 230 L134 160 L20 190 L20 170 L134 120 L134 54 C134 34 140 20 150 20Z"/><path class="pt" d="M150 24 C156 24 160 30 162 40 L138 40 C140 30 144 24 150 24Z"/><path class="pt" d="M100 256 L134 230 L134 240 L100 266Z M200 256 L166 230 L166 240 L200 266Z"/></svg>'
- +'<div class="cw-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>Step inside before you fly. Walk down the aisle, pick your cabin and see where you will sit.</p><span class="btn">'+esc(b[7])+'</span><small class="cw-down">Scroll to walk inside ↓</small></div></div>'
- +'<section class="cw-walk" data-cw style="--z:0"><div class="cw-stage"><svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
- +'<polygon class="cw-wall" points="0,0 380,190 380,330 0,560"/><polygon class="cw-wall" points="1000,0 620,190 620,330 1000,560"/><polygon class="cw-ceil" points="0,0 1000,0 620,190 380,190"/><polygon class="cw-floor" points="0,560 380,330 620,330 1000,560"/>'
- +'<polygon class="cw-isle" points="440,330 560,330 680,560 320,560"/><rect class="cw-end" x="380" y="190" width="240" height="140"/><rect class="cw-door" x="465" y="215" width="70" height="115" rx="6"/>'
- +'<g class="cw-g">'+rows+'</g><polygon class="cw-bin" points="0,0 380,190 380,205 0,90"/><polygon class="cw-bin" points="1000,0 620,190 620,205 1000,90"/></svg>'
- +'<div class="cw-tabs">'+cls.map((c,i)=>'<span data-c="'+i+'" data-d="'+c[1]+'"'+(i?'':' class="on"')+'>'+c[0]+'</span>').join('')+'</div>'
- +'<div class="cw-card"><b class="cw-nm">'+cls[0][0]+'</b><span class="cw-ds">'+cls[0][1]+'</span></div></div></section>'
+ +'<div class="hero cw"><div class="cw-bg">'+fill(img('cabin/sky'))+'</div>'
+ +'<div class="cw-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>Step inside before you fly. Walk down the aisle, see every cabin and pick where you will sit.</p><span class="btn">'+esc(b[7])+'</span><small class="cw-down">Scroll to step inside ↓</small></div></div>'
+ +'<section class="cw-walk" data-cw style="--z:0"><div class="cw-stage">'
+ +sc.map((s,i)=>'<div class="cw-sc'+(i?'':' on')+'" style="--i:'+i+'">'+fill(img('cabin/'+s[0]))+'</div>').join('')
+ +'<i class="cw-vig" aria-hidden="true"></i>'
+ +'<div class="cw-tabs">'+sc.slice(0,3).map((s,i)=>'<span data-c="'+i+'"'+(i?'':' class="on"')+'>'+s[1]+'</span>').join('')+'</div>'
+ +'<div class="cw-card">'+sc.map((s,i)=>'<div class="cw-cd'+(i?'':' on')+'"><b>'+esc(s[1])+'</b><span>'+esc(s[2])+'</span></div>').join('')+'</div>'
+ +'<div class="cw-bar"><i></i></div></div></section>'
  +'<section class="sec"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">Book with '+esc(name)+'</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 

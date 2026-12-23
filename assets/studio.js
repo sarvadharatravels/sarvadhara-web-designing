@@ -182,7 +182,7 @@ const META={
  L80:{pal:44,sig:'One dish on a plate at a time, then pick your seats',best:[G_FOOD,G_SVC,G_BEAUTY],for:'Restaurants, chef tables, cafés, events, salons with time slots',why:'Shows your best items one by one, then lets guests choose seats or slots.'},
  L81:{pal:45,sig:'Twisting beam of light behind a giant thin name',best:[G_SVC,G_EDU],for:'IT services, AI and digital agencies, startups, consultancies',why:'A bold, modern first look that makes a small company feel big.'},
  L82:{pal:46,sig:'3D room you drag to turn, with day and night lighting',best:[G_STAY,G_BUILD],for:'Hotels, hostels, PGs, homestays, interior designers, real estate',why:'Guests see the room from every side before they book.'},
- L83:{pal:47,sig:'Aerial plane over the clouds, then walk down the cabin aisle as you scroll',best:[G_STAY,G_SVC],for:'Air ticketing, travel agencies, tour operators, bus and train operators',why:'Customers step inside before they fly and pick the cabin that suits them.'}
+ L83:{pal:47,sig:'Real cabin photos: glide down the aisle through each class to a window seat',best:[G_STAY,G_SVC],for:'Air ticketing, travel agencies, tour operators, bus and train operators',why:'Customers step inside before they fly and pick the cabin that suits them.'}
 };
 const ALL_TPLS=DESIGNS.concat([
  {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
@@ -263,7 +263,7 @@ const ALL_TPLS=DESIGNS.concat([
  {k:'L80',name:"Chef's Counter",desc:'One dish at a time · pick your seats',pal:0,fx:1},
  {k:'L81',name:'Light Beam',desc:'Twisting light beam · giant thin name',pal:0,fx:1},
  {k:'L82',name:'Room View',desc:'3D room · drag to turn · day and night',pal:0,fx:1},
- {k:'L83',name:'Cabin Walk',desc:'Aerial plane · walk the aisle · cabin classes',pal:0,fx:1}
+ {k:'L83',name:'Cabin Walk',desc:'Real cabin photos · walk the aisle · cabin classes',pal:0,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
 const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1,L59:1,L60:1,L63:1,L65:1,L66:1,L67:1,L68:1,L69:1,L70:1,L71:1,L73:1,L75:1,L78:1,L79:1,L80:1};
