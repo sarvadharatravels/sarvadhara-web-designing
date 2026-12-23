@@ -154,6 +154,12 @@ const PAL=[
  {n:'Wine Noir',pri:'#8c1c2b',pri2:'#d8b26e',acc:'#0d0809',card:'#1a1113',bg:'#0d0809'},
  {n:'Snack Yellow',pri:'#e63946',pri2:'#ffd23f',acc:'#1b1b1b',card:'#fff7d6',bg:'#fffdf3'},
  {n:'Lagoon',pri:'#0ea5b7',pri2:'#ffe08a',acc:'#06222a',card:'#e8f7f9',bg:'#ffffff'},
+ {n:'Starlit Night',pri:'#ff8a7a',pri2:'#dfe6f5',acc:'#0b1a33',card:'#132a4f',bg:'#0b1a33'},
+ {n:'Build Red',pri:'#c8102e',pri2:'#e9e6e1',acc:'#1d1d1f',card:'#ecebe8',bg:'#ffffff'},
+ {n:'Cloud Sky',pri:'#ff6b4a',pri2:'#1e6fd9',acc:'#0d2140',card:'#eef4fc',bg:'#ffffff'},
+ {n:'Counter Indigo',pri:'#d7263d',pri2:'#f6e7cf',acc:'#14213d',card:'#f1f3f7',bg:'#ffffff'},
+ {n:'Beam Cobalt',pri:'#1235d6',pri2:'#d8ff3d',acc:'#0a1f86',card:'#ffffff',bg:'#1235d6'},
+ {n:'Room Coral',pri:'#ff7a59',pri2:'#33b5a6',acc:'#16171b',card:'#22242a',bg:'#16171b'},
 ];
 /* colour moods that suit each business, best first */
 const BIZPAL={hotel:[0,12,2],resort:[13,7,0,25,40],homestay:[9,12,0,19,25,33],travel:[13,2,5,25,40],carrental:[10,2,3,32],tours:[9,5,13,25,40],

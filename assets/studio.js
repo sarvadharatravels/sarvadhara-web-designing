@@ -175,7 +175,13 @@ const META={
  L73:{pal:37,sig:'Round photo in a soft blob, bubbles, before / after switch',best:[G_BEAUTY,G_SHOP,G_HEALTH],for:'Pet grooming, salons, spas, vets, cleaning',why:'Friendly and fun, it shows the result your customers come for.'},
  L74:{pal:38,sig:'Candle-lit first screen, reservation bar, courses line',best:[G_FOOD,G_SVC],for:'Fine dining, restaurants, banquet halls, caterers',why:'Sets the mood of an evening out before guests even arrive.'},
  L75:{pal:39,sig:'Product in a bright circle, pieces burst out, flavour buttons',best:[G_FOOD,G_SHOP],for:'Snacks, sweets, chips, juices, packaged products',why:'Loud and tasty, it makes one product impossible to miss.'},
- L76:{pal:40,sig:'Grey everyday scene opens into a bright getaway as you scroll',best:[G_STAY],for:'Travel agencies, tour operators, resorts, holiday packages',why:'Sells the feeling of escaping, which is what travellers really buy.'}
+ L76:{pal:40,sig:'Grey everyday scene opens into a bright getaway as you scroll',best:[G_STAY],for:'Travel agencies, tour operators, resorts, holiday packages',why:'Sells the feeling of escaping, which is what travellers really buy.'},
+ L77:{pal:41,sig:'Night sky with twinkling and shooting stars over the hills',best:[G_STAY],for:'Homestays, hill resorts, camping, tour packages, stargazing stays',why:'Sells the quiet, magical night your guests are really coming for.'},
+ L78:{pal:42,sig:'Photo builds from blueprint to finished, stage by stage',best:[G_BUILD,G_SVC],for:'Builders, renovation, interior designers, tiling, painting',why:'Shows how you work from plan to finish, so customers trust the process.'},
+ L79:{pal:43,sig:'Plane over drifting clouds, trip search and a seat map',best:[G_STAY,G_SVC],for:'Travel agencies, air ticketing, bus operators, tour operators',why:'Visitors search a trip and pick their own seat, like a real booking site.'},
+ L80:{pal:44,sig:'One dish on a plate at a time, then pick your seats',best:[G_FOOD,G_SVC,G_BEAUTY],for:'Restaurants, chef tables, cafés, events, salons with time slots',why:'Shows your best items one by one, then lets guests choose seats or slots.'},
+ L81:{pal:45,sig:'Twisting beam of light behind a giant thin name',best:[G_SVC,G_EDU],for:'IT services, AI and digital agencies, startups, consultancies',why:'A bold, modern first look that makes a small company feel big.'},
+ L82:{pal:46,sig:'3D room you drag to turn, with day and night lighting',best:[G_STAY,G_BUILD],for:'Hotels, hostels, PGs, homestays, interior designers, real estate',why:'Guests see the room from every side before they book.'}
 };
 const ALL_TPLS=DESIGNS.concat([
  {k:'L13',name:'Bento Grid',desc:'Modern tiles · bold type',pal:0,fx:0},
@@ -249,22 +255,30 @@ const ALL_TPLS=DESIGNS.concat([
  {k:'L73',name:'Makeover',desc:'Soft blob photo · bubbles · before / after',pal:0,fx:1},
  {k:'L74',name:'Dining Noir',desc:'Candle-lit hero · reservation bar · courses',pal:0,fx:1},
  {k:'L75',name:'Snack Burst',desc:'Product burst · giant word · flavour buttons',pal:0,fx:1},
- {k:'L76',name:'Escape',desc:'Everyday to getaway · opens as you scroll',pal:0,fx:1}
+ {k:'L76',name:'Escape',desc:'Everyday to getaway · opens as you scroll',pal:0,fx:1},
+ {k:'L77',name:'Starlit',desc:'Night sky · shooting stars · enquiry pill',pal:0,fx:1},
+ {k:'L78',name:'Build Story',desc:'Blueprint to finished · tap the stages',pal:0,fx:1},
+ {k:'L79',name:'Sky Seats',desc:'Plane over clouds · trip search · seat map',pal:0,fx:1},
+ {k:'L80',name:"Chef's Counter",desc:'One dish at a time · pick your seats',pal:0,fx:1},
+ {k:'L81',name:'Light Beam',desc:'Twisting light beam · giant thin name',pal:0,fx:1},
+ {k:'L82',name:'Room View',desc:'3D room · drag to turn · day and night',pal:0,fx:1}
 ]);
 DESIGNS.forEach(d=>{d.fx=d.k==='L2'?1:0;});
-const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1,L59:1,L60:1,L63:1,L65:1,L66:1,L67:1,L68:1,L69:1,L70:1,L71:1,L73:1,L75:1};
+const LIGHT={L1:1,L3:1,L4:1,L13:1,L14:1,L15:1,L16:1,L17:1,L18:1,L19:1,L59:1,L60:1,L63:1,L65:1,L66:1,L67:1,L68:1,L69:1,L70:1,L71:1,L73:1,L75:1,L78:1,L79:1,L80:1};
 /* style tags: what each template is good for */
 const FXT=['futuristic','animated'];
 /* every template belongs to exactly one style group */
 const TAGS={L1:['animated'],L2:['animated'],L5:['animated'],L6:['animated'],L7:['animated'],L8:['animated'],L9:['animated'],L10:['animated'],L11:['animated'],L12:['animated'],L13:['animated'],L16:['animated'],L17:['animated'],
  L20:['premium'],L21:['premium'],L22:['premium'],L23:['premium'],L24:['premium'],L25:['premium'],L26:['premium'],L27:['premium'],L28:['premium'],L29:['futuristic'],L30:['premium'],L31:['premium'],L32:['premium'],L33:['premium'],L34:['premium'],L35:['premium'],L36:['premium'],L37:['premium'],L38:['futuristic'],L39:['premium'],L40:['futuristic'],L41:['premium'],L42:['premium'],L43:['premium'],L44:['premium'],L45:['futuristic'],L46:['premium'],L47:['premium'],L48:['premium'],L49:['futuristic'],L50:['premium'],L51:['premium'],L52:['premium'],L53:['premium'],L54:['premium'],L55:['premium'],L56:['premium'],L57:['premium'],L58:['futuristic'],L59:['futuristic'],L60:['premium'],L61:['futuristic'],
- L62:['premium'],L63:['premium'],L64:['premium'],L65:['premium'],L66:['premium'],L67:['premium'],L68:['premium'],L69:['premium'],L70:['premium'],L71:['premium'],L72:['premium'],L73:['premium'],L74:['premium'],L75:['premium'],L76:['premium'],
+ L62:['premium'],L63:['premium'],L64:['premium'],L65:['premium'],L66:['premium'],L67:['premium'],L68:['premium'],L69:['premium'],L70:['premium'],L71:['premium'],L72:['premium'],L73:['premium'],L74:['premium'],L75:['premium'],L76:['premium'],L77:['premium'],L78:['premium'],L79:['premium'],L80:['premium'],L81:['premium'],L82:['premium'],
  L3:['static'],L4:['static'],L14:['static'],L15:['static'],L18:['static'],L19:['static']};
 const ORDER_KEYS=Object.keys(META).sort((x,y)=>{const g=k=>({static:0,animated:1,futuristic:2,premium:3})[(TAGS[k]||['futuristic'])[0]]; return g(x)-g(y)||(+x.slice(1))-(+y.slice(1));});
 const TPLS=ORDER_KEYS.map(k=>ALL_TPLS.find(d=>d.k===k)).filter(Boolean).map(d=>Object.assign(d,{pal:META[d.k].pal,sig:META[d.k].sig,best:META[d.k].best,for:META[d.k].for,why:META[d.k].why}));
 
 const CATS=[['all','All'],['premium','Premium'],['animated','Animated'],['futuristic','Interactive & Futuristic'],['static','Static & fast']];
 const CATN=Object.fromEntries(CATS);
+const BCATS=[['all','All businesses'],[G_STAY,'Stay & travel'],[G_FOOD,'Food & grocery'],[G_SHOP,'Shops & products'],[G_BUILD,'Build & property'],[G_EDU,'Education'],[G_HEALTH,'Health & care'],[G_BEAUTY,'Beauty & fitness'],[G_SVC,'Services']];
+let bizFilter='all';
 const MOTION={static:'Static',subtle:'Subtle',lively:'Lively'};
 const motionOf=k=>S.motion||((TAGS[k]||[])[0]==='static'?'static':'lively');
 const isDark=k=>!LIGHT[k];
@@ -363,12 +377,15 @@ function drawDesigns(){
  const order=TPLS.map((d,i)=>i).sort((x,y)=>{ const a=rec.indexOf(TPLS[x].k), c=rec.indexOf(TPLS[y].k); return (a<0?99:a)-(c<0?99:c) || x-y; });
  $('#designs').innerHTML=order.map(i=>{ const d=TPLS[i];
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
+  if(bizFilter!=='all'&&!(d.best||[]).includes(bizFilter)) return '';
   const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
   const fx=d.k in FX;
   return '<button type="button" class="dz tpl'+(i===S.dz?' on':'')+'" data-d="'+i+'" aria-pressed="'+(i===S.dz)+'"><div class="th">'+'<div class="mini" data-i="'+i+'"></div>'+'<span class="no">T'+String(i+1).padStart(2,'0')+'</span>'+(({premium:'<span class="fxb prem">&#9733; PREMIUM</span>',futuristic:'<span class="fxb">INTERACTIVE</span>',animated:'<span class="fxb anim">ANIMATED</span>',static:'<span class="fxb stat">STATIC &amp; FAST</span>'})[(TAGS[d.k]||[])[0]]||'')+(i===S.dz?'<span class="pick">✓ Selected</span>':best)+'</div><div class="meta"><b>'+esc(d.name)+'</b><small class="sig">&#10022; '+esc(d.sig||d.desc)+'</small>'+(d.why?'<p class="why">'+esc(d.why)+'</p>':'')+(d.for?'<small class="for">Best for: '+esc(d.for)+'</small>':'')+'</div></button>';
  }).join('');
  watchMinis();
- const tc=$('#tplcount'); if(tc) tc.textContent=$('#designs').children.length+' of '+TPLS.length+' templates';
+ const shownN=$('#designs').children.length;
+ if(!shownN) $('#designs').innerHTML='<p class="tnone">No templates match both filters. Try another style or business.</p>';
+ const tc=$('#tplcount'); if(tc) tc.textContent=shownN+' of '+TPLS.length+' templates';
  fitThumbs();
 }
 function drawPal(){ const mn=$('#moodname'); if(mn) mn.textContent=PAL[S.pal].n; $('#pal').innerHTML=PAL.map((p,i)=>'<button type="button" class="'+(i===S.pal?'on':'')+'" data-p="'+i+'" title="'+esc(p.n)+'" aria-label="'+esc(p.n)+'"><i style="background:linear-gradient(135deg,'+p.pri+' 0 55%,'+p.pri2+' 55% 80%,'+p.acc+' 80%)"></i></button>').join(''); }
@@ -386,6 +403,8 @@ function drawMotion(){ const k=TPLS[S.dz].k, m=motionOf(k); document.querySelect
 $('#motion').addEventListener('click',e=>{const el=e.target.closest('[data-mo]');if(!el)return;S.motion=el.dataset.mo;drawMotion();render(true);});
 $('#motionAuto').addEventListener('click',()=>{S.motion=null;drawMotion();render(true);});
 $('#tfilter').addEventListener('click',e=>{const el=e.target.closest('[data-f]');if(!el)return;tplFilter2=el.dataset.f;$('#tfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===el));drawDesigns();});
+$('#bfilter').innerHTML=BCATS.map(c=>'<button type="button" class="chip'+(c[0]==='all'?' on':'')+'" data-b="'+esc(c[0])+'" aria-pressed="'+(c[0]==='all')+'">'+esc(c[1])+'</button>').join('');
+$('#bfilter').addEventListener('click',e=>{const el=e.target.closest('[data-b]');if(!el)return;bizFilter=el.dataset.b;$('#bfilter').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===el);x.setAttribute('aria-pressed',String(x===el));});drawDesigns();});
 $('#pal').addEventListener('click',e=>{const el=e.target.closest('[data-p]');if(!el)return;S.pal=+el.dataset.p;S.palUser=true;drawPal();drawDesigns();render(true);});
 let thumbT;
 $('#bname').addEventListener('input',e=>{S.name=e.target.value.trim();render(false);clearTimeout(thumbT);thumbT=setTimeout(drawDesigns,350);});

@@ -702,5 +702,78 @@ function L76(b,name){ const o=b[8], g=b[3];
  +'<section class="sec es-pk"><div class="wrap"><div class="kick">Where to next</div><h2 style="margin:8px 0 24px">Pick your escape</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62,L63,L64,L65,L66,L67,L68,L69,L70,L71,L72,L73,L74,L75,L76};
+/* ======================= Templates from the reels shared on 23 Dec 2026 (L77 - L82) ======================= */
+const starField=(n,seed)=>{let s=seed,h='';for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const x=s/233280;s=(s*9301+49297)%233280;const y=s/233280;h+='<i style="left:'+(x*100).toFixed(1)+'%;top:'+(y*62).toFixed(1)+'%;--d:'+(i%5)*0.7+'s;--z:'+(1+i%3)+'px"></i>';}return h;};
+
+/* ===== L77 Starlit: a night sky with twinkling stars and shooting stars over layered hills, a lit window photo and an enquiry pill ===== */
+function L77(b,name){ const o=b[8], g=b[3];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero ns"><div class="ns-sky" aria-hidden="true">'+starField(46,7)+'</div><i class="ns-shoot" aria-hidden="true"></i><i class="ns-shoot s2" aria-hidden="true"></i>'
+ +'<svg class="ns-hills" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 190 L150 100 L280 160 L430 60 L580 150 L720 80 L880 160 L1020 70 L1200 170 V320 H0Z"/><path class="h2" d="M0 240 L170 160 L340 220 L520 140 L700 230 L860 150 L1040 220 L1200 180 V320 H0Z"/><path class="h3" d="M0 290 C220 250 400 290 620 262 S1000 250 1200 280 V320 H0Z"/></svg>'
+ +'<div class="ns-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>'+esc(o[0])+' · '+esc(o[1])+' · '+esc(o[2])+'</p>'
+ +'<div class="ns-pill"><span>Your name</span><span>Phone or email</span><b class="btn">'+esc(b[7])+'</b></div></div>'
+ +'<div class="ns-win">'+fill(img(g))+'<i class="ns-glow"></i></div></div>'
+ +'<section class="sec ns-st"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">Nights and mornings with '+esc(name)+'</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L78 Build Story: the photo builds from a blueprint to the finished result, one stage at a time; tap a stage to jump to it ===== */
+function L78(b,name){ const o=b[8], g=b[3];
+ return '<nav class="bs-nav"><b><i>'+b[4]+'</i>'+esc(name)+'</b><div class="links bs-links"><span>'+svcWord(b)+'</span><span>Process</span><span>Projects</span><span>About</span></div><i class="btn">'+esc(b[7])+'</i><div class="burger">☰</div></nav>'
+ +'<div class="hero bs" data-bs style="--s:1"><div class="bs-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>Every project starts as a plan. Watch it come together, stage by stage, the way we build it.</p><span class="btn">'+esc(b[7])+'</span></div>'
+ +'<div class="bs-stage"><div class="bs-plan">'+fill(img(g))+'</div><div class="bs-real">'+fill(img(g))+'</div><i class="bs-grid" aria-hidden="true"></i><span class="bs-tag">Stage <b class="bs-n">2</b> of 5</span></div>'
+ +'<ol class="bs-steps">'+o.slice(0,5).map((x,i)=>'<li data-i="'+i+'"'+(i===1?' class="on"':'')+'><em>'+String(i+1).padStart(2,'0')+'</em><b>'+esc(x)+'</b></li>').join('')+'</ol></div>'
+ +'<section class="bs-nums"><div class="wrap bs-row"><div><b>650+</b><small>projects finished</small></div><div><b>3 weeks</b><small>typical timeline</small></div><div><b>2 years</b><small>workmanship guarantee</small></div></div></section>'
+ +'<section class="sec"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">One team, start to finish</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L79 Sky Seats: a plane glides over drifting clouds with a trip search bar, then a seat map where visitors pick their seat ===== */
+function L79(b,name){ const o=b[8], g=b[3], taken=['1B','2E','3A','3C','5D','6F','7B','8E'];
+ let seats=''; for(let r=1;r<=8;r++){ 'ABCDEF'.split('').forEach((c,i)=>{ if(i===3) seats+='<em>'+r+'</em>'; const id=r+c; seats+='<span'+(taken.includes(id)?' class="x"':id==='4A'?' class="on"':'')+'>'+id+'</span>'; }); }
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero sk2"><i class="sk2-cl c1" aria-hidden="true"></i><i class="sk2-cl c2" aria-hidden="true"></i>'
+ +'<svg class="sk2-plane" viewBox="0 0 600 220" aria-hidden="true"><path class="bd" d="M40 120 C40 104 70 96 120 96 L470 96 C520 96 560 104 580 118 C560 130 520 140 470 140 L120 140 C70 140 40 134 40 120Z"/><path class="ck" d="M470 96 C500 96 540 102 566 112 L540 112 C520 106 496 104 470 104Z"/><path class="wg" d="M250 120 L180 200 L220 200 L330 128Z"/><path class="wg" d="M260 100 L210 50 L240 50 L320 98Z"/><path class="tl" d="M70 98 L40 40 L74 40 L120 98Z"/><path class="ln" d="M120 140 L470 140"/></svg>'
+ +'<div class="sk2-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1></div>'
+ +'<div class="sk2-bar"><div><small>From</small><b>Chennai</b></div><div><small>To</small><b>Where to?</b></div><div><small>Date</small><b>Choose a date</b></div><div><small>Travellers</small><b>2 adults</b></div><span class="btn">'+esc(b[7])+'</span></div></div>'
+ +'<section class="sec sk2-seat"><div class="wrap sk2-split"><div><div class="kick">Your seat</div><h2>Pick the seat you actually want</h2><p>Window for the view, aisle for long legs. Tap a free seat and we hold it with your booking.</p>'
+ +'<div class="sk2-card"><b class="sk2-id">Seat 4A</b><span class="sk2-ds">Window · Free to select</span></div>'
+ +'<div class="sk2-leg"><span><i></i>Free</span><span><i class="x"></i>Taken</span><span><i class="on"></i>Your seat</span></div></div>'
+ +'<div class="sk2-cabin"><div class="sk2-map">'+seats+'</div></div></div></section>'
+ +'<section class="sec"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">Where we can take you</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L80 Chef's Counter: one item at a time on a round plate with arrows, a feature circle, and numbered seats or slots to pick ===== */
+function L80(b,name){ const o=b[8], g=b[3], taken=[1,2,7];
+ return '<nav class="cc-nav"><b><i>'+b[4]+'</i>'+esc(name)+'</b><div class="links cc-links"><span>'+svcWord(b)+'</span><span>Experience</span><span>Visit</span></div><i class="btn">'+esc(b[7])+'</i><div class="burger">☰</div></nav>'
+ +'<div class="hero cc" data-cc style="--k:0"><div class="cc-track">'+o.slice(0,4).map((x,i)=>'<div class="cc-it'+(i?'':' on')+'"><small>'+esc(b[1])+'</small><h1>'+esc(x)+'</h1><div class="cc-plate">'+fill(img(svcPic(b,i)))+'</div><p>'+esc(x)+' at '+esc(name)+'</p></div>').join('')+'</div>'
+ +'<div class="cc-ctl"><i class="cc-prev">←</i><span class="cc-dots">'+[0,1,2,3].map(i=>'<em'+(i?'':' class="on"')+'></em>').join('')+'</span><i class="cc-next">→</i></div></div>'
+ +'<section class="cc-feat"><div class="cc-circ"><div class="kick">The experience</div><h2>'+esc(o[0])+'</h2><p>'+T(b)+'</p><span class="btn w">Choose seats</span></div></section>'
+ +'<section class="cc-seats"><div class="cc-bg">'+fill(img(g))+'</div><div class="wrap"><h2>Choose your seats</h2><p class="cc-sub">Tap the free seats you want</p>'
+ +'<div class="cc-row">'+[1,2,3,4,5,6,7,8].map(n=>'<span'+(taken.includes(n)?' class="x"':'')+'>'+String(n).padStart(2,'0')+'</span>').join('')+'</div>'
+ +'<div class="cc-sum"><div><small>Seats</small><b class="cc-picked">None yet</b></div><div><small>When</small><b>Saturday · 8:00 p.m.</b></div><span class="btn">'+esc(b[7])+'</span></div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L81 Light Beam: a twisting beam of light behind a giant thin name, on a bold colour field ===== */
+function L81(b,name){ const o=b[8], g=b[3];
+ const strands=[0,1,2,3,4,5,6,7,8,9].map(i=>'<i style="--i:'+i+'"></i>').join('');
+ return '<nav class="lb2-nav"><b><i>'+b[4]+'</i>'+esc(name)+'</b><div class="links lb2-links"><span>'+svcWord(b)+'</span><span>How we work</span><span>FAQ</span></div><i class="btn">Get in touch</i><div class="burger">☰</div></nav>'
+ +'<div class="hero lb2"><div class="lb2-beam" aria-hidden="true">'+strands+'<b class="lb2-core"></b></div>'
+ +'<div class="lb2-top"><h1>'+T(b)+'</h1><div class="lb2-r"><p>'+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+', built around how you already work.</p><span class="btn">'+esc(b[7])+'</span></div></div>'
+ +'<div class="lb2-mark">'+esc((String(name).split(/\s+/).find(w=>!/^(the|and|of|a|an|sri|shri)$/i.test(w))||String(name)).slice(0,10))+'</div></div>'
+ +'<section class="sec lb2-sv"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">What we do for you</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +'<section class="sec lb2-how"><div class="wrap"><div class="kick">How we work</div><h2 style="margin:8px 0 22px">From first call to finished work</h2>'
+ +[['First call',18],['Plan',36],['Build',70],['Launch',88],['Support',100]].map(x=>'<div class="lb2-bar"><span>'+x[0]+'</span><div><i style="width:'+x[1]+'%"></i></div></div>').join('')+'</div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L82 Room View: a 3D room built from your photos; drag to turn it, switch day and night, and pick a room ===== */
+function L82(b,name){ const o=b[8], g=b[3];
+ const room=(k)=>'<div class="rv-room'+(k?'':' on')+'" data-k="'+k+'"><div class="rv-floor"><i class="rv-rug"></i></div><div class="rv-back">'+fill(img(k?svcPic(b,k):g))+'<i class="rv-win"></i></div><div class="rv-left">'+fill(img(svcPic(b,k+2)))+'</div><div class="rv-bed"><i></i></div><div class="rv-desk"></div></div>';
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero rv" style="--ry:-28deg"><div class="rv-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>Turn the room, switch the lights and see exactly what you are booking.</p>'
+ +'<div class="rv-tabs">'+o.slice(0,3).map((x,i)=>'<span data-k="'+i+'"'+(i?'':' class="on"')+'>'+esc(x)+'</span>').join('')+'</div>'
+ +'<div class="rv-dn"><span class="on" data-v="day">Day</span><span data-v="night">Night</span></div><span class="btn">'+esc(b[7])+'</span></div>'
+ +'<div class="rv-view"><div class="rv-cube">'+room(0)+room(1)+room(2)+'</div><i class="rv-dark"></i><small class="rv-hint">Drag to look around</small></div></div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">Every room includes</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62,L63,L64,L65,L66,L67,L68,L69,L70,L71,L72,L73,L74,L75,L76,L77,L78,L79,L80,L81,L82};
 };

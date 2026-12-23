@@ -33,10 +33,10 @@
 @font-face{font-family:Cormorant;src:url(assets/fonts/Cormorant-Italic.woff2) format('woff2'),url(assets/fonts/Cormorant-Italic.ttf) format('truetype');font-style:italic;font-display:swap}
 </style>
 <link rel="stylesheet" href="assets/studio-inline.css?v=3">
-<link rel="stylesheet" href="assets/templates-fx.css?v=19">
+<link rel="stylesheet" href="assets/templates-fx.css?v=20">
 <link rel="stylesheet" href="assets/dashboard.css?v=7">
 <link rel="stylesheet" href="assets/templates-plus.css?v=3">
-<link rel="stylesheet" href="assets/studio3d.css?v=24">
+<link rel="stylesheet" href="assets/studio3d.css?v=25">
 <link rel="stylesheet" href="assets/site.css?v=1">
 <link rel="stylesheet" href="assets/cine.css?v=26">
 </head>
@@ -80,7 +80,7 @@
         <a class="dashcard" href="#contact" data-go="contact"><span class="n">03</span><b>Contact form</b><small>Complete the website requirement form with your contact details and email. Any design you chose is sent with it.</small><span class="go">Fill the form &rarr;</span></a>
       </div>
       <button type="button" class="dashskip" id="skipDash">Skip the dashboard and fill the requirement form</button>
-      <div class="dashstats"><div><b>102</b><span>Business types</span></div><div><b>67</b><span>Ready-made templates</span></div><div><b id="dashN">6,834</b><span>Ready-made designs</span></div></div>
+      <div class="dashstats"><div><b>102</b><span>Business types</span></div><div><b>73</b><span>Ready-made templates</span></div><div><b id="dashN">7,446</b><span>Ready-made designs</span></div></div>
       <button type="button" class="dashreplay" data-go="opening">&#8635; Watch the opening film again</button>
     </div>
   </section>
@@ -133,6 +133,8 @@
             <div class="s3head"><h2>Pick a template</h2><span id="tplcount"></span></div>
             <p class="s3hint2">What style do you like?</p>
             <div class="chips tchips" id="tfilter" role="group" aria-label="Template styles"></div>
+            <p class="s3hint2">Which business is it for?</p>
+            <div class="chips tchips" id="bfilter" role="group" aria-label="Business types"></div>
             <div class="tplgrid" id="designs"></div>
           </div>
           <div class="s3pane" data-pane="style">
@@ -277,12 +279,12 @@
 
 
 <script src="assets/services.js?v=1"></script>
-<script src="assets/data.js?v=3"></script>
-<script src="assets/templates-fx.js?v=15"></script>
-<script src="assets/templates-live.js?v=3"></script>
+<script src="assets/data.js?v=4"></script>
+<script src="assets/templates-fx.js?v=16"></script>
+<script src="assets/templates-live.js?v=4"></script>
 <script src="assets/templates-plus.js?v=3"></script>
 <script src="assets/enquiry-mail.js?v=8"></script>
-<script src="assets/studio.js?v=39"></script>
+<script src="assets/studio.js?v=40"></script>
 <script>
 /* studio.js looks for #studio; the scene id is #studio, so point the tabs at the inner shell */
 (function(){})();

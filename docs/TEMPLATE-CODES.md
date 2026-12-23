@@ -20,6 +20,8 @@ The email also has an **Open this exact design** link that reopens the same desi
 
 ## All templates
 
+In the Design Studio customers can filter templates by style (Premium, Animated, Interactive & Futuristic, Static & fast) and by business type (Stay & travel, Food & grocery, Shops & products, Build & property, Education, Health & care, Beauty & fitness, Services). The business filter uses the groups in each template's `best` list in assets/studio.js.
+
 | No. | Key | Name | Group | Signature | Why choose it | Best for | Colour set | Layout code | Styles |
 |---|---|---|---|---|---|---|---|---|---|
 | T01 | L4 | Horizon Editorial | Static & fast | Magazine layout | Reads like a premium magazine, made for businesses with a story and good photos. | Builders, architects, interior designers | P1 | assets/studio.js → function L4 | assets/site.css (.S.L4) |
@@ -89,6 +91,12 @@ The email also has an **Open this exact design** link that reopens the same desi
 | T65 | L74 | Dining Noir | Premium | Candle-lit first screen, reservation bar, courses line | Sets the mood of an evening out before guests even arrive. | Fine dining, restaurants, banquet halls, caterers | P38 | assets/templates-fx.js → function L74 | assets/templates-fx.css (.S.L74); taps and scroll effects in assets/templates-live.js |
 | T66 | L75 | Snack Burst | Premium | Product in a bright circle, pieces burst out, flavour buttons | Loud and tasty, it makes one product impossible to miss. | Snacks, sweets, chips, juices, packaged products | P39 | assets/templates-fx.js → function L75 | assets/templates-fx.css (.S.L75); taps and scroll effects in assets/templates-live.js |
 | T67 | L76 | Escape | Premium | Grey everyday scene opens into a bright getaway as you scroll | Sells the feeling of escaping, which is what travellers really buy. | Travel agencies, tour operators, resorts, holiday packages | P40 | assets/templates-fx.js → function L76 | assets/templates-fx.css (.S.L76); taps and scroll effects in assets/templates-live.js |
+| T68 | L77 | Starlit | Premium | Night sky with twinkling and shooting stars over the hills | Sells the quiet, magical night your guests are really coming for. | Homestays, hill resorts, camping, tour packages, stargazing stays | P41 | assets/templates-fx.js → function L77 | assets/templates-fx.css (.S.L77); taps and effects in assets/templates-live.js |
+| T69 | L78 | Build Story | Premium | Photo builds from blueprint to finished, stage by stage | Shows how you work from plan to finish, so customers trust the process. | Builders, renovation, interior designers, tiling, painting | P42 | assets/templates-fx.js → function L78 | assets/templates-fx.css (.S.L78); taps and effects in assets/templates-live.js |
+| T70 | L79 | Sky Seats | Premium | Plane over drifting clouds, trip search and a seat map | Visitors search a trip and pick their own seat, like a real booking site. | Travel agencies, air ticketing, bus operators, tour operators | P43 | assets/templates-fx.js → function L79 | assets/templates-fx.css (.S.L79); taps and effects in assets/templates-live.js |
+| T71 | L80 | Chef's Counter | Premium | One dish on a plate at a time, then pick your seats | Shows your best items one by one, then lets guests choose seats or slots. | Restaurants, chef tables, cafés, events, salons with time slots | P44 | assets/templates-fx.js → function L80 | assets/templates-fx.css (.S.L80); taps and effects in assets/templates-live.js |
+| T72 | L81 | Light Beam | Premium | Twisting beam of light behind a giant thin name | A bold, modern first look that makes a small company feel big. | IT services, AI and digital agencies, startups, consultancies | P45 | assets/templates-fx.js → function L81 | assets/templates-fx.css (.S.L81); taps and effects in assets/templates-live.js |
+| T73 | L82 | Room View | Premium | 3D room you drag to turn, with day and night lighting | Guests see the room from every side before they book. | Hotels, hostels, PGs, homestays, interior designers, real estate | P46 | assets/templates-fx.js → function L82 | assets/templates-fx.css (.S.L82); taps and effects in assets/templates-live.js |
 
 Groups: Premium (3D depth, cinematic and reel-style effects, from the reels and posts shared), Animated, Interactive & Futuristic, Static & fast. T numbers follow the studio order and can change when templates are added; the L key never changes, so design codes always use the L key.
 
@@ -101,5 +109,7 @@ P0 Royal Gold · P1 Emerald · P2 Ocean Blue · P3 Ruby · P4 Neon Violet · P5 
 Taken from the reels and posts shared for the templates: P16 Plum Noir · P17 Bloom Blush · P18 Ayurveda Leaf · P19 Olive Sand · P20 Racing Red · P21 Lava Pop · P22 Lamp Cyan · P23 Aurora Mint · P24 Gold Spotlight · P25 Sunset Sky · P26 Frost Glass · P27 Keynote Blue · P28 Neon Lime · P29 Graph Blue · P30 Terracotta
 
 Added with the Dec 2026 reel templates (T54 to T67): P31 Garden Lime · P32 Coach Red · P33 Stay Coral · P34 Fresh Green · P35 Moving Orange · P36 Ember Red · P37 Paw Teal · P38 Wine Noir · P39 Snack Yellow · P40 Lagoon
+
+Added with the 23 Dec 2026 reel templates (T68 to T73): P41 Starlit Night · P42 Build Red · P43 Cloud Sky · P44 Counter Indigo · P45 Beam Cobalt · P46 Room Coral
 
 The hex values for every set are in PAL in assets/data.js. Old design codes keep working, because the first 16 numbers did not change.

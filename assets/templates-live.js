@@ -356,3 +356,64 @@
  }
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kick); else kick();
 })();
+
+/* Live effects for the templates from the reels shared on 23 Dec 2026 (L77 - L82): build stages, seat maps,
+   counter carousel and seats, and the 3D room (drag, rooms, day and night). Same rules as above: taps always work,
+   automatic movement is skipped in the static style and for visitors who ask for less motion. */
+(function(){
+ 'use strict';
+ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var Q = function(sel, el){ return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+ var near = function(el, sel){ return el && el.closest ? el.closest(sel) : null; };
+ var still = function(el){ var r = near(el, '.S'); return reduce || !r || r.classList.contains('mo-static') || !!el.closest('.mini'); };
+ var touched = new WeakMap(), touch = function(el){ touched.set(el, performance.now()); };
+ var idle = function(el, ms){ return performance.now() - (touched.get(el) || 0) > (ms || 7000); };
+ var shown = function(el){ var r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+ var one = function(x){ Q(':scope > *', x.parentElement).forEach(function(y){ y.classList.toggle('on', y === x); }); };
+
+ function bsSet(h, i){ h.style.setProperty('--s', i); Q('.bs-steps li', h).forEach(function(l, k){ l.classList.toggle('on', k === i); }); var n = h.querySelector('.bs-n'); if (n) n.textContent = i + 1; }
+ function ccGo(h, d){ var its = Q('.cc-it', h), k = its.findIndex(function(x){ return x.classList.contains('on'); }); k = (k + d + its.length) % its.length;
+  its.forEach(function(x, j){ x.classList.toggle('on', j === k); }); Q('.cc-dots em', h).forEach(function(x, j){ x.classList.toggle('on', j === k); }); }
+
+ document.addEventListener('click', function(e){
+  var t = e.target;
+  /* L78: tap a stage */
+  var st = near(t, '.S.L78 .bs-steps li'); if (st){ var h = near(st, '.hero.bs'); touch(h); bsSet(h, +st.getAttribute('data-i')); }
+  /* L79: pick a free seat */
+  var se = near(t, '.S.L79 .sk2-map span:not(.x)');
+  if (se){ var sec = near(se, 'section'); Q('.sk2-map span', sec).forEach(function(x){ x.classList.toggle('on', x === se); });
+   var id = se.textContent, c = id.slice(-1);
+   var a = sec.querySelector('.sk2-id'), b = sec.querySelector('.sk2-ds');
+   if (a) a.textContent = 'Seat ' + id; if (b) b.textContent = ('AF'.indexOf(c) > -1 ? 'Window' : 'CD'.indexOf(c) > -1 ? 'Aisle' : 'Middle') + ' · Free to select'; }
+  /* L80: carousel arrows and seats */
+  var ar = near(t, '.S.L80 .cc-prev,.S.L80 .cc-next'); if (ar){ var hh = near(ar, '.hero.cc'); touch(hh); ccGo(hh, ar.classList.contains('cc-next') ? 1 : -1); }
+  var ch = near(t, '.S.L80 .cc-row span:not(.x)');
+  if (ch){ ch.classList.toggle('on'); var s2 = near(ch, 'section'), p = Q('.cc-row span.on', s2).map(function(x){ return x.textContent; });
+   var o = s2.querySelector('.cc-picked'); if (o) o.textContent = p.length ? p.join(', ') : 'None yet'; }
+  /* L82: rooms and day / night */
+  var rt = near(t, '.S.L82 .rv-tabs span');
+  if (rt){ one(rt); var hv = near(rt, '.hero.rv'), k = rt.getAttribute('data-k'); Q('.rv-room', hv).forEach(function(r){ r.classList.toggle('on', r.getAttribute('data-k') === k); }); }
+  var dn = near(t, '.S.L82 .rv-dn span'); if (dn){ one(dn); near(dn, '.hero.rv').classList.toggle('night', dn.getAttribute('data-v') === 'night'); }
+ });
+
+ /* L82: drag to turn the room */
+ var drag = null;
+ document.addEventListener('pointerdown', function(e){ var v = near(e.target, '.S.L82 .rv-view'); if (!v) return; var h = near(v, '.hero.rv'); touch(h);
+  drag = { h: h, x: e.clientX, r: parseFloat(h.style.getPropertyValue('--ry')) || -28 }; });
+ document.addEventListener('pointermove', function(e){ if (!drag) return; var r = Math.max(-85, Math.min(25, drag.r + (e.clientX - drag.x) * 0.35)); drag.h.style.setProperty('--ry', r.toFixed(1) + 'deg'); touch(drag.h); });
+ document.addEventListener('pointerup', function(){ drag = null; });
+ document.addEventListener('pointercancel', function(){ drag = null; });
+
+ /* gentle automatic movement */
+ setInterval(function(){
+  if (document.hidden || reduce) return;
+  Q('.S.mo-lively.L78 .hero.bs').forEach(function(h){ if (still(h) || !shown(h) || !idle(h)) return; var s = parseFloat(h.style.getPropertyValue('--s')) || 0; bsSet(h, (s + 1) % 5); });
+  Q('.S.mo-lively.L80 .hero.cc').forEach(function(h){ if (still(h) || !shown(h) || !idle(h)) return; ccGo(h, 1); });
+ }, 2600);
+ var t0 = performance.now();
+ setInterval(function(){
+  if (document.hidden || reduce) return;
+  var tt = (performance.now() - t0) / 1000;
+  Q('.S:not(.mo-static).L82 .hero.rv').forEach(function(h, i){ if (still(h) || drag || !shown(h) || !idle(h, 4000)) return; h.style.setProperty('--ry', (-30 + Math.sin(tt * 0.35 + i) * 22).toFixed(1) + 'deg'); });
+ }, 100);
+})();
