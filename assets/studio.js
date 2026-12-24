@@ -591,8 +591,13 @@ $('#s3undo').addEventListener('click',()=>{ if(undoLook){ S.dz=undoLook.dz; S.pa
 $('#s3skip').addEventListener('click',e=>{ e.preventDefault(); const src='requirement.html?embed=1&nodesign=1';
  if(window.__cine && window.__cine.form) window.__cine.form('website',src); else location.href='requirement.html?nodesign=1'; });
 
-window.addEventListener('resize',()=>{fitStage();fitThumbs();render(false);});
-if(window.ResizeObserver) new ResizeObserver(()=>{fitStage();}).observe(scene);
+let studioRz;
+window.addEventListener('resize',()=>{
+  if(!window.__studioReady||!document.body.classList.contains('at-studio')) return;
+  clearTimeout(studioRz);
+  studioRz=setTimeout(()=>{ fitStage(); fitThumbs(); render(false); },160);
+});
+if(window.ResizeObserver) new ResizeObserver(()=>{ if(window.__studioReady) fitStage(); }).observe(scene);
 if($('#nbiz')) $('#nbiz').textContent=B.length; if($('#ndz')) $('#ndz').textContent=B.length*TPLS.length;
 
 const qp=new URLSearchParams(location.search);
@@ -604,10 +609,22 @@ if(!S.palUser) S.pal=TPLS[S.dz].pal;
 $('#bname').placeholder=S.biz[5];$('#btag').placeholder=S.biz[6];
 if(qp.get('name')){ S.name=qp.get('name').slice(0,60); $('#bname').value=S.name; }
 if(qp.get('tag')){ S.tag=qp.get('tag').slice(0,90); $('#btag').value=S.tag; }
-drawChips();drawBiz();drawDesigns();drawPal();drawMotion();
-setView(qp.get('view')&&VIEWS[qp.get('view')]?qp.get('view'):'web');
-render(false); applyRig();
-if(qp.get('m')) setTab(qp.get('m'));
+function bootStudio(){
+ if(window.__studioReady) return;
+ window.__studioReady=true;
+ drawChips();drawBiz();drawDesigns();drawPal();drawMotion();
+ setView(qp.get('view')&&VIEWS[qp.get('view')]?qp.get('view'):'web');
+ render(false); applyRig();
+ if(qp.get('m')) setTab(qp.get('m'));
+}
+function armStudio(){
+ if(document.body.classList.contains('studio-warm')||document.body.classList.contains('at-studio')){ bootStudio(); return; }
+ const mo=new MutationObserver(()=>{
+  if(document.body.classList.contains('studio-warm')||document.body.classList.contains('at-studio')){ mo.disconnect(); bootStudio(); }
+ });
+ mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+}
+armStudio();
 
 function openBuy(e){
  e.preventDefault();
