@@ -26,6 +26,9 @@ function vid(k){
 vids.opening.addEventListener('ended',()=>onEnd(vids.opening));
 ['timeupdate','seeked','ended','play'].forEach(ev=>vids.opening.addEventListener(ev,()=>{ const o=vids.opening; document.body.classList.toggle('endcard', o.ended || o.currentTime>=23.6); }));
 vids.opening.addEventListener('timeupdate',()=>{ const v=vids.opening; if(v.duration && v.currentTime>=v.duration-0.08) hopDash(); });
+/* speed: start drawing the studio (its pictures and fonts) about 10 s before the film ends, so it is ready on arrival */
+vids.opening.addEventListener('timeupdate',()=>{ const v=vids.opening; if(v.duration && v.currentTime>=Math.max(0,v.duration-10)) B.classList.add('studio-warm'); });
+setTimeout(()=>B.classList.add('studio-warm'),25000); /* in case the film is stalled or blocked */
 
 /* phone: moving, blurred copy of the opening film fills the space above and below it */
 const obg=document.getElementById('v-opening-bg');
