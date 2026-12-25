@@ -281,6 +281,10 @@ const CATS=[['all','All'],['premium','Premium'],['animated','Animated'],['futuri
 const CATN=Object.fromEntries(CATS);
 const BCATS=[['all','All businesses'],[G_STAY,'Stay & travel'],[G_FOOD,'Food & grocery'],[G_SHOP,'Shops & products'],[G_BUILD,'Build & property'],[G_EDU,'Education'],[G_HEALTH,'Health & care'],[G_BEAUTY,'Beauty & fitness'],[G_SVC,'Services']];
 let bizFilter='all';
+/* look-alikes hidden from the studio list (their design codes still work for orders and links) */
+const HIDE={L26:1,L42:1,L44:1,L46:1,L49:1,L55:1};
+const shown=i=>!HIDE[TPLS[i].k]||i===S.dz;
+const NSHOW=TPLS.filter(d=>!HIDE[d.k]).length;
 const MOTION={static:'Static',subtle:'Subtle',lively:'Lively'};
 const motionOf=k=>S.motion||((TAGS[k]||[])[0]==='static'?'static':'lively');
 const isDark=k=>!LIGHT[k];
@@ -379,6 +383,7 @@ function drawDesigns(){
  const rec=recFor(b);
  const order=TPLS.map((d,i)=>i).sort((x,y)=>{ const a=rec.indexOf(TPLS[x].k), c=rec.indexOf(TPLS[y].k); return (a<0?99:a)-(c<0?99:c) || x-y; });
  $('#designs').innerHTML=order.map(i=>{ const d=TPLS[i];
+  if(!shown(i)) return '';
   if(tplFilter2!=='all'&&!(TAGS[d.k]||[]).includes(tplFilter2)) return '';
   if(bizFilter!=='all'&&!(d.best||[]).includes(bizFilter)) return '';
   const best=rec.includes(d.k)?'<span class="best">★ Best for '+esc(b[1])+'</span>':'';
@@ -388,7 +393,7 @@ function drawDesigns(){
  watchMinis();
  const shownN=$('#designs').children.length;
  if(!shownN) $('#designs').innerHTML='<p class="tnone">No templates match both filters. Try another style or business.</p>';
- const tc=$('#tplcount'); if(tc) tc.textContent=shownN+' of '+TPLS.length+' templates';
+ const tc=$('#tplcount'); if(tc) tc.textContent=shownN+' of '+NSHOW+' templates';
  fitThumbs();
 }
 function drawPal(){ const mn=$('#moodname'); if(mn) mn.textContent=PAL[S.pal].n; $('#pal').innerHTML=PAL.map((p,i)=>'<button type="button" class="'+(i===S.pal?'on':'')+'" data-p="'+i+'" title="'+esc(p.n)+'" aria-label="'+esc(p.n)+'"><i style="background:linear-gradient(135deg,'+p.pri+' 0 55%,'+p.pri2+' 55% 80%,'+p.acc+' 80%)"></i></button>').join(''); }
@@ -565,7 +570,7 @@ function surprise(){
  if(matchMedia('(max-width:900px)').matches) setTab('preview');
  const sh=$('#s3shuffle'); sh.classList.add('on'); stage.classList.add('shuffling');
  const b=S.biz, rec=recFor(b);
- let finDz=S.dz; for(let k=0;k<12&&finDz===S.dz;k++) finDz=(Math.random()<0.5&&rec.length)?TPLS.findIndex(t=>t.k===rec[rnd(rec.length)]):rnd(TPLS.length);
+ let finDz=S.dz; for(let k=0;k<12&&(finDz===S.dz||HIDE[(TPLS[finDz]||{}).k]);k++) finDz=(Math.random()<0.5&&rec.length)?TPLS.findIndex(t=>t.k===rec[rnd(rec.length)]):rnd(TPLS.length);
  if(finDz<0) finDz=rnd(TPLS.length);
  const fits=(BIZPAL&&BIZPAL[b[0]])||[];
  let finPal=S.pal; for(let k=0;k<12&&finPal===S.pal;k++) finPal=Math.random()<0.7&&fits.length?fits[rnd(fits.length)]:rnd(PAL.length);
@@ -577,7 +582,7 @@ function surprise(){
   const k=Math.min(1,(now-t0)/T), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
   ry=base+360*e; try_=ry; rx=VIEWS.show.rx+Math.sin(k*Math.PI)*8; trx=rx; applyRig();
   if(now-t0>next && k<0.86){
-   S.dz=rnd(TPLS.length); S.pal=rnd(PAL.length);
+   do{S.dz=rnd(TPLS.length);}while(HIDE[TPLS[S.dz].k]); S.pal=rnd(PAL.length);
    $('#s3shufTxt').textContent='Trying '+TPLS[S.dz].name+' · '+PAL[S.pal].n;
    render(false); next+=gap; gap*=1.18;
   }
@@ -610,7 +615,7 @@ window.addEventListener('resize',()=>{
   studioRz=setTimeout(()=>{ fitStage(); fitThumbs(); render(false); },160);
 });
 if(window.ResizeObserver) new ResizeObserver(()=>{ if(window.__studioReady) fitStage(); }).observe(scene);
-if($('#nbiz')) $('#nbiz').textContent=B.length; if($('#ndz')) $('#ndz').textContent=B.length*TPLS.length;
+if($('#nbiz')) $('#nbiz').textContent=B.length; if($('#ndz')) $('#ndz').textContent=B.length*NSHOW;
 
 const qp=new URLSearchParams(location.search);
 if(qp.get('biz')){ const b=B.find(x=>x[0]===qp.get('biz')); if(b){S.biz=b;} }

@@ -20,6 +20,8 @@ The email also has an **Open this exact design** link that reopens the same desi
 
 ## All templates
 
+Hidden from the studio list (Dec 2026, look-alikes of other templates): L26 Day & Night, L42 Product Spin, L44 Build-up, L46 Sky Flight, L49 Menu Book, L55 Scroll Carousel. Their T-numbers and design codes are unchanged, so old orders and links still build. To show one again, remove it from `HIDE` in assets/studio.js.
+
 In the Design Studio customers can filter templates by style (Premium, Animated, Interactive & Futuristic, Static & fast) and by business type (Stay & travel, Food & grocery, Shops & products, Build & property, Education, Health & care, Beauty & fitness, Services). The business filter uses the groups in each template's `best` list in assets/studio.js.
 
 | No. | Key | Name | Group | Signature | Why choose it | Best for | Colour set | Layout code | Styles |
