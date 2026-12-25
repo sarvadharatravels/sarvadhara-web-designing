@@ -906,7 +906,25 @@ function L83(b,name){ const o=b[8], g=b[3];
  +'<section class="sec"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">Book with '+esc(name)+'</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-const OUT={L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62,L63,L64,L65,L66,L67,L68,L69,L70,L71,L72,L73,L74,L75,L76,L77,L78,L79,L80,L81,L82,L83};
+/* ===== L84 Spin Table: a round wooden serving table turns to bring each dish to the front; giant word and colour change per dish ===== */
+function L84(b,name){ const o=b[8].slice(0,4), g=b[3], food=b[2]==='Food & Grocery';
+ const word=x=>{ const w=(x.split(/[\s&,·-]+/).find(t=>t.length>2&&!/^(the|and|our|with|for)$/i.test(t))||x).toUpperCase(); return w.slice(0,9); };
+ const lines=food?['Made fresh, every single day.','Slow-cooked and full of flavour.','A family favourite since day one.','Comfort in every bite.']:['Made with care, every single day.','Quality you can see and feel.','A favourite with our customers.','Comfort in every visit.'];
+ const price=['₹249','₹299','₹349','₹399'], cols=['var(--pri)','var(--acc)','color-mix(in srgb,var(--pri2) 70%,#111)','color-mix(in srgb,var(--pri) 45%,#2a1608)'];
+ const pos=k=>{ const a=k*Math.PI/2; return '--x:'+(Math.sin(a)*30).toFixed(1)+'%;--y:'+(Math.cos(a)*9).toFixed(1)+'%;--z:'+(Math.cos(a)).toFixed(2); };
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero st" data-st data-k="0" style="--c:'+cols[0]+'">'
+ +'<div class="st-words" aria-hidden="true">'+o.map((x,i)=>'<b class="'+(i?'':'on')+'" style="--n:'+Math.max(5,word(x).length)+'">'+esc(word(x))+'</b>').join('')+'</div>'
+ +'<div class="st-table"><div class="st-wood"></div>'+o.map((x,i)=>'<div class="st-bowl'+(i?'':' on')+'" data-i="'+i+'" style="'+pos(i)+'"><div class="st-ph">'+fill(img(svcPic(b,i)))+'</div></div>').join('')+'</div>'
+ +'<div class="st-info">'+o.map((x,i)=>'<div class="st-it'+(i?'':' on')+'"><small>'+esc(b[1])+'</small><h1><em>'+esc(lines[i])+'</em></h1><p>'+esc(x)+' at '+esc(name)+'.</p><span class="btn w">'+(food?'See the dish':'Take a look')+'</span></div>').join('')+'</div>'
+ +'<div class="st-side">'+o.map((x,i)=>'<span class="st-pr'+(i?'':' on')+'"><small>From</small>'+price[i]+'</span>').join('')+'<span class="btn">'+esc(b[7])+'</span></div>'
+ +'<div class="st-ctl"><i class="st-prev" role="button" aria-label="Previous">&larr;</i>'+o.map((x,i)=>'<em class="'+(i?'':'on')+'" data-i="'+i+'" role="button">'+esc(x)+'</em>').join('')+'<i class="st-next" role="button" aria-label="Next">&rarr;</i></div>'
+ +'<i class="st-cols" hidden data-c="'+esc(cols.join('|'))+'"></i></div>'
+ +'<section class="st-story"><div class="st-bg">'+fill(img(g))+'</div><div class="wrap"><h2>'+(food?'MORE THAN<br>DINNER.':'MORE THAN<br>A VISIT.')+'</h2><p class="st-it2"><em>'+(food?'A long, happy evening.':'A place you will come back to.')+'</em></p><p class="st-sub">'+esc(name)+' · '+T(b)+'</p><span class="btn">'+esc(b[7])+'</span></div></section>'
+ +'<section class="sec"><div class="wrap"><div class="kick">'+(food?'On the menu':'What we offer')+'</div><h2 style="margin:8px 0 24px">'+(food?'Everything on our table':'Everything we do')+'</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+const OUT={L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62,L63,L64,L65,L66,L67,L68,L69,L70,L71,L72,L73,L74,L75,L76,L77,L78,L79,L80,L81,L82,L83,L84};
 Object.keys(OUT).forEach(k=>{const f=OUT[k]; OUT[k]=function(b,name){const p=CUR; CUR=k; try{return f(b,name);}finally{CUR=p;}};});
 return OUT;
 };

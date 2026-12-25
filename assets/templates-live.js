@@ -482,3 +482,41 @@
  new MutationObserver(lyKick).observe(document.documentElement, { childList: true, subtree: true });
  setTimeout(lyKick, 300);
 })();
+
+/* L84 Spin Table: the serving table turns to bring a dish to the front */
+(function(){
+ function near(t, s){ return t && t.closest ? t.closest(s) : null; }
+ function Q(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function stGo(h, k, auto){
+  var bowls = Q('.st-bowl', h), n = bowls.length; if (!n) return;
+  var cur = +h.getAttribute('data-k') || 0; k = ((k % n) + n) % n;
+  var turns = +h.getAttribute('data-r') || 0, d = k - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n; turns += d;
+  h.setAttribute('data-k', k); h.setAttribute('data-r', turns);
+  var cols = (h.querySelector('.st-cols') || { getAttribute: function(){ return ''; } }).getAttribute('data-c').split('|');
+  if (cols[k]) h.style.setProperty('--c', cols[k]);
+  h.style.setProperty('--rot', (-turns * 90) + 'deg');
+  var w = h.querySelector('.st-wood'); if (w) w.style.setProperty('--rot', (-turns * 90) + 'deg');
+  bowls.forEach(function(b, i){ var a = (i - k) * Math.PI / 2; b.style.setProperty('--x', (Math.sin(a) * 30).toFixed(1) + '%'); b.style.setProperty('--y', (Math.cos(a) * 9).toFixed(1) + '%'); b.style.setProperty('--z', Math.cos(a).toFixed(2)); b.classList.toggle('on', i === k); });
+  ['.st-words b', '.st-it', '.st-pr', '.st-ctl em'].forEach(function(s){ Q(s, h).forEach(function(x, i){ x.classList.toggle('on', i === k); }); });
+  if (!auto) h.setAttribute('data-t', Date.now());
+ }
+ document.addEventListener('click', function(e){
+  var t = e.target, h = near(t, '.S.L84 .hero.st'); if (!h) return;
+  var k = +h.getAttribute('data-k') || 0;
+  if (near(t, '.st-next')) stGo(h, k + 1);
+  else if (near(t, '.st-prev')) stGo(h, k - 1);
+  else { var em = near(t, '.st-ctl em,.st-bowl'); if (em) stGo(h, +em.getAttribute('data-i')); }
+ });
+ var sx = null;
+ document.addEventListener('touchstart', function(e){ var h = near(e.target, '.S.L84 .hero.st'); sx = h ? { h: h, x: e.touches[0].clientX } : null; }, { passive: true });
+ document.addEventListener('touchend', function(e){ if (!sx) return; var dx = e.changedTouches[0].clientX - sx.x; if (Math.abs(dx) > 40) stGo(sx.h, (+sx.h.getAttribute('data-k') || 0) + (dx < 0 ? 1 : -1)); sx = null; }, { passive: true });
+ setInterval(function(){
+  if (document.hidden || reduce) return;
+  Q('.S.mo-lively.L84 .hero.st').forEach(function(h){
+   var r = h.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+   if (Date.now() - (+h.getAttribute('data-t') || 0) < 7000) return;
+   stGo(h, (+h.getAttribute('data-k') || 0) + 1, true);
+  });
+ }, 4200);
+})();
