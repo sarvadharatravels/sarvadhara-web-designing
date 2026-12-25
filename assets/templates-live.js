@@ -454,4 +454,31 @@
  document.addEventListener('scroll', kick, { passive: true, capture: true }); window.addEventListener('resize', kick, { passive: true });
  if (window.MutationObserver) new MutationObserver(kick).observe(document.documentElement, { childList: true, subtree: true });
  kick();
+
+ /* ---------- Layers (all templates with the vx lower sections) ----------
+    Lively: back, middle and front layers move at different speeds, sections slide up as they arrive.
+    Subtle: sections only fade in. Static: nothing moves. Each section gets --lyp (-1 above centre .. 1 below)
+    and --lyq (0 just arriving .. 1 settled); the CSS does the rest. */
+ var lyQ = false;
+ function lyPaint(){
+  lyQ = false;
+  document.querySelectorAll('.S.vx.mo-lively, .S.vx.mo-subtle').forEach(function(root){
+   if (root.closest('.mini')) return;
+   var sc = root.parentElement, vr;
+   while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+   if (!sc || sc === document.body) vr = { top: 0, height: innerHeight }; else { var b = sc.getBoundingClientRect(); vr = { top: b.top, height: sc.clientHeight }; }
+   root.querySelectorAll('.vx-s').forEach(function(s){
+    var r = s.getBoundingClientRect(), top = r.top - vr.top, H = vr.height;
+    if (top > H * 1.6 || top + r.height < -H * .6) return;
+    var p = ((top + Math.min(r.height, H) / 2) - H / 2) / H; p = Math.max(-1, Math.min(1, p));
+    var q = (H - top) / (H * .55); q = Math.max(0, Math.min(1, q));
+    s.style.setProperty('--lyp', p.toFixed(3)); s.style.setProperty('--lyq', q.toFixed(3));
+   });
+  });
+ }
+ function lyKick(){ if (!lyQ){ lyQ = true; requestAnimationFrame(lyPaint); } }
+ document.addEventListener('scroll', lyKick, { capture: true, passive: true });
+ addEventListener('resize', lyKick);
+ new MutationObserver(lyKick).observe(document.documentElement, { childList: true, subtree: true });
+ setTimeout(lyKick, 300);
 })();

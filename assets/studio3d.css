@@ -324,3 +324,6 @@
 /* Premium badge: gold */
 .s3 .dz .th .fxb.prem{background:linear-gradient(135deg,#f3dfa8,#c9a227);color:#2a1d05;border-color:rgba(255,236,180,.7)}
 #bfilter{margin-bottom:14px}#tfilter+.s3hint2{margin-top:10px}.tnone{grid-column:1/-1;padding:24px;text-align:center;color:var(--mut,#b6a994)}
+/* tip shown after choosing Static / Subtle / Lively */
+#motionTip{position:absolute;left:50%;bottom:22px;z-index:40;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:10px 16px;border-radius:999px;background:rgba(14,11,8,.92);border:1px solid var(--glow,#b8893f);color:#f4ecdf;font-size:13px;white-space:nowrap;transition:opacity .3s,transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#motionTip.on{opacity:1;transform:translate(-50%,0)}

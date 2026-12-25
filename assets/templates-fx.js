@@ -1,6 +1,6 @@
 /* Extra futuristic / augmented-reality style templates for the Design Studio (local preview only) */
 window.__FXBUILD=function(H){
-const {esc,img,altPhoto,svcPic,nav,footer,isShop,S}=H;
+const {esc,img,altPhoto,svcPic,nav,isShop,S}=H;
 const fill=s=>s.replace('<img ','<img style="width:100%;height:100%;object-fit:cover" ');
 const tag=()=>esc(S.tag||'');
 const T=(b)=>tag()||esc(b[6]);
@@ -16,19 +16,124 @@ function dock(b){
  return '<div class="fxm-dockwrap"><nav class="fxm-dock">'+it.map((x,i)=>'<span class="fxm-di'+(i===0?' on':'')+'"><i>'+x[0]+'</i><em>'+x[1]+'</em></span>').join('')+'<span class="fxm-av">'+esc((S.name||b[5]).trim().slice(0,1).toUpperCase())+'</span></nav></div>';
 }
 
-/* shared closing sections for every futuristic template: numbers, story, moving gallery, reviews, call to action */
-function more(b,name){ const o=b[8];
- const stat=(n,suf,lbl)=>'<div class="fxm-stat reveal"><b><span class="fxm-n" style="--to:'+n+'">'+n+'</span>'+suf+'</b><small>'+lbl+'</small></div>';
- const pics=[0,1,2,3,4,5].map(i=>'<div class="fxm-g">'+fill(img(svcPic(b,i)))+'<span>'+esc(o[i])+'</span></div>').join('');
- const rv=[['Priya S.','Lovely experience from start to finish. Very professional.'],['Karthik R.','Quick replies on WhatsApp and great quality. Highly recommended.'],['Meena V.','Friendly people and exactly what we wanted. We will be back.']];
- return '<section class="fxm-stats"><div class="wrap fxm-row">'+stat(49,'','★ customer rating').replace('>49<','>4.9<')+stat(1200,'+','happy customers')+stat(7,' days','open every week')+stat(15,' min','reply on WhatsApp')+'</div></section>'
- +'<section class="sec fxm-story"><div class="wrap fxm-split"><div class="fxm-pic reveal">'+fill(img(svcPic(b,3)))+'<i class="fxm-ring"></i></div>'
- +'<div class="fxm-txt reveal"><div class="kick">Our story</div><h2>Why people choose '+esc(name)+'</h2><p>'+esc(name)+' brings '+esc(o[0]).toLowerCase()+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+' together in one place, with honest prices and a team that cares about every detail.</p>'
- +'<ul><li>Trusted by local families and businesses</li><li>Quick, friendly replies on WhatsApp</li><li>Clear prices, no surprises</li></ul></div></div></section>'
- +'<section class="fxm-gal"><div class="wrap"><div class="kick">Gallery</div><h2>A look inside</h2></div><div class="fxm-track"><div class="fxm-belt">'+pics+pics+'</div></div></section>'
- +'<section class="sec fxm-rev"><div class="wrap"><div class="kick">Reviews</div><h2>What customers say</h2><div class="fxm-cards">'+rv.map(r=>'<div class="fxm-q reveal"><div class="st">★★★★★</div><p>“'+r[1]+'”</p><b>'+r[0]+'</b></div>').join('')+'</div></div></section>'
- +'<section class="fxm-cta"><div class="wrap fxm-ctain reveal"><div><div class="kick">'+esc(b[1])+'</div><h2>Ready when you are</h2><p>'+esc(name)+' · call or WhatsApp us, we reply quickly.</p></div><div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Chat on WhatsApp</span></div></div></section>';
+/* ===== Lower sections: every template gets its own mix of section designs (numbers, story, gallery,
+   reviews, contact, footer), its own card style and its own section look. The mix for each template is
+   in VXR below; CUR is the template being drawn (set by the wrapper at the end of this file). ===== */
+let CUR='';
+/* [order, stats, story, gallery, reviews, contact, footer, cards, look, tone] */
+const VXR={"L5":[6,5,1,4,2,4,2,1,5,1],"L6":[0,4,0,1,0,3,7,3,6,0],"L7":[2,2,2,7,8,8,4,2,0,2],"L8":[3,1,3,5,3,2,1,4,2,1],"L9":[1,0,7,6,1,5,0,7,4,0],"L10":[0,6,6,2,6,6,6,5,0,2],"L11":[4,4,4,0,5,7,1,0,7,1],"L12":[5,3,5,7,4,0,2,5,7,0],"L20":[7,3,1,2,7,2,5,6,4,2],"L21":[7,1,4,4,2,1,3,6,2,1],"L22":[4,1,5,3,0,8,6,7,1,0],"L23":[6,2,7,3,4,1,0,0,6,2],"L24":[1,5,6,1,1,3,4,4,1,1],"L25":[2,0,3,7,3,4,5,3,5,0],"L26":[5,1,6,5,7,5,3,2,3,2],"L27":[3,6,2,6,3,7,4,7,6,1],"L28":[4,6,0,0,1,8,5,4,3,0],"L29":[7,2,7,6,8,6,2,1,1,2],"L30":[3,6,4,4,8,0,7,3,7,1],"L31":[1,0,2,5,5,6,7,1,5,0],"L32":[5,4,0,0,6,5,4,1,0,2],"L33":[2,3,3,1,2,8,6,0,4,1],"L34":[0,5,2,6,0,0,0,2,2,0],"L35":[3,0,5,2,6,4,1,0,3,2],"L36":[1,4,1,5,1,7,5,5,0,1],"L37":[2,5,3,0,5,2,3,6,0,0],"L38":[7,3,6,3,3,6,7,4,3,2],"L39":[6,3,4,6,7,4,3,5,6,1],"L40":[3,2,0,3,2,0,4,6,5,0],"L41":[0,0,7,4,7,2,1,3,1,2],"L42":[0,2,6,7,2,3,5,7,2,1],"L43":[7,6,5,3,8,3,0,6,0,0],"L44":[6,6,1,5,6,8,3,7,2,2],"L45":[4,1,3,2,1,1,2,0,0,1],"L46":[6,2,5,1,5,4,6,3,7,0],"L47":[4,4,5,7,6,1,0,3,4,2],"L48":[2,2,0,4,4,2,7,1,4,1],"L49":[5,5,1,2,4,7,1,2,1,0],"L50":[5,0,7,2,0,0,4,2,7,2],"L51":[1,5,2,4,3,1,6,0,3,1],"L52":[2,1,5,2,8,5,5,4,6,0],"L53":[2,1,0,3,7,6,2,3,7,2],"L54":[6,3,3,0,0,1,5,1,1,1],"L55":[3,2,4,0,7,5,6,4,4,0],"L56":[6,4,3,4,8,6,4,5,2,2],"L57":[0,4,3,7,4,8,3,1,3,1],"L58":[7,3,1,1,4,3,0,7,6,0],"L59":[4,5,2,3,1,6,1,5,4,0],"L60":[7,0,4,1,1,2,6,5,3,2],"L61":[4,6,3,1,7,4,7,6,2,2],"L62":[3,5,4,3,0,7,7,2,5,1],"L63":[2,1,7,5,2,7,0,4,5,0],"L64":[3,0,0,6,0,6,3,4,0,0],"L65":[1,0,6,0,8,5,2,0,1,2],"L66":[2,5,4,5,6,0,2,0,6,0],"L67":[5,1,1,7,5,1,7,6,4,2],"L68":[5,3,2,6,1,8,2,2,5,0],"L69":[1,2,6,0,3,4,1,2,7,2],"L70":[5,3,6,2,5,3,4,6,3,0],"L71":[4,1,7,1,3,5,1,7,5,2],"L72":[0,4,5,2,2,2,6,2,1,2],"L73":[1,6,4,7,5,8,1,5,2,0],"L74":[7,6,7,0,2,3,5,3,7,1],"L75":[3,4,2,5,3,0,0,6,0,2],"L76":[4,3,2,4,4,2,3,4,6,0],"L77":[0,4,5,6,5,0,5,7,6,2],"L78":[1,6,1,3,6,4,4,1,7,0],"L79":[6,2,0,4,0,7,3,0,7,2],"L80":[5,5,6,5,3,1,7,1,2,0],"L81":[7,5,3,7,8,5,2,7,4,1],"L82":[3,1,6,1,6,3,0,3,5,0],"L83":[5,2,1,6,4,3,5,5,3,2]};
+const VXO=[['st','ab','ga','rv','ct'],['ab','rv','ga','ct'],['ga','st','rv','ab','ct'],['rv','ab','st','ct'],['ab','ga','ct','rv'],['st','rv','ga','ab','ct'],['ga','ab','rv','ct'],['ab','st','rv','ga','ct']];
+const vr=()=>VXR[CUR]||[0,0,0,0,0,0,0,0,0];
+const hsh=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;};
+const pick=(arr,salt)=>arr[hsh(CUR+salt)%arr.length];
+const VXREV=[['Priya S.','Lovely experience from start to finish. Very professional.'],['Karthik R.','Quick replies on WhatsApp and great quality. Highly recommended.'],['Meena V.','Friendly people and exactly what we wanted. We will be back.'],
+ ['Arun K.','Clear prices and no surprises. Booked again the next month.'],['Fathima N.','They listened to what we needed and got it right first time.'],['Rahul D.','On time, polite and careful. Easily the best in the area.'],
+ ['Divya M.','My whole family uses them now. Simple, honest and kind.'],['Suresh P.','Fast, neat work and they kept me updated at every step.'],['Ananya G.','Felt looked after from the first call. Five stars from me.']];
+const revs=()=>{const s=hsh(CUR+'r')%VXREV.length;return [0,1,2,3].map(i=>VXREV[(s+i*2)%VXREV.length]);};
+const ini=n=>n.split(/\s+/).map(w=>w[0]).join('').slice(0,2);
+const STATSETS=[[['4.9','★ Google rating'],['1,200+','happy customers'],['7 days','open every week'],['15 min','reply on WhatsApp']],
+ [['12+','years of experience'],['3,500+','customers served'],['4.8★','average rating'],['Same day','reply to every enquiry']],
+ [['98%','come back again'],['25+','team members'],['500+','five-star reviews'],['1 hr','average response']],
+ [['Since 2012','serving the city'],['40k+','visits a year'],['4.9★','on Google'],['6 days','a week, 9 to 8']]];
+const stats=()=>STATSETS[hsh(CUR+'s')%STATSETS.length];
+const H2={
+ st:['In numbers','Why people trust us','The short version','By the numbers'],
+ ab:['Why people choose '+'%N','The story behind %N','Made with care at %N','A little about us','Hello, we are %N'],
+ ga:['A look inside','Take a look around','Moments at %N','Our space, our work','See it for yourself'],
+ rv:['What customers say','Kind words','Loved by locals','Our customers, in their words','Don\'t just take our word for it','Real reviews, real people'],
+ ct:['Ready when you are','Let\'s talk','Visit us or message us','Book in under a minute','Questions? Ask us anything','Come and see us']};
+const h2=(k,name)=>esc(pick(H2[k],k)).replace('%N',esc(name));
+const KICK={st:['At a glance','Numbers','Trusted'],ab:['Our story','About us','Who we are'],ga:['Gallery','Inside','Photos'],rv:['Reviews','Testimonials','Customers'],ct:['Contact','Get in touch','Visit']};
+const kick=k=>'<div class="kick">'+pick(KICK[k],'k'+k)+'</div>';
+const ph=p=>fill(img(p));
+
+/* --- numbers --- */
+function vxStats(v,b,name){ const s=stats();
+ const n=x=>'<b>'+x[0]+'</b><small>'+x[1]+'</small>';
+ if(v===1) return '<section class="vx-s vx-st1"><div class="wrap vx-st1-in">'+s.map(x=>'<div class="reveal">'+n(x)+'</div>').join('<i></i>')+'</div></section>';
+ if(v===2) return '<section class="sec vx-s vx-st2"><div class="wrap vx-st2-in"><div class="vx-badge reveal" data-ly="f"><b>'+s[0][0].replace('★','')+'</b><span>★★★★★</span><small>'+s[0][1]+'</small></div><div class="vx-st2-r">'+kick('st')+'<h2>'+h2('st',name)+'</h2><ul>'+s.slice(1).map(x=>'<li class="reveal"><b>'+x[0]+'</b> '+x[1]+'</li>').join('')+'</ul></div></div></section>';
+ if(v===3) return '<section class="sec vx-s vx-st3"><div class="wrap"><div class="vx-st3-l">'+kick('st')+'<h2>'+h2('st',name)+'</h2></div><div class="vx-st3-g">'+s.map(x=>'<div class="reveal">'+n(x)+'</div>').join('')+'</div></div></section>';
+ if(v===4) return '<section class="vx-s vx-st4"><div class="vx-st4-bg" data-ly="b">'+ph(altPhoto(b,4))+'</div><div class="wrap vx-st4-in">'+s.map(x=>'<div class="reveal">'+n(x)+'</div>').join('')+'</div></section>';
+ if(v===5) return '<section class="vx-s vx-st5"><div class="vx-st5-belt">'+[0,1].map(()=>s.map(x=>'<span><b>'+x[0]+'</b> '+x[1]+'</span>').join('<i>✦</i>')).join('<i>✦</i>')+'</div></section>';
+ if(v===6) return '<section class="sec vx-s vx-st6"><div class="wrap vx-st6-in">'+s.map((x,i)=>'<div class="reveal"><em>0'+(i+1)+'</em>'+n(x)+'</div>').join('')+'</div></section>';
+ return '<section class="vx-s vx-st0"><div class="wrap vx-st0-in">'+s.map(x=>'<div class="vx-st0-c reveal">'+n(x)+'</div>').join('')+'</div></section>';
 }
+/* --- story / about --- */
+function vxAbout(v,b,name){ const o=b[8];
+ const p='<p>'+esc(name)+' brings '+esc(o[0]).toLowerCase()+', '+esc(o[1]).toLowerCase()+' and '+esc(o[2]).toLowerCase()+' together in one place, with honest prices and a team that cares about every detail.</p>';
+ const li=['Trusted by local families and businesses','Quick, friendly replies on WhatsApp','Clear prices, no surprises','Clean, safe and well looked after'];
+ if(v===1) return '<section class="sec vx-s vx-ab1"><div class="wrap vx-ab1-in"><div class="vx-ab1-txt reveal">'+kick('ab')+'<h2>'+h2('ab',name)+'</h2>'+p+'<span class="btn">'+esc(b[7])+'</span></div><div class="vx-ab1-pics"><div class="a reveal" data-ly="m">'+ph(svcPic(b,3))+'</div><div class="b reveal" data-ly="f">'+ph(altPhoto(b,2))+'</div></div></div></section>';
+ if(v===2) return '<section class="sec vx-s vx-ab2"><div class="wrap">'+kick('ab')+'<blockquote class="reveal">“We started '+esc(name)+' to do '+esc(o[0]).toLowerCase()+' the way we would want it done for our own family.”</blockquote><p class="vx-ab2-by">— The team at '+esc(name)+'</p></div></section>';
+ if(v===3) return '<section class="vx-s vx-ab3"><div class="vx-ab3-bg" data-ly="b">'+ph(svcPic(b,3))+'</div><div class="wrap"><div class="vx-ab3-card reveal" data-ly="f">'+kick('ab')+'<h2>'+h2('ab',name)+'</h2>'+p+'</div></div></section>';
+ if(v===4) return '<section class="sec vx-s vx-ab4"><div class="wrap"><div class="vx-head">'+kick('ab')+'<h2>'+h2('ab',name)+'</h2></div><div class="vx-ab4-g">'+[['♥','Care first','Every customer is treated like family, from the first hello.'],['✓','Honest prices','You know the price before we start. No surprises later.'],['⚡','Quick replies','Message us on WhatsApp and hear back within minutes.']].map((x,i)=>'<div class="reveal"><i>'+x[0]+'</i><em>0'+(i+1)+'</em><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>').join('')+'</div></div></section>';
+ if(v===5) return '<section class="sec vx-s vx-ab5"><div class="wrap vx-ab5-in"><div class="vx-ab5-wrap"><div class="vx-ab5-pic reveal" data-ly="m">'+ph(altPhoto(b,2))+'</div><span class="vx-chip" data-ly="f">'+esc(stats()[1][0])+' <small>'+esc(stats()[1][1])+'</small></span></div><div class="reveal">'+kick('ab')+'<h2>'+h2('ab',name)+'</h2>'+p+'<div class="vx-sign">Team '+esc(name)+'</div></div></div></section>';
+ if(v===6) return '<section class="sec vx-s vx-ab6"><div class="wrap"><div class="vx-ab6-top">'+kick('ab')+'<h2>'+h2('ab',name)+'</h2>'+p+'</div><ul class="vx-ab6-l">'+li.map(x=>'<li class="reveal">'+x+'</li>').join('')+'</ul><div class="vx-ab6-strip">'+[1,2,3,4].map(i=>'<div class="reveal">'+ph(altPhoto(b,i))+'</div>').join('')+'</div></div></section>';
+ if(v===7) return '<section class="sec vx-s vx-ab7"><div class="wrap"><div class="vx-head">'+kick('ab')+'<h2>'+h2('ab',name)+'</h2></div><ol class="vx-ab7-t">'+[['The start','A small idea and a lot of care.'],['Growing','More customers, the same personal service.'],['Today',esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more.'],['Next','Always improving, always listening.']].map(x=>'<li class="reveal"><b>'+x[0]+'</b><span>'+x[1]+'</span></li>').join('')+'</ol></div></section>';
+ return '<section class="sec vx-s vx-ab0"><div class="wrap vx-ab0-in"><div class="vx-ab0-wrap"><div class="vx-ab0-pic reveal" data-ly="m">'+ph(svcPic(b,3))+'</div><span class="vx-chip" data-ly="f">★ 4.9 <small>loved by locals</small></span></div><div class="reveal">'+kick('ab')+'<h2>'+h2('ab',name)+'</h2>'+p+'<ul>'+li.slice(0,3).map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div></section>';
+}
+/* --- gallery --- */
+function vxGal(v,b,name){ const o=b[8];
+ const P=[0,1,2,3,4,5].map(i=>svcPic(b,(i+hsh(CUR)%6)%6));
+ const cap=i=>esc(o[i%o.length]);
+ const head='<div class="wrap vx-head">'+kick('ga')+'<h2>'+h2('ga',name)+'</h2></div>';
+ if(v===1) return '<section class="sec vx-s vx-ga1">'+head+'<div class="wrap vx-ga1-g">'+P.map((p,i)=>'<div class="reveal g'+i+'">'+ph(p)+'</div>').join('')+'</div></section>';
+ if(v===2) return '<section class="sec vx-s vx-ga2">'+head+'<div class="wrap"><div class="vx-ga2-big reveal"><div class="vx-ga2-img" data-ly="b">'+ph(P[0])+'</div><span data-ly="f">'+cap(0)+'</span></div><div class="vx-ga2-th">'+P.slice(1).map((p,i)=>'<div class="reveal">'+ph(p)+'</div>').join('')+'</div></div></section>';
+ if(v===3) return '<section class="sec vx-s vx-ga3">'+head+'<div class="wrap vx-ga3-g">'+P.slice(0,5).map((p,i)=>'<figure class="reveal" data-ly="'+(i%2?'f':'m')+'" style="--r:'+[-5,3,-2,4,-3][i]+'deg">'+ph(p)+'<figcaption>'+cap(i)+'</figcaption></figure>').join('')+'</div></section>';
+ if(v===4) return '<section class="sec vx-s vx-ga4">'+head+'<div class="vx-ga4-row">'+P.map((p,i)=>'<figure class="reveal">'+ph(p)+'<figcaption><b>'+String(i+1).padStart(2,'0')+'</b> '+cap(i)+'</figcaption></figure>').join('')+'</div></section>';
+ if(v===5) return '<section class="sec vx-s vx-ga5">'+head+'<div class="wrap vx-ga5-g">'+P.map(p=>'<div class="reveal">'+ph(p)+'</div>').join('')+'</div></section>';
+ if(v===6) return '<section class="sec vx-s vx-ga6">'+head+'<div class="wrap vx-ga6-g">'+P.slice(0,5).map((p,i)=>'<div class="reveal"><i>'+ph(p)+'</i><span>'+cap(i)+'</span></div>').join('')+'</div></section>';
+ if(v===7) return '<section class="sec vx-s vx-ga7">'+head+'<div class="vx-ga7-film"><div class="vx-ga7-belt">'+P.concat(P).map(p=>'<div>'+ph(p)+'</div>').join('')+'</div></div></section>';
+ return '<section class="vx-s vx-ga0 sec">'+head+'<div class="vx-ga0-track"><div class="vx-ga0-belt">'+P.concat(P).map((p,i)=>'<div class="vx-ga0-i">'+ph(p)+'<span>'+cap(i)+'</span></div>').join('')+'</div></div></section>';
+}
+/* --- reviews --- */
+function vxRev(v,b,name){ const r=revs();
+ const head='<div class="vx-head">'+kick('rv')+'<h2>'+h2('rv',name)+'</h2></div>';
+ const st='<span class="vx-stars">★★★★★</span>';
+ if(v===1) return '<section class="sec vx-s vx-rv1"><div class="wrap">'+head+'<div class="vx-rv1-q reveal"><i>“</i><p>'+r[0][1]+'</p><b>'+r[0][0]+'</b>'+st+'</div><div class="vx-dots"><i class="on"></i><i></i><i></i></div></div></section>';
+ if(v===2) return '<section class="sec vx-s vx-rv2"><div class="wrap">'+head+'<div class="vx-rv2-sum reveal"><b>4.9</b>'+st+'<span>Based on 320 Google reviews</span></div><div class="vx-rv2-l">'+r.slice(0,3).map(x=>'<div class="reveal"><i>'+ini(x[0])+'</i><div><b>'+x[0]+'</b>'+st+'<p>'+x[1]+'</p></div><em>G</em></div>').join('')+'</div></div></section>';
+ if(v===3) return '<section class="sec vx-s vx-rv3"><div class="wrap vx-rv3-in"><div>'+head+'<p class="vx-mut">Messages from customers on WhatsApp, shared with their permission.</p></div><div class="vx-rv3-chat">'+r.slice(0,3).map((x,i)=>'<div class="m'+(i%2)+' reveal"><p>'+x[1]+'</p><small>'+x[0]+' · ✓✓</small></div>').join('')+'</div></div></section>';
+ if(v===4) return '<section class="sec vx-s vx-rv4"><div class="wrap">'+head+'</div><div class="vx-rv4-belt">'+[0,1].map(()=>r.map(x=>'<div>'+st+'<p>'+x[1]+'</p><b>'+x[0]+'</b></div>').join('')).join('')+'</div></section>';
+ if(v===5) return '<section class="sec vx-s vx-rv5"><div class="wrap vx-rv5-in"><div class="vx-rv5-bars reveal"><b>4.9</b>'+st+[['5',88],['4',9],['3',2],['2',1],['1',0]].map(x=>'<div><span>'+x[0]+'★</span><i><em style="width:'+x[1]+'%"></em></i></div>').join('')+'</div><div>'+head+'<blockquote class="reveal">“'+r[0][1]+'”<b>'+r[0][0]+'</b></blockquote></div></div></section>';
+ if(v===6) return '<section class="sec vx-s vx-rv6"><div class="wrap">'+head+r.slice(0,2).map((x,i)=>'<div class="vx-rv6-r reveal'+(i?' alt':'')+'"><div class="pic" data-ly="m">'+ph(altPhoto(b,i+1))+'</div><blockquote>“'+x[1]+'”<b>'+x[0]+'</b>'+st+'</blockquote></div>').join('')+'</div></section>';
+ if(v===7) return '<section class="sec vx-s vx-rv7"><div class="wrap">'+head+'<div class="vx-rv7-g">'+r.slice(0,3).map((x,i)=>'<div class="reveal" data-ly="'+(i===1?'f':'m')+'" style="--r:'+[-3,2,-1.5][i]+'deg"><p>'+x[1]+'</p><b>— '+x[0]+'</b></div>').join('')+'</div></div></section>';
+ if(v===8) return '<section class="sec vx-s vx-rv8"><div class="wrap vx-rv8-in"><div>'+head+'</div><div>'+r.slice(0,3).map(x=>'<div class="reveal"><p>“'+x[1]+'”</p><b>'+x[0]+'</b></div>').join('')+'</div></div></section>';
+ return '<section class="sec vx-s vx-rv0"><div class="wrap">'+head+'<div class="vx-rv0-g">'+r.slice(0,3).map(x=>'<div class="reveal">'+st+'<p>“'+x[1]+'”</p><b>'+x[0]+'</b></div>').join('')+'</div></div></section>';
+}
+/* --- call to action / contact --- */
+function vxCta(v,b,name){ const o=b[8];
+ const btns='<div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Chat on WhatsApp</span></div>';
+ if(v===1) return '<section class="vx-s vx-ct1"><div class="vx-ct1-bg" data-ly="b">'+ph(b[3])+'</div><div class="wrap vx-ct1-in reveal">'+kick('ct')+'<h2>'+h2('ct',name)+'</h2><p>'+esc(name)+' · call or WhatsApp us, we reply quickly.</p>'+btns+'</div></section>';
+ if(v===2) return '<section class="sec vx-s vx-ct2"><div class="wrap vx-ct2-in"><div class="reveal">'+kick('ct')+'<h2>'+h2('ct',name)+'</h2><p class="vx-mut">Leave your number and we will call you back the same day.</p><div class="vx-form"><input placeholder="Your name"><input placeholder="Phone number"><select><option>'+esc(o[0])+'</option><option>'+esc(o[1])+'</option></select><span class="btn">Request a call back</span></div></div><div class="vx-map reveal"><i></i><b>📍 '+esc(name)+'</b><small>Tap for directions</small></div></div></section>';
+ if(v===3) return '<section class="sec vx-s vx-ct3"><div class="wrap"><h2 class="reveal">'+h2('ct',name)+'</h2><div class="vx-ct3-row reveal"><p>'+esc(name)+' · '+esc(o[0])+', '+esc(o[1]).toLowerCase()+' and more.</p>'+btns+'</div></div></section>';
+ if(v===4) return '<section class="sec vx-s vx-ct4"><div class="wrap"><div class="vx-ct4-card reveal"><i>💬</i><div><h2>'+h2('ct',name)+'</h2><p>Message '+esc(name)+' on WhatsApp. Most replies within 15 minutes.</p></div><span class="btn">Chat on WhatsApp</span></div></div></section>';
+ if(v===5) return '<section class="sec vx-s vx-ct5"><div class="wrap vx-ct5-in"><div>'+kick('ct')+'<h2>'+h2('ct',name)+'</h2>'+btns+'</div><div class="vx-faq">'+[['How do I book?','Tap '+esc(b[7]).toLowerCase()+' or send us a WhatsApp message. We confirm in minutes.'],['What are your hours?','Monday to Saturday, 9 am to 8 pm.'],['Do you offer '+esc(o[1]).toLowerCase()+'?','Yes. Ask us for details and the current price.']].map((x,i)=>'<details'+(i?'':' open')+' class="reveal"><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>').join('')+'</div></div></section>';
+ if(v===6) return '<section class="sec vx-s vx-ct6"><div class="wrap vx-ct6-in"><div class="reveal">'+kick('ct')+'<h2>'+h2('ct',name)+'</h2><p class="vx-mut">Walk in, call or WhatsApp. We are happy to help.</p>'+btns+'</div><table class="vx-hours reveal">'+[['Mon – Fri','9:00 – 20:00'],['Saturday','9:00 – 18:00'],['Sunday','Closed']].map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table></div></section>';
+ if(v===7) return '<section class="sec vx-s vx-ct7"><div class="wrap"><div class="vx-head">'+kick('ct')+'<h2>'+h2('ct',name)+'</h2></div><div class="vx-ct7-g">'+[['✆','Call us','Talk to a person now'],['💬','WhatsApp','Replies within minutes'],['📍','Visit','Find us on Google Maps']].map(x=>'<div class="reveal"><i>'+x[0]+'</i><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div></div></section>';
+ if(v===8) return '<section class="vx-s vx-ct8"><div class="wrap vx-ct8-in reveal"><h2>'+h2('ct',name)+'</h2>'+btns+'</div></section>';
+ return '<section class="vx-s vx-ct0"><div class="wrap vx-ct0-in reveal"><div>'+kick('ct')+'<h2>'+h2('ct',name)+'</h2><p>'+esc(name)+' · call or WhatsApp us, we reply quickly.</p></div>'+btns+'</div></section>';
+}
+/* --- footer --- */
+function footer(b,name){ const v=vr()[6], o=b[8], tag=esc(S.tag||b[6]);
+ const cp='<div class="vx-cp"><span>© '+esc(name)+'</span><span>Website by Sarvadhara Sai Web Designing</span></div>';
+ const links=o.slice(0,4).map(esc);
+ const contact=['Call or WhatsApp us','Chennai, Tamil Nadu','Open Mon – Sat'];
+ const soc='<div class="vx-soc"><i>f</i><i>◎</i><i>in</i><i>▶</i></div>';
+ if(v===1) return '<footer data-vx="ft" class="vx-f vx-f1"><div class="wrap"><div class="vx-f1-row"><div>'+links.join(' · ')+'</div><div>'+contact.join(' · ')+'</div></div><div class="vx-f1-mark">'+esc(name)+'</div>'+cp+'</div></footer>';
+ if(v===2) return '<footer data-vx="ft" class="vx-f vx-f2"><div class="wrap"><b>'+esc(name)+'</b><p>'+tag+'</p>'+soc+'<div class="vx-f2-l">'+links.join('<i>·</i>')+'</div>'+cp+'</div></footer>';
+ if(v===3) return '<footer data-vx="ft" class="vx-f vx-f3"><div class="wrap vx-f3-in"><div class="vx-map"><i></i><b>📍 '+esc(name)+'</b><small>Chennai, Tamil Nadu</small></div><div><h4>'+esc(name)+'</h4><p>'+tag+'</p><p>'+contact.join('<br>')+'</p>'+soc+'</div></div><div class="wrap">'+cp+'</div></footer>';
+ if(v===4) return '<footer data-vx="ft" class="vx-f vx-f4"><div class="wrap"><div class="vx-f4-g"><div><h4>'+esc(name)+'</h4><p>'+tag+'</p></div><div><h4>'+svcW(b)+'</h4><p>'+links.join('<br>')+'</p></div><div><h4>Contact</h4><p>'+contact.join('<br>')+'</p></div><div><h4>Offers by email</h4><div class="vx-news"><input placeholder="Your email"><span class="btn">Join</span></div></div></div>'+cp+'</div></footer>';
+ if(v===5) return '<footer data-vx="ft" class="vx-f vx-f5"><svg class="vx-wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 C200 0 400 60 600 30 C800 0 1000 60 1200 30 V60 H0Z"/></svg><div class="wrap vx-f5-in"><div><b>'+esc(name)+'</b><p>'+tag+'</p></div><div><p>'+contact.join('<br>')+'</p></div><div>'+soc+'</div></div><div class="wrap">'+cp+'</div></footer>';
+ if(v===6) return '<footer data-vx="ft" class="vx-f vx-f6"><div class="wrap vx-f6-in"><div><h3>Talk to '+esc(name)+'</h3><p class="vx-f6-big">'+esc(b[7])+' →</p></div><div class="vx-f6-l"><div><h4>Explore</h4><p>'+links.join('<br>')+'</p></div><div><h4>Contact</h4><p>'+contact.join('<br>')+'</p></div></div></div><div class="wrap">'+cp+'</div></footer>';
+ if(v===7) return '<footer data-vx="ft" class="vx-f vx-f7"><div class="wrap vx-f7-in"><b>'+esc(name)+'</b><span>✆ Call</span><span>💬 WhatsApp</span><span>📍 Directions</span>'+soc+'</div><div class="wrap">'+cp+'</div></footer>';
+ return '<footer data-vx="ft" class="vx-f vx-f0"><div class="wrap"><div class="vx-f0-g"><div><h4>'+esc(name)+'</h4><p>'+tag+'</p></div><div><h4>Explore</h4><p>'+links.join('<br>')+'</p></div><div><h4>Contact</h4><p>'+contact.join('<br>')+'</p></div></div>'+cp+'</div></footer>';
+}
+const svcW=b=>b[2]==='Education'?'Courses':isShop(b)?'Products':'Services';
+function more(b,name){ const r=vr();
+ const F={st:()=>vxStats(r[1],b,name),ab:()=>vxAbout(r[2],b,name),ga:()=>vxGal(r[3],b,name),rv:()=>vxRev(r[4],b,name),ct:()=>vxCta(r[5],b,name)};
+ return VXO[r[0]].map(k=>F[k]().replace('<section ','<section data-vx="'+k+'" ')).join('');
+}
+/* classes for the template's outer box: card style and section look */
+window.__VXSKIN=k=>{const r=VXR[k]; return r?'vx cv'+r[7]+' sk'+r[8]+' tn'+r[9]:'';};
 
 /* L5 Hologram AR: camera-viewfinder hero with AR markers */
 function L5(b,name){ const o=b[8], g=b[3];
@@ -790,5 +895,7 @@ function L83(b,name){ const o=b[8], g=b[3];
  +'<section class="sec"><div class="wrap"><div class="kick">'+svcWord(b)+'</div><h2 style="margin:8px 0 24px">Book with '+esc(name)+'</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-return {L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62,L63,L64,L65,L66,L67,L68,L69,L70,L71,L72,L73,L74,L75,L76,L77,L78,L79,L80,L81,L82,L83};
+const OUT={L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62,L63,L64,L65,L66,L67,L68,L69,L70,L71,L72,L73,L74,L75,L76,L77,L78,L79,L80,L81,L82,L83};
+Object.keys(OUT).forEach(k=>{const f=OUT[k]; OUT[k]=function(b,name){const p=CUR; CUR=k; try{return f(b,name);}finally{CUR=p;}};});
+return OUT;
 };
