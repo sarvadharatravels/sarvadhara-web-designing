@@ -529,20 +529,31 @@ function L51(b,name){ const o=b[8], g=b[3];
  +more(b,name)+footer(b,name); }
 
 /* ===== L52 Sky Tower: an interactive 3D tower that turns slowly; every floor is a service. Tap a floor (on the tower or in the list) to lift it out and see it ===== */
-function L52(b,name){ const o=b[8], g=b[3], n=o.slice(0,6), id='tw'+Math.floor(Math.random()*1e9);
- const ins=n.map((x,i)=>'<input class="tw-in" type="radio" name="'+id+'" id="'+id+'-'+i+'"'+(i===0?' checked':'')+'>').join('');
+function L52(b,name){ const o=b[8], g=b[3], n=o.slice(0,6), id='tw'+Math.floor(Math.random()*1e9), home=['Build & Property','Stay & Travel'].includes(b[2]);
+ /* one radio per floor, plus a last one for "all floors in" (the tower view) */
+ const ins=n.map((x,i)=>'<input class="tw-in" type="radio" name="'+id+'" id="'+id+'-'+i+'"'+(i===2?' checked':'')+'>').join('')+'<input class="tw-in" type="radio" name="'+id+'" id="'+id+'-x">';
  const face=c=>'<span class="tw-fc '+c+'"></span>';
- const floors=n.map((x,i)=>'<label class="tw-f" for="'+id+'-'+i+'" style="--i:'+i+'" aria-label="'+esc(x)+'">'+face('fr')+face('bk')+face('rt')+face('lf')+'<span class="tw-tp"></span></label>').join('');
+ /* a cut-away floor plan drawn on the top of each floor: it shows when the floor slides out */
+ const R=home?['Bedroom','Living','Kitchen','Balcony']:['Lounge','Studio','Desk','Terrace'];
+ const plan='<svg class="tw-plan" viewBox="0 0 170 170" aria-hidden="true"><rect x="3" y="3" width="164" height="164" rx="6" class="pl-fl"/>'
+  +'<rect x="3" y="3" width="70" height="78" class="pl-rm"/><rect x="73" y="3" width="94" height="104" class="pl-rm a"/><rect x="3" y="81" width="70" height="56" class="pl-rm"/><rect x="73" y="107" width="94" height="30" class="pl-rm"/><rect x="3" y="137" width="164" height="30" class="pl-bal"/>'
+  +'<rect x="12" y="14" width="40" height="30" rx="3" class="pl-bed"/><rect x="14" y="16" width="16" height="9" rx="2" class="pl-pil"/><rect x="33" y="16" width="16" height="9" rx="2" class="pl-pil"/>'
+  +'<rect x="86" y="62" width="58" height="14" rx="5" class="pl-sofa"/><rect x="100" y="34" width="30" height="20" rx="4" class="pl-tab"/><circle cx="96" cy="44" r="4" class="pl-ch"/><circle cx="134" cy="44" r="4" class="pl-ch"/><rect x="150" y="12" width="10" height="34" rx="2" class="pl-tv"/>'
+  +'<rect x="10" y="88" width="56" height="9" rx="2" class="pl-ktc"/><rect x="10" y="118" width="22" height="12" rx="3" class="pl-tab"/>'
+  +'<circle cx="34" cy="152" r="6" class="pl-plant"/><circle cx="136" cy="152" r="6" class="pl-plant"/><rect x="70" y="146" width="30" height="12" rx="3" class="pl-sofa"/>'
+  +'<text x="38" y="66">'+R[0]+'</text><text x="120" y="96">'+R[1]+'</text><text x="38" y="112">'+R[2]+'</text><text x="85" y="164">'+R[3]+'</text></svg>';
+ const floors=n.map((x,i)=>'<label class="tw-f" for="'+id+'-'+i+'" style="--i:'+i+'" aria-label="'+esc(x)+'">'+face('fr')+face('bk')+face('rt')+face('lf')+'<span class="tw-tp">'+plan+'</span></label>').join('');
  const stars=Array.from({length:26},(_,i)=>'<i style="left:'+((i*53)%100)+'%;top:'+((i*31)%60)+'%;--d:'+(i%7)+'s"></i>').join('');
+ const mist=Array.from({length:5},(_,i)=>'<i style="--m:'+i+'"></i>').join('');
  return '<div class="fxnav">'+nav(b,name)+'</div>'
- +'<div class="hero tw">'+ins+'<div class="tw-sky">'+stars+'</div>'
- +'<div class="tw-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>Welcome to '+esc(name)+'. Every floor of our tower is something we do. Tap a floor to step inside.</p>'
+ +'<div class="hero tw">'+ins+'<div class="tw-sky">'+stars+'</div><div class="tw-mist" aria-hidden="true">'+mist+'</div>'
+ +'<div class="tw-txt"><div class="kick">'+esc(b[1])+'</div><h1>'+T(b)+'</h1><p>Welcome to '+esc(name)+'. Every floor of our tower is something we do. Tap a floor and it slides out so you can look inside.</p>'
  +'<div class="tw-pk"><small>Explore the floors</small>'+n.map((x,i)=>'<label for="'+id+'-'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(x)+'</span><i>&rarr;</i></label>').join('')+'</div>'
  +'<div class="cta"><span class="btn">'+esc(b[7])+'</span><span class="btn o">Chat on WhatsApp</span></div></div>'
  +'<div class="tw-stage"><div class="tw-glow"></div><div class="tw-fit"><div class="tw-tw">'+floors
  +'<div class="tw-crown">'+face('fr')+face('bk')+face('rt')+face('lf')+'<span class="tw-tp"></span><i class="tw-spire"></i></div><div class="tw-base"></div></div></div>'
- +'<div class="tw-info">'+n.map((x,i)=>'<div class="tw-ic"><div class="tw-ph">'+fill(img(svcPic(b,i)))+'</div><div><small>FLOOR '+String(i+1).padStart(2,'0')+'</small><b>'+esc(x)+'</b><p>'+esc(x)+' at '+esc(name)+'.</p></div></div>').join('')+'</div>'
- +'<span class="tw-hint">&#9757; Tap a floor</span></div></div>'
+ +'<div class="tw-info">'+n.map((x,i)=>'<div class="tw-ic"><div class="tw-ph">'+fill(img(svcPic(b,i)))+'</div><div><small>FLOOR '+String(i+1).padStart(2,'0')+'</small><b>'+esc(x)+'</b><p>'+esc(x)+' at '+esc(name)+'.</p><span class="tw-go">'+esc(b[7])+' &rarr;</span><label class="tw-x" for="'+id+'-x">&times; Back to the tower</label></div></div>').join('')+'</div>'
+ +'<span class="tw-hint">&#9757; Tap a floor to slide it out</span></div></div>'
  +'<section class="sec"><div class="wrap"><div class="kick">Floor by floor</div><h2 style="margin:8px 0 24px">Everything under one roof</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
