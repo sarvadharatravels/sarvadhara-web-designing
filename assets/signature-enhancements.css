@@ -1,0 +1,141 @@
+/* Sarvadhara Sai Signature Collection — first five original templates.
+ * Uses the selected palette (--pri, --pri2, --acc, --card, --bg), not fixed
+ * industry colours. All layers stay inside the customer's existing layout.
+ * Keep selectors keyed by .Lxx so the Site Kit can extract them.
+ */
+
+/* T01 / L4: Horizon Editorial — architectural magazine, overlapping photographs. */
+.L4{--hf:Playfair,Georgia,serif;--bf:Inter,Arial,sans-serif;--rad:3px}
+.L4 .nav{border-bottom:1px solid color-mix(in srgb,var(--acc) 16%,transparent);padding-block:22px}
+.L4 .nav .logo{font-family:var(--bf);text-transform:uppercase;font-weight:700;letter-spacing:.09em}
+.L4 .hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);padding-block:48px 60px}
+.L4 .hero h1{font-weight:500;font-size:clamp(44px,5.4vw,76px);letter-spacing:-.048em;line-height:1.02}
+.L4 .hero h1 em{font-weight:400}
+.L4 .hero .kick{letter-spacing:.18em}
+.L4 .stack{height:clamp(400px,46vw,530px);isolation:isolate}
+.L4 .stack .a{width:88%;height:89%;border-radius:2px;box-shadow:0 21px 48px color-mix(in srgb,var(--acc) 18%,transparent)}
+.L4 .stack .b{width:46%;height:44%;border:6px solid var(--bg);border-radius:2px;box-shadow:0 12px 30px color-mix(in srgb,var(--acc) 22%,transparent);z-index:1}
+.L4 .stack .c{right:0;bottom:20px;border-radius:2px;z-index:2;padding:16px 20px}
+.L4 .btn{border-radius:2px}
+.L4 .band{background:color-mix(in srgb,var(--card) 88%,var(--bg))}
+.L4 .svc>div{padding:32px 22px}
+.L4 .svc .n{border:0;padding:0;margin:0 0 12px}
+.L4 .strip>div{border-radius:2px;box-shadow:0 8px 25px color-mix(in srgb,var(--acc) 12%,transparent)}
+.L4.m .hero{grid-template-columns:1fr;gap:24px;padding:24px 18px 35px}
+.L4.m .hero h1{font-size:clamp(35px,10vw,46px)}
+.L4.m .stack{height:330px}
+.L4.m .stack .c{right:0;bottom:10px;padding:10px 14px}
+.L4.m .svc>div{padding:22px 12px}
+
+/* T02 / L14: Heritage — ceremonial frame, arched image and richer crafted details. */
+.L14{--hf:Cinzel,Georgia,serif;--bf:Inter,Arial,sans-serif;--rad:12px}
+.L14 .her-band{height:10px;background:repeating-linear-gradient(45deg,var(--pri) 0 6px,var(--pri2) 6px 8px,var(--pri) 8px 14px)}
+.L14 .nav{border-bottom:1px solid color-mix(in srgb,var(--pri) 30%,transparent);background:var(--bg)}
+.L14 .nav .logo{font-family:var(--hf);letter-spacing:.025em}
+.L14 .her-hero{background:radial-gradient(ellipse at 24% 44%,color-mix(in srgb,var(--pri2) 40%,transparent),transparent 62%),var(--card)}
+.L14 .her-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(26px,4vw,62px);padding-block:46px 54px}
+.L14 .her-grid>.reveal:first-child{grid-column:2;grid-row:1;text-align:center}
+.L14 .her-grid>.reveal:first-child>div:last-child{justify-content:center}
+.L14 .her-grid .her-arch{grid-column:1;grid-row:1;height:clamp(380px,45vw,510px);border-radius:48% 48% 9px 9px;border:7px solid var(--bg);box-shadow:0 0 0 2px var(--pri2),0 18px 48px color-mix(in srgb,var(--acc) 21%,transparent);isolation:isolate}
+.L14 .her-hero h1{font-size:clamp(36px,4.5vw,58px);line-height:1.12;font-weight:600;letter-spacing:-.035em}
+.L14 .her-hero .lead{color:var(--acc);margin-inline:auto}
+.L14 .her-orn{letter-spacing:.16em}
+.L14 .her-rule{max-width:min(420px,84%);margin-block:20px 0}
+.L14 .her-cards .arch{border:4px solid var(--bg);box-shadow:0 0 0 1px var(--pri2),0 9px 25px color-mix(in srgb,var(--acc) 13%,transparent)}
+.L14 .btn{border-radius:999px}
+.L14.m .her-grid{grid-template-columns:1fr;gap:23px;padding:22px 20px 35px}
+.L14.m .her-grid>.reveal:first-child{grid-column:1;grid-row:2}
+.L14.m .her-grid .her-arch{grid-column:1;grid-row:1;height:265px;max-width:290px;width:100%;margin:0 auto}
+.L14.m .her-hero h1{font-size:31px}
+.L14.m .her-cards .arch{border-width:3px}
+
+/* T03 / L15: Split Showcase — immersive split, layered panel, readable school services. */
+.L15{--hf:Grotesk,Arial,sans-serif;--bf:Inter,Arial,sans-serif;--rad:9px}
+.L15 .sp-hero{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:0;min-height:540px;padding:18px 18px 0;background:var(--bg)}
+.L15 .sp-left{background:var(--acc);color:#fff;border-radius:9px 0 0 9px}
+.L15 .sp-nav .nav{color:#fff;padding:18px 22px}
+.L15 .sp-nav .nav .logo{font-family:var(--hf);font-weight:700}
+.L15 .sp-tx{padding:34px 42px 52px}
+.L15 .sp-tx h1{font-size:clamp(40px,5.1vw,66px);line-height:1.04;letter-spacing:-.045em}
+.L15 .sp-tx p{max-width:430px;opacity:.92}
+.L15 .sp-tx .btn{background:var(--pri2);color:var(--acc);border-radius:4px}
+.L15 .sp-right{border-radius:0 9px 9px 0;isolation:isolate}
+.L15 .sp-right:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -70px 90px -55px rgba(0,0,0,.5)}
+.L15 .sp-chip{right:16px;bottom:18px;z-index:1;border-radius:4px}
+.L15 .sp-list>div{grid-template-columns:58px minmax(0,1fr) 150px;gap:18px;padding:22px 12px}
+.L15 .sp-list>div:nth-of-type(even){background:color-mix(in srgb,var(--card) 65%,var(--bg))}
+.L15 .sp-list .n{font-size:26px;letter-spacing:-.05em}
+.L15 .sp-list .th{border-radius:5px}
+.L15 .sp-book{margin:0 18px 18px;border-radius:8px}
+.L15.m .sp-hero{grid-template-columns:1fr;min-height:0;padding:10px 10px 0}
+.L15.m .sp-left{border-radius:9px 9px 0 0}
+.L15.m .sp-right{height:235px;order:0;border-radius:0 0 9px 9px}
+.L15.m .sp-tx{padding:22px 20px 30px}
+.L15.m .sp-tx h1{font-size:36px}
+.L15.m .sp-list>div{grid-template-columns:34px minmax(0,1fr) 68px;gap:9px;padding:16px 5px}
+.L15.m .sp-list .n{font-size:18px}
+.L15.m .sp-list .th{height:60px}
+
+/* T04 / L18: Minimal Mono — private-practice editorial with a framed portrait. */
+.L18{--hf:Georgia,serif;--bf:Inter,Arial,sans-serif;--rad:2px}
+.L18 .nav{border-bottom:1px solid color-mix(in srgb,var(--acc) 17%,transparent)}
+.L18 .nav .logo{font-family:Georgia,serif;font-weight:500;font-size:18px;letter-spacing:-.025em}
+.L18 .mm-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto auto;gap:0 30px;align-items:center;padding-block:40px 26px}
+.L18 .mm-hero h1{grid-column:1;grid-row:1;align-self:end;font-size:clamp(39px,5.6vw,70px);font-weight:400;line-height:1.02;letter-spacing:-.045em}
+.L18 .mm-row{grid-column:1;grid-row:2;align-self:start;flex-wrap:wrap;justify-content:flex-start;gap:14px;margin:18px 0 0;padding-top:20px}
+.L18 .mm-pic{grid-column:2;grid-row:1/3;height:clamp(340px,42vw,480px);border:7px solid color-mix(in srgb,var(--card) 70%,var(--bg));box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 17%,transparent);isolation:isolate}
+.L18 .mm-pic img{filter:saturate(.7)}
+.L18 .btn{border-radius:2px}
+.L18 .mm-list>div{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 28px;padding:24px 0}
+.L18 .mm-list b{font-family:Georgia,serif;font-size:22px;font-weight:400}
+.L18 .mm-two{gap:18px}
+.L18.m .mm-hero{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:22px 18px}
+.L18.m .mm-hero h1{font-size:39px}
+.L18.m .mm-row{margin:7px 0 12px;align-self:stretch}
+.L18.m .mm-pic{height:240px}
+.L18.m .mm-list>div{grid-template-columns:minmax(0,1fr) 24px;padding:20px 0}
+.L18.m .mm-list b{font-size:19px}
+
+/* T05 / L19: Shop Pro — retail-specific split campaign, compact product shelf. */
+.L19{--hf:Montserrat,Arial,sans-serif;--bf:Inter,Arial,sans-serif;--rad:13px}
+.L19 .sh-top{letter-spacing:.02em}
+.L19 .nav .logo{font-family:var(--hf);letter-spacing:-.05em;font-weight:800}
+.L19 .sh-hero{grid-template-columns:minmax(0,2.15fr) minmax(0,.85fr);gap:12px;padding-top:16px}
+.L19 .sh-banner{height:390px;background:var(--card);isolation:isolate}
+.L19 .sh-banner>img{position:absolute;inset:0 0 0 auto;width:51%!important;height:100%!important;object-fit:cover}
+.L19 .sh-banner:after{display:none}
+.L19 .sh-banner .cap{left:0;right:auto;width:49%;max-width:none;padding:clamp(16px,2.4vw,30px)}
+.L19 .sh-banner .kick{color:var(--acc)!important;letter-spacing:.12em}
+.L19 .sh-banner h1{font-size:clamp(27px,3.4vw,46px);line-height:1.02;font-weight:800;letter-spacing:-.05em;color:var(--acc);overflow-wrap:anywhere}
+.L19 .sh-banner .btn.w{background:var(--acc);color:#fff;border-radius:999px}
+.L19 .sh-side>div{border-radius:13px;min-height:0}
+.L19 .sh-side b{left:10px;bottom:10px;max-width:calc(100% - 20px)}
+.L19 .sh-cats span{background:var(--card);border-color:transparent}
+.L19 .sh-grid{gap:16px}
+.L19 .sh-grid>div{border:1px solid color-mix(in srgb,var(--acc) 12%,transparent);border-radius:12px;box-shadow:0 7px 20px color-mix(in srgb,var(--acc) 7%,transparent)}
+.L19 .sh-grid .ph{border-radius:8px}
+.L19 .sh-grid .btn{border-radius:999px}
+.L19.m .sh-hero{grid-template-columns:1fr;padding-top:10px}
+.L19.m .sh-banner{height:auto;display:flex;flex-direction:column;min-height:0}
+.L19.m .sh-banner>img{position:static;width:100%!important;height:185px!important;order:2}
+.L19.m .sh-banner .cap{position:static;transform:none;width:100%;padding:20px}
+.L19.m .sh-banner h1{font-size:31px}
+.L19.m .sh-side{grid-template-columns:1fr 1fr}
+.L19.m .sh-side>div{height:115px}
+.L19.m .sh-grid{gap:10px}
+.L19.m .sh-grid>div{padding:9px}
+.L19.m .sh-grid .ph{height:110px}
+
+/* Layers remain static on ST. Motion enhancements are opt-in and pointer-specific. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .L4.mo-subtle .stack .b,.L4.mo-lively .stack .b{transition:transform .35s ease}
+  .L4.mo-subtle .stack:hover .b,.L4.mo-lively .stack:hover .b{transform:translateY(-6px)}
+  .L14.mo-subtle .her-arch img,.L14.mo-lively .her-arch img{transition:scale .5s ease}
+  .L14.mo-subtle .her-arch:hover img,.L14.mo-lively .her-arch:hover img{scale:1.025}
+  .L15.mo-subtle .sp-list .th img,.L15.mo-lively .sp-list .th img{transition:scale .3s ease}
+  .L15.mo-subtle .sp-list>div:hover .th img,.L15.mo-lively .sp-list>div:hover .th img{scale:1.04}
+  .L18.mo-subtle .mm-pic img,.L18.mo-lively .mm-pic img{transition:filter .4s ease}
+  .L18.mo-subtle .mm-pic:hover img,.L18.mo-lively .mm-pic:hover img{filter:saturate(1)}
+  .L19.mo-subtle .sh-grid>div,.L19.mo-lively .sh-grid>div{transition:translate .25s ease,box-shadow .25s ease}
+  .L19.mo-subtle .sh-grid>div:hover,.L19.mo-lively .sh-grid>div:hover{translate:0 -3px;box-shadow:0 10px 25px color-mix(in srgb,var(--acc) 13%,transparent)}
+}
