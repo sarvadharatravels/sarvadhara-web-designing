@@ -154,6 +154,7 @@ details.more>fieldset{margin:0 14px 14px}
     <p class="note">Just the basics. It takes about a minute.</p>
     <div class="grid">
       <div class="full"><label class="f req" for="biz">Business name</label><input type="text" id="biz" name="biz" required></div>
+      <div class="full"><label class="f" for="businessCategory">Business category</label><select id="businessCategory" name="businessCategory"><option value="">Choose your business type</option></select><small id="businessCategoryNote" class="note"></small></div>
       <div><label class="f req" for="person">Your name</label><input type="text" id="person" name="person" required></div>
       <div><label class="f req" for="phone">Mobile / WhatsApp</label><input type="tel" id="phone" name="phone" inputmode="tel" required></div>
       <div><label class="f req" for="email">Email</label><input type="email" id="email" name="email" inputmode="email" required autocomplete="email"></div>
@@ -349,7 +350,9 @@ details.more>fieldset{margin:0 14px 14px}
 
   <fieldset data-sec="6. Services / products">
     <legend><span>G</span>Services / products</legend>
-    <p class="note">List each service or product with a short description.</p>
+    <p class="note">Choose relevant services for your business, or enter your own. Your choices form part of the private website brief.</p>
+    <div id="businessServiceChoices" class="opts" aria-label="Suggested services" style="margin-bottom:12px"></div>
+    <p id="businessServiceNote" class="note" aria-live="polite">Choose a business category above to see relevant suggestions.</p>
     <div class="svcrows" id="svcRows"></div>
     <p><button type="button" class="small-add" id="addSvc">+ Add another</button></p>
   </fieldset>
@@ -504,6 +507,7 @@ details.more>fieldset{margin:0 14px 14px}
   </form>
 </main>
 
+<script src="assets/data.js?v=6"></script>
 <script src="assets/enquiry-mail.js?v=8"></script>
 <script>
 (function(){
@@ -549,6 +553,47 @@ details.more>fieldset{margin:0 14px 14px}
     d.innerHTML='<input type="text" name="svcName" placeholder="'+i+'. Service / product name" aria-label="Service or product '+i+'"><input type="text" name="svcDesc" placeholder="Short description" aria-label="Short description '+i+'">'; svcRows.appendChild(d); }
   for(var k=0;k<4;k++) addSvc();
   document.getElementById('addSvc').addEventListener('click',function(){ addSvc(); save(); });
+
+  // The same Indian business catalogue used by the studio; selections write into
+  // the existing service rows (and therefore the existing order-email parser).
+  var businessSelect=document.getElementById('businessCategory');
+  var businesses=(window.__DATA&&window.__DATA.B)||[];
+  var legalAreas=['Civil matters','Criminal matters','Family and matrimonial matters','Property and land matters','Consumer matters','Labour and employment matters','Corporate and commercial matters','Documentation and drafting','Arbitration and mediation','Constitutional and writ matters','Tribunal matters','Tax-related matters'];
+  var byGroup={};
+  businesses.forEach(function(b){
+    var g=byGroup[b[2]];
+    if(!g){g=document.createElement('optgroup');g.label=b[2];businessSelect.appendChild(g);byGroup[b[2]]=g;}
+    var option=document.createElement('option');option.value=b[0];option.textContent=b[1];g.appendChild(option);
+  });
+  function selectedBusiness(){return businesses.find(function(b){return b[0]===businessSelect.value;})||null;}
+  function isAdvocate(){var b=selectedBusiness();return !!(b&&b[0]==='lawyer');}
+  function selectedNames(){return Array.from(svcRows.querySelectorAll('[name=svcName]')).map(function(el){return el.value.trim().toLowerCase();});}
+  function addSuggestedService(name){
+    if(selectedNames().includes(name.toLowerCase()))return;
+    var fields=Array.from(svcRows.querySelectorAll('[name=svcName]'));
+    var slot=fields.find(function(el){return !el.value.trim()&&!el.parentNode.querySelector('[name=svcDesc]').value.trim();});
+    if(!slot){addSvc();slot=svcRows.lastElementChild.querySelector('[name=svcName]');}
+    slot.value=name;slot.dispatchEvent(new Event('input',{bubbles:true}));
+    renderServiceChoices();save();
+  }
+  function renderServiceChoices(){
+    var b=selectedBusiness(),host=document.getElementById('businessServiceChoices'),note=document.getElementById('businessServiceNote');
+    host.replaceChildren();
+    var legal=isAdvocate(), testField=form.querySelector('[data-sec="17. Testimonials"]');
+    if(testField)testField.classList.toggle('hide',legal);
+    if(!b){note.textContent='Choose a business category above to see relevant suggestions.';return;}
+    var used=selectedNames();
+    (legal?legalAreas:b[8]).forEach(function(name){var btn=document.createElement('button');btn.type='button';btn.className='small-add';btn.textContent=(used.includes(name.toLowerCase())?'✓ ':'+ ')+name;btn.disabled=used.includes(name.toLowerCase());btn.addEventListener('click',function(){addSuggestedService(name);});host.appendChild(btn);});
+    note.textContent=legal?'Choose practice areas for the private design brief, not for advertising. Do not include client names, case details, testimonials, success claims or confidential material. The advocate must review permitted website information before publication.':'Select the services you actually offer. The standard template highlights up to six; extra services can be discussed for the project.';
+  }
+  businessSelect.addEventListener('change',renderServiceChoices);
+  svcRows.addEventListener('input',renderServiceChoices);
+  function applyDesignBusiness(){
+    var d=DESIGN||{},selected=businesses.find(function(b){return b[0]===d.bid||b[1]===d.biz;});
+    if(selected&&d.design){businessSelect.value=selected[0];businessSelect.disabled=true;document.getElementById('businessCategoryNote').textContent='Selected in your template. Change the business in the Design Studio to choose another category.';}
+    renderServiceChoices();
+  }
+
   // testimonials
   var tr=document.getElementById('testiRows');
   for(var t=1;t<=3;t++){ var d=document.createElement('div'); d.className='svcrow';
@@ -602,6 +647,8 @@ details.more>fieldset{margin:0 14px 14px}
     if(DESIGN){ if(DESIGN.design) L.push('Design: '+DESIGN.design); if(DESIGN.mood) L.push('Colour mood: '+DESIGN.mood); if(DESIGN.style) L.push('Style: '+DESIGN.style); if(DESIGN.motion) L.push('Animation: '+DESIGN.motion); if(DESIGN.biz) L.push('Business type: '+DESIGN.biz); if(DESIGN.name) L.push('Business name on design: '+DESIGN.name); if(DESIGN.tag) L.push('Tagline on design: '+DESIGN.tag); } else L.push('No design was chosen.');
     head('Your business');
     add('Business name',val('biz')); add('Tagline',val('tagline'));
+    var chosenBiz=selectedBusiness(); if(chosenBiz){add('Business category',chosenBiz[1]);add('Business category ID',chosenBiz[0]);}
+    if(isAdvocate())add('Publication review','Advocate information only; professional review required before publication. Omit promotional claims and testimonials.');
     add('Contact person',val('person')+(val('desig')?' ('+val('desig')+')':''));
     add('Phone',val('phone')); add('Email',val('email')); add('Year established',val('year')); add('GSTIN',val('gstin'));
     add('Existing website',val('existing')); add('Areas served',val('areas'));
@@ -637,7 +684,7 @@ details.more>fieldset{margin:0 14px 14px}
     if(val('enqEmail')){ head('Enquiry form'); add('Send enquiries to',val('enqEmail')); }
     var tn=form.querySelectorAll('[name=testiName]'), tq=form.querySelectorAll('[name=testiQuote]'), ts=[];
     for(var j=0;j<tn.length;j++){ var a2=tn[j].value.trim(), b2=tq[j].value.trim(); if(a2||b2) ts.push('- '+(a2?a2+': ':'')+'"'+b2+'"'); }
-    if(document.getElementById('noTesti').checked || ts.length){ head('Testimonials'); if(document.getElementById('noTesti').checked) L.push('No testimonials yet'); L=L.concat(ts); }
+    if(!isAdvocate() && (document.getElementById('noTesti').checked || ts.length)){ head('Testimonials'); if(document.getElementById('noTesti').checked) L.push('No testimonials yet'); L=L.concat(ts); }
     var fq=form.querySelectorAll('[name=faqQ]'), fa=form.querySelectorAll('[name=faqA]'), fs=[];
     for(var m=0;m<fq.length;m++){ var a3=fq[m].value.trim(), b3=fa[m].value.trim(); if(a3||b3) fs.push('Q: '+a3, 'A: '+b3); }
     if(document.getElementById('draftFaq').checked || fs.length){ head('FAQs'); if(document.getElementById('draftFaq').checked) L.push('Please draft FAQs if left blank'); L=L.concat(fs); }
@@ -708,7 +755,7 @@ details.more>fieldset{margin:0 14px 14px}
         budget:val('budget'),
         wanted_live_by:val('launch'),
         best_way_to_reach:radio('reach'),
-        business_type:DESIGN&&DESIGN.biz||'',
+        business_type:(selectedBusiness()&&selectedBusiness()[1])||DESIGN&&DESIGN.biz||'',
         design_business_name:DESIGN&&DESIGN.name||'',
         tagline:DESIGN&&DESIGN.tag||''
       }
@@ -734,7 +781,7 @@ details.more>fieldset{margin:0 14px 14px}
       else if(data[el.name]!=null) el.value=data[el.name]; }); }catch(x){} }
   function progress(){ var fs=form.querySelectorAll('fieldset[data-sec]:not(.hide)'), n=0; fs.forEach(function(f){ var filled=Array.prototype.some.call(f.querySelectorAll('input,textarea'),function(el){ return (el.type==='checkbox'||el.type==='radio')?el.checked:(el.value&&el.value.trim()); }); if(filled) n++; });
     document.getElementById('progBar').style.width=Math.round(n/fs.length*100)+'%'; }
-  load(); payUI(); progress();
+  load(); applyDesignBusiness(); payUI(); progress();
   form.addEventListener('input',save); form.addEventListener('change',save);
   document.getElementById('clearBtn').addEventListener('click',function(){ if(confirm('Clear all answers on this form?')){ try{localStorage.removeItem(KEY);}catch(x){} location.reload(); } });
   window.__reqBuild=build;
