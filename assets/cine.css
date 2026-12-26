@@ -266,4 +266,3 @@ body.at-panel #snd{display:none!important}
    do not compete with the film for the connection; it is drawn shortly before the film ends (studio-warm)
    or as soon as the visitor goes to it */
 body:not(.at-studio):not(.studio-warm) #studio{content-visibility:hidden}
-.menu-show a{display:block}

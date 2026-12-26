@@ -328,11 +328,6 @@
 #motionTip{position:absolute;left:50%;bottom:22px;z-index:40;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:10px 16px;border-radius:999px;background:rgba(14,11,8,.92);border:1px solid var(--glow,#b8893f);color:#f4ecdf;font-size:13px;white-space:nowrap;transition:opacity .3s,transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #motionTip.on{opacity:1;transform:translate(-50%,0)}
 
-/* links to the three showcase pages, under the three ways to start */
-.s3show{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:-6px 0 16px}
-.s3show span{width:100%;font:600 .66rem Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#d9b36a)}
-.s3show a{flex:1 1 auto;text-align:center;white-space:nowrap;padding:7px 10px;border-radius:999px;border:1px solid rgba(217,179,106,.32);background:rgba(255,255,255,.03);color:#efe4cf;text-decoration:none;font:500 .78rem Poppins,sans-serif;transition:border-color .2s,background .2s}
-.s3show a:hover{border-color:rgba(243,223,168,.75);background:rgba(217,179,106,.12)}
 /* small phones (up to 370 px): keep all three footer buttons on screen */
 @media (max-width:370px){
  .s3foot-row{gap:6px}
