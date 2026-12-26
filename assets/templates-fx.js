@@ -133,7 +133,8 @@ function more(b,name){ const r=vr();
  return VXO[r[0]].map(k=>F[k]().replace('<section ','<section data-vx="'+k+'" ')).join('');
 }
 /* classes for the template's outer box: card style and section look */
-window.__VXSKIN=k=>{const r=VXR[k]; return r?'vx cv'+r[7]+' sk'+r[8]+' tn'+r[9]:'';};
+/* templates with their own lower sections get the layers too ('ly') */
+window.__VXSKIN=k=>{const r=VXR[k]; return r?'vx cv'+r[7]+' sk'+r[8]+' tn'+r[9]:(/^L\d+$/.test(k)?'ly':'');};
 
 /* L5 Hologram AR: camera-viewfinder hero with AR markers */
 function L5(b,name){ const o=b[8], g=b[3];

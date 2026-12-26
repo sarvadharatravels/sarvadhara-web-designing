@@ -462,12 +462,12 @@
  var lyQ = false;
  function lyPaint(){
   lyQ = false;
-  document.querySelectorAll('.S.vx.mo-lively, .S.vx.mo-subtle').forEach(function(root){
+  document.querySelectorAll('.S.vx.mo-lively, .S.vx.mo-subtle, .S.ly.mo-lively, .S.ly.mo-subtle').forEach(function(root){
    if (root.closest('.mini')) return;
    var sc = root.parentElement, vr;
    while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
    if (!sc || sc === document.body) vr = { top: 0, height: innerHeight }; else { var b = sc.getBoundingClientRect(); vr = { top: b.top, height: sc.clientHeight }; }
-   root.querySelectorAll('.vx-s').forEach(function(s){
+   root.querySelectorAll(root.classList.contains('ly') ? ':scope > section' : '.vx-s').forEach(function(s){
     var r = s.getBoundingClientRect(), top = r.top - vr.top, H = vr.height;
     if (top > H * 1.6 || top + r.height < -H * .6) return;
     var p = ((top + Math.min(r.height, H) / 2) - H / 2) / H; p = Math.max(-1, Math.min(1, p));
