@@ -1,4 +1,4 @@
-/* Sarvadhara Sai Web Designing - Studio logic (local preview only) */
+/* SarvadharaSai Web Designing - Studio logic (local preview only) */
 (function(){
 const {B,GROUPS,DESIGNS,PAL,BIZPAL}=window.__DATA;
 const bizPal=b=>((BIZPAL&&BIZPAL[b[0]])||[0])[0];
@@ -21,7 +21,7 @@ function footer(b,name){
  +'<div><h4>'+esc(name)+'</h4><p>'+esc(S.tag||b[6])+'</p></div>'
  +'<div><h4>Explore</h4><div>'+b[8].slice(0,4).map(esc).join('<br>')+'</div></div>'
  +'<div><h4>Contact</h4><div>Call or WhatsApp us<br>Chennai, Tamil Nadu<br>Open Mon – Sat</div></div>'
- +'</div><div class="cp"><span>© '+esc(name)+'</span><span>Website by Sarvadhara Sai Web Designing</span></div></div></footer>';
+ +'</div><div class="cp"><span>© '+esc(name)+'</span><span>Website by SarvadharaSai Web Designing</span></div></div></footer>';
 }
 function nav(b,name){
  return '<nav class="nav"><div class="logo"><i><span>'+b[4]+'</span></i>'+esc(name)+'</div>'

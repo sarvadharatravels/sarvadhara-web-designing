@@ -1,4 +1,4 @@
-/* Sarvadhara Sai Web Designing - Studio preview (local preview only) */
+/* SarvadharaSai Web Designing - Studio preview (local preview only) */
 (function(){
 const P='assets/photos/';
 const B=[

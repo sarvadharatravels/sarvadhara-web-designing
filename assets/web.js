@@ -8,7 +8,7 @@
   if (year) year.textContent = new Date().getFullYear();
 
   const defaultWaText = encodeURIComponent(
-    "Hello Sarvadhara Sai Web Designing, I would like a quote for a website or digital e-card. I will fill the requirement form and send it with my logo and photos."
+    "Hello SarvadharaSai Web Designing, I would like a quote for a website or digital e-card. I will fill the requirement form and send it with my logo and photos."
   );
   const defaultWa = "https://wa.me/" + WA_NUMBER + "?text=" + defaultWaText;
   document.querySelectorAll("[data-contact=\"whatsapp\"]").forEach(function (a) {
@@ -80,7 +80,7 @@
   }
   function buildMessage(data) {
     return [
-      "Hello Sarvadhara Sai Web Designing, I would like a quote.",
+      "Hello SarvadharaSai Web Designing, I would like a quote.",
       "",
       "Name: " + (data.name || ""),
       "Business: " + (data.business || ""),
@@ -116,7 +116,7 @@
     emailBtn.addEventListener("click", function () {
       const data = formData();
       if (!requireBasics(data)) return;
-      const subject = "Website / E-card enquiry — " + (data.business || data.name || "Sarvadhara Sai Web Designing");
+      const subject = "Website / E-card enquiry — " + (data.business || data.name || "SarvadharaSai Web Designing");
       window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildMessage(data));
       if (status) status.textContent = "Opening your email app…";
     });

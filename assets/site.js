@@ -120,7 +120,7 @@
     var val = function (n) { var el = form.elements.namedItem(n); return el ? el.value.trim() : ""; };
     var data = function () { return { name: val("name"), business: val("business"), phone: val("phone"), email: val("email"), pkg: val("package"), msg: val("message") }; };
     var message = function (d) {
-      return ["Hello Sarvadhara Sai Web Designing, I would like a quote.", "",
+      return ["Hello SarvadharaSai Web Designing, I would like a quote.", "",
         "Name: " + d.name, "Business: " + d.business, "Phone: " + d.phone, "Email: " + d.email,
         "Interested in: " + d.pkg, "Message: " + d.msg].join("\n");
     };

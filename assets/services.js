@@ -1,4 +1,4 @@
-/* All Sarvadhara Sai services, grouped. Each has a short code used as the reference prefix on enquiries.
+/* All SarvadharaSai services, grouped. Each has a short code used as the reference prefix on enquiries.
    web:true means it opens the website requirement form instead of the service form. */
 window.SSW_SERVICES=[
  {g:'What we build',i:'🌐',items:[

@@ -1,4 +1,4 @@
-/* Sarvadhara Sai Web Designing - cinematic page (local preview only).
+/* SarvadharaSai Web Designing - cinematic page (local preview only).
    One swipe / wheel / key / tap = one section, with a soft fade.
    The opening film starts by itself as soon as the page opens.
    Each film plays at natural speed with its own sound. */
@@ -243,7 +243,7 @@ function fillServices(sel){
 function svcHead(){
   const v=$('#prodName')&&$('#prodName').value, it=SVCN[v], g=it&&SVC.find(x=>x.g===it.group);
   const ic=$('#pfIcon'), gr=$('#pfGroup'), t=$('#pfTitle');
-  if(ic) ic.textContent=g?g.i:'✦'; if(gr) gr.textContent=it?it.group:'Sarvadhara Sai';
+  if(ic) ic.textContent=g?g.i:'✦'; if(gr) gr.textContent=it?it.group:'SarvadharaSai';
   if(t) t.innerHTML=it?it.name.replace(/&/g,'&amp;'):'Tell us what you <em>need</em>';
 }
 (function buildServiceMenu(){

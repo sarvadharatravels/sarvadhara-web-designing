@@ -1,4 +1,4 @@
-/* Sarvadhara Sai — signature opening: intro control, WebGL globe, live website build */
+/* SarvadharaSai — signature opening: intro control, WebGL globe, live website build */
 const doc = document, root = doc.documentElement;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 

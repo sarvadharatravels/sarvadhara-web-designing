@@ -26,11 +26,11 @@
   /* the confirmation email the customer receives (only when they gave an email address) */
   function customerCopy(fields){
     return 'Dear ' + (fields.name || 'customer') + ',\n\n'
-      + 'Thank you for contacting Sarvadhara Sai. We have received your ' + (fields.product || 'enquiry') + ' request.\n\n'
+      + 'Thank you for contacting SarvadharaSai. We have received your ' + (fields.product || 'enquiry') + ' request.\n\n'
       + 'Your acknowledgement number: ' + (fields.reference || '') + '\n\n'
-      + 'One of our team at Sarvadhara Sai will be in touch with you soon. For anything in future, write to '
+      + 'One of our team at SarvadharaSai will be in touch with you soon. For anything in future, write to '
       + INBOX + ' and quote your acknowledgement number.\n\n'
-      + 'Warm regards,\nSarvadhara Sai Web Designing\nhttps://web.sarvadharasai.in';
+      + 'Warm regards,\nSarvadharaSai Web Designing\nhttps://web.sarvadharasai.in';
   }
 
   var W3KEY = 'a07e5e28-f1b8-428a-83e3-fac807c51c32';
@@ -62,7 +62,7 @@
     if(!W3) return post('https://formsubmit.co/ajax/' + INBOX, fs, 'FormSubmit');
     var w3 = {}; Object.keys(payload).forEach(function(k){ if(k.charAt(0) !== '_') w3[k] = payload[k]; });
     if(plainMessage) w3.message = plainMessage;
-    w3.access_key = W3; w3.subject = payload._subject; w3.from_name = 'Sarvadhara Sai website';
+    w3.access_key = W3; w3.subject = payload._subject; w3.from_name = 'SarvadharaSai website';
     if(fields.email) w3.replyto = fields.email;
     return post('https://api.web3forms.com/submit', w3, 'Web3Forms').catch(function(e){
       try{ console.warn('Web3Forms failed, trying FormSubmit:', e && e.message); }catch(x){}
@@ -126,7 +126,7 @@
     if(!o.ok) w.className = 'fail';
     function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     var lead = o.ok
-      ? 'Thank you! Your ' + esc(o.service || 'request') + ' has been submitted successfully. One of our team at Sarvadhara Sai will be in touch with you soon.'
+      ? 'Thank you! Your ' + esc(o.service || 'request') + ' has been submitted successfully. One of our team at SarvadharaSai will be in touch with you soon.'
         + (o.email ? ' We will reply to <b>' + esc(o.email) + '</b>.' : '')
       : 'We could not send your request from this page. Please email it to us and quote this number, and we will take it from there.';
     w.innerHTML = '<div class="bx"><div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (o.ok ? 'M5 12.5l4.2 4.2L19 7' : 'M12 6v7M12 17.5v.5') + '"/></svg></div>'

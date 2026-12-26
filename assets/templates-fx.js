@@ -114,7 +114,7 @@ function vxCta(v,b,name){ const o=b[8];
 }
 /* --- footer --- */
 function footer(b,name){ const v=vr()[6], o=b[8], tag=esc(S.tag||b[6]);
- const cp='<div class="vx-cp"><span>© '+esc(name)+'</span><span>Website by Sarvadhara Sai Web Designing</span></div>';
+ const cp='<div class="vx-cp"><span>© '+esc(name)+'</span><span>Website by SarvadharaSai Web Designing</span></div>';
  const links=o.slice(0,4).map(esc);
  const contact=['Call or WhatsApp us','Chennai, Tamil Nadu','Open Mon – Sat'];
  const soc='<div class="vx-soc"><i>f</i><i>◎</i><i>in</i><i>▶</i></div>';
