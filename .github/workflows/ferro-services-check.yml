@@ -1,0 +1,60 @@
+name: Verify Ferro services refresh
+on:
+  push:
+    branches: [ferro-services-brand-refresh]
+  pull_request:
+    branches: [main]
+    paths: [assets/services.js, index.html, '.github/workflows/ferro-services-check.yml']
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix /tmp/ferro-qa playwright
+          /tmp/ferro-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify service catalog and form flow without sending email
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ferro-http.log 2>&1 &
+          node <<'NODE'
+          const { chromium } = require('/tmp/ferro-qa/node_modules/playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+            try {
+              for (const viewport of [{width:1280,height:900},{width:390,height:844}]) {
+                const page=await browser.newPage({viewport,reducedMotion:'reduce'});
+                await page.route('**/*', route => {
+                  const u=new URL(route.request().url());
+                  return u.hostname==='127.0.0.1' && route.request().resourceType()!=='media' ? route.continue() : route.abort();
+                });
+                await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>document.querySelectorAll('.svcpick').length>0);
+                const expected=await page.evaluate(()=>window.SSW_SERVICES.flatMap(g=>g.items).map(i=>i[0]));
+                const actual=await page.locator('.svcgroup .svcpick').allTextContents();
+                assert.deepEqual(actual,expected);
+                assert.equal(await page.locator('.ferro-svc-card').count(),7);
+                assert.equal(await page.locator('.ferro-svc-visual canvas').count(),7);
+                // Navigate into the existing service section via the real handler.
+                await page.evaluate(()=>document.querySelector('[data-go="services"]').click());
+                await page.waitForTimeout(1000);
+                assert(await page.locator('.ferro-svc-card').first().isVisible());
+                // One existing non-website service must open its original, preselected enquiry form.
+                await page.getByRole('button',{name:'Logo design',exact:true}).first().evaluate(el=>el.click());
+                await page.waitForFunction(()=>document.querySelector('#prodName').value==='Logo design');
+                assert.equal(await page.locator('#pfTitle').textContent(),'Logo design');
+                assert(await page.locator('#prodForm').isVisible());
+                // No submissions: external traffic is blocked above.
+                console.log(viewport.width+'px: '+actual.length+' services, seven branded cards, service form routing passed');
+                await page.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(err=>{console.error(err);process.exit(1)});
+          NODE
