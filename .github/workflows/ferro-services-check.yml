@@ -45,7 +45,9 @@ jobs:
                 // Navigate into the existing service section via the real handler.
                 await page.evaluate(()=>document.querySelector('[data-go="services"]').click());
                 await page.waitForTimeout(1000);
-                assert(await page.locator('.ferro-svc-card').first().isVisible());\n                await page.waitForFunction(()=>document.querySelector('.ferro-svc-visual canvas.ready'),null,{timeout:15000});\n                assert(await page.locator('.ferro-svc-visual canvas.ready').count()>0,'The actual WebGL shader must render at least one visible illustration');
+                assert(await page.locator('.ferro-svc-card').first().isVisible());
+                await page.waitForFunction(()=>document.querySelector('.ferro-svc-visual canvas.ready'),null,{timeout:15000});
+                assert(await page.locator('.ferro-svc-visual canvas.ready').count()>0,'The actual WebGL shader must render at least one visible illustration');
                 // One existing non-website service must open its original, preselected enquiry form.
                 await page.getByRole('button',{name:'Logo design',exact:true}).first().evaluate(el=>el.click());
                 await page.waitForFunction(()=>document.querySelector('#prodName').value==='Logo design');
