@@ -21,7 +21,7 @@ function dock(b){
    in VXR below; CUR is the template being drawn (set by the wrapper at the end of this file). ===== */
 let CUR='';
 /* [order, stats, story, gallery, reviews, contact, footer, cards, look, tone] */
-const VXR={"L5":[6,5,1,4,2,4,2,1,5,1],"L6":[0,4,0,1,0,3,7,3,6,0],"L7":[2,2,2,7,8,8,4,2,0,2],"L8":[3,1,3,5,3,2,1,4,2,1],"L9":[1,0,7,6,1,5,0,7,4,0],"L10":[0,6,6,2,6,6,6,5,0,2],"L11":[4,4,4,0,5,7,1,0,7,1],"L12":[5,3,5,7,4,0,2,5,7,0],"L20":[7,3,1,2,7,2,5,6,4,2],"L21":[7,1,4,4,2,1,3,6,2,1],"L22":[4,1,5,3,0,8,6,7,1,0],"L23":[6,2,7,3,4,1,0,0,6,2],"L24":[1,5,6,1,1,3,4,4,1,1],"L25":[2,0,3,7,3,4,5,3,5,0],"L26":[5,1,6,5,7,5,3,2,3,2],"L27":[3,6,2,6,3,7,4,7,6,1],"L28":[4,6,0,0,1,8,5,4,3,0],"L29":[7,2,7,6,8,6,2,1,1,2],"L30":[3,6,4,4,8,0,7,3,7,1],"L31":[1,0,2,5,5,6,7,1,5,0],"L32":[5,4,0,0,6,5,4,1,0,2],"L33":[2,3,3,1,2,8,6,0,4,1],"L34":[0,5,2,6,0,0,0,2,2,0],"L35":[3,0,5,2,6,4,1,0,3,2],"L36":[1,4,1,5,1,7,5,5,0,1],"L37":[2,5,3,0,5,2,3,6,0,0],"L38":[7,3,6,3,3,6,7,4,3,2],"L39":[6,3,4,6,7,4,3,5,6,1],"L40":[3,2,0,3,2,0,4,6,5,0],"L41":[0,0,7,4,7,2,1,3,1,2],"L42":[0,2,6,7,2,3,5,7,2,1],"L43":[7,6,5,3,8,3,0,6,0,0],"L44":[6,6,1,5,6,8,3,7,2,2],"L45":[4,1,3,2,1,1,2,0,0,1],"L46":[6,2,5,1,5,4,6,3,7,0],"L47":[4,4,5,7,6,1,0,3,4,2],"L48":[2,2,0,4,4,2,7,1,4,1],"L49":[5,5,1,2,4,7,1,2,1,0],"L50":[5,0,7,2,0,0,4,2,7,2],"L51":[1,5,2,4,3,1,6,0,3,1],"L52":[2,1,5,2,8,5,5,4,6,0],"L53":[2,1,0,3,7,6,2,3,7,2],"L54":[6,3,3,0,0,1,5,1,1,1],"L55":[3,2,4,0,7,5,6,4,4,0],"L56":[6,4,3,4,8,6,4,5,2,2],"L57":[0,4,3,7,4,8,3,1,3,1],"L58":[7,3,1,1,4,3,0,7,6,0],"L59":[4,5,2,3,1,6,1,5,4,0],"L60":[7,0,4,1,1,2,6,5,3,2],"L61":[4,6,3,1,7,4,7,6,2,2],"L62":[3,5,4,3,0,7,7,2,5,1],"L63":[2,1,7,5,2,7,0,4,5,0],"L64":[3,0,0,6,0,6,3,4,0,0],"L65":[1,0,6,0,8,5,2,0,1,2],"L66":[2,5,4,5,6,0,2,0,6,0],"L67":[5,1,1,7,5,1,7,6,4,2],"L68":[5,3,2,6,1,8,2,2,5,0],"L69":[1,2,6,0,3,4,1,2,7,2],"L70":[5,3,6,2,5,3,4,6,3,0],"L71":[4,1,7,1,3,5,1,7,5,2],"L72":[0,4,5,2,2,2,6,2,1,2],"L73":[1,6,4,7,5,8,1,5,2,0],"L74":[7,6,7,0,2,3,5,3,7,1],"L75":[3,4,2,5,3,0,0,6,0,2],"L76":[4,3,2,4,4,2,3,4,6,0],"L77":[0,4,5,6,5,0,5,7,6,2],"L78":[1,6,1,3,6,4,4,1,7,0],"L79":[6,2,0,4,0,7,3,0,7,2],"L80":[5,5,6,5,3,1,7,1,2,0],"L81":[7,5,3,7,8,5,2,7,4,1],"L82":[3,1,6,1,6,3,0,3,5,0],"L83":[5,2,1,6,4,3,5,5,3,2]};
+const VXR={"L5":[6,5,1,4,2,4,2,1,5,1],"L6":[0,4,0,1,0,3,7,3,6,0],"L7":[2,2,2,7,8,8,4,2,0,2],"L8":[3,1,3,5,3,2,1,4,2,1],"L9":[1,0,7,6,1,5,0,7,4,0],"L10":[0,6,6,2,6,6,6,5,0,2],"L11":[4,4,4,0,5,7,1,0,7,1],"L12":[5,3,5,7,4,0,2,5,7,0],"L20":[7,3,1,2,7,2,5,6,4,2],"L21":[7,1,4,4,2,1,3,6,2,1],"L22":[4,1,5,3,0,8,6,7,1,0],"L23":[6,2,7,3,4,1,0,0,6,2],"L24":[1,5,6,1,1,3,4,4,1,1],"L25":[2,0,3,7,3,4,5,3,5,0],"L26":[5,1,6,5,7,5,3,2,3,2],"L27":[3,6,2,6,3,7,4,7,6,1],"L28":[4,6,0,0,1,8,5,4,3,0],"L29":[7,2,7,6,8,6,2,1,1,2],"L30":[3,6,4,4,8,0,7,3,7,1],"L31":[1,0,2,5,5,6,7,1,5,0],"L32":[5,4,0,0,6,5,4,1,0,2],"L33":[2,3,3,1,2,8,6,0,4,1],"L34":[0,5,2,6,0,0,0,2,2,0],"L35":[3,0,5,2,6,4,1,0,3,2],"L36":[1,4,1,5,1,7,5,5,0,1],"L37":[2,5,3,0,5,2,3,6,0,0],"L38":[7,3,6,3,3,6,7,4,3,2],"L39":[6,3,4,6,7,4,3,5,6,1],"L40":[3,2,0,3,2,0,4,6,5,0],"L41":[0,0,7,4,7,2,1,3,1,2],"L42":[0,2,6,7,2,3,5,7,2,1],"L43":[7,6,5,3,8,3,0,6,0,0],"L44":[6,6,1,5,6,8,3,7,2,2],"L45":[4,1,3,2,1,1,2,0,0,1],"L46":[6,2,5,1,5,4,6,3,7,0],"L47":[4,4,5,7,6,1,0,3,4,2],"L48":[2,2,0,4,4,2,7,1,4,1],"L49":[5,5,1,2,4,7,1,2,1,0],"L50":[5,0,7,2,0,0,4,2,7,2],"L51":[1,5,2,4,3,1,6,0,3,1],"L52":[2,1,5,2,8,5,5,4,6,0],"L53":[2,1,0,3,7,6,2,3,7,2],"L54":[6,3,3,0,0,1,5,1,1,1],"L55":[3,2,4,0,7,5,6,4,4,0],"L56":[6,4,3,4,8,6,4,5,2,2],"L57":[0,4,3,7,4,8,3,1,3,1],"L58":[7,3,1,1,4,3,0,7,6,0],"L59":[4,5,2,3,1,6,1,5,4,0],"L60":[7,0,4,1,1,2,6,5,3,2],"L61":[4,6,3,1,7,4,7,6,2,2],"L62":[3,5,4,3,0,7,7,2,5,1],"L63":[2,1,7,5,2,7,0,4,5,0],"L64":[3,0,0,6,0,6,3,4,0,0],"L65":[1,0,6,0,8,5,2,0,1,2],"L66":[2,5,4,5,6,0,2,0,6,0],"L67":[5,1,1,7,5,1,7,6,4,2],"L68":[5,3,2,6,1,8,2,2,5,0],"L69":[1,2,6,0,3,4,1,2,7,2],"L70":[5,3,6,2,5,3,4,6,3,0],"L71":[4,1,7,1,3,5,1,7,5,2],"L72":[0,4,5,2,2,2,6,2,1,2],"L73":[1,6,4,7,5,8,1,5,2,0],"L74":[7,6,7,0,2,3,5,3,7,1],"L75":[3,4,2,5,3,0,0,6,0,2],"L76":[4,3,2,4,4,2,3,4,6,0],"L77":[0,4,5,6,5,0,5,7,6,2],"L78":[1,6,1,3,6,4,4,1,7,0],"L79":[6,2,0,4,0,7,3,0,7,2],"L80":[5,5,6,5,3,1,7,1,2,0],"L81":[7,5,3,7,8,5,2,7,4,1],"L82":[3,1,6,1,6,3,0,3,5,0],"L83":[5,2,1,6,4,3,5,5,3,2],"L84":[2,3,4,2,5,6,3,1,6,0],"L85":[4,0,2,3,7,2,6,2,1,0],"L86":[6,6,5,4,1,4,1,4,7,1],"L87":[1,4,0,5,3,7,4,6,0,1]};
 const VXO=[['st','ab','ga','rv','ct'],['ab','rv','ga','ct'],['ga','st','rv','ab','ct'],['rv','ab','st','ct'],['ab','ga','ct','rv'],['st','rv','ga','ab','ct'],['ga','ab','rv','ct'],['ab','st','rv','ga','ct']];
 const vr=()=>VXR[CUR]||[0,0,0,0,0,0,0,0,0];
 const hsh=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;};
@@ -924,7 +924,81 @@ function L84(b,name){ const o=b[8].slice(0,4), g=b[3], food=b[2]==='Food & Groce
  +'<section class="sec"><div class="wrap"><div class="kick">'+(food?'On the menu':'What we offer')+'</div><h2 style="margin:8px 0 24px">'+(food?'Everything on our table':'Everything we do')+'</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
  +more(b,name)+footer(b,name); }
 
-const OUT={L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62,L63,L64,L65,L66,L67,L68,L69,L70,L71,L72,L73,L74,L75,L76,L77,L78,L79,L80,L81,L82,L83,L84};
+/* ===== L85 Delivery Run: a dish rises like a planet with a rider on top; a route draws itself Order → Cook → Ride → Doorbell with a countdown; filter menu, box, and a door that opens on order ===== */
+function L85(b,name){ const o=b[8], g=b[3], food=b[2]==='Food & Grocery';
+ const cat=food?['Classic','Spicy','Veggie']:['Popular','New','Premium'];
+ const price=['₹199','₹249','₹149','₹299','₹179','₹349'];
+ const bgs=['var(--pri2)','var(--pri)','var(--acc)','color-mix(in srgb,var(--pri2) 55%,#fff)','color-mix(in srgb,var(--pri) 80%,#000)','color-mix(in srgb,#1f8a4c 85%,#000)'];
+ const steps=food?[['Order','Pick your favourites'],['Cook','Made fresh, right now'],['Ride','Out on the road to you'],['Ding dong','Hot at your door']]:[['Book','Tell us what you need'],['Prepare','We get it ready'],['On the way','Our team heads to you'],['Done','Sorted at your door']];
+ const head=food?['HOT AT','YOUR DOOR']:['WE COME','TO YOU'];
+ const stick=food?['25 min or it\'s free','Fresh, never frozen','Made by hand']:['Same-day service','Fair, fixed prices','Trusted team'];
+ const rider='<svg class="dr-rider" viewBox="0 0 120 90" aria-hidden="true"><circle cx="28" cy="72" r="13" fill="#23140b"/><circle cx="28" cy="72" r="5" fill="#fff"/><circle cx="92" cy="72" r="13" fill="#23140b"/><circle cx="92" cy="72" r="5" fill="#fff"/><path d="M20 60h46l10-22h14l8 24H60" fill="var(--pri)" stroke="#23140b" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="30" width="34" height="28" rx="4" fill="var(--pri2)" stroke="#23140b" stroke-width="3"/><path d="M56 38l10-14h10" fill="none" stroke="#23140b" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="12" r="9" fill="var(--pri)" stroke="#23140b" stroke-width="3"/><path d="M60 22l6 16" stroke="#23140b" stroke-width="5" stroke-linecap="round"/></svg>';
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero dr" data-dr>'
+ +'<svg class="dr-drip" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 40 C 80 10, 140 120, 230 70 S 380 0, 450 60 S 560 140, 620 50"/><path class="d2" d="M-10 150 C 100 120, 160 200, 260 160 S 420 90, 520 150 S 600 190, 620 170"/></svg>'
+ +'<div class="dr-head"><small>'+esc(name)+' · '+T(b)+'</small><h1><span>'+head[0]+'</span><span>'+head[1]+'</span></h1><p class="dr-sub">'+(food?'In 25 minutes, hot and fresh. Order in two taps.':'Quick, careful and right on time. Book in two taps.')+'</p><span class="btn dr-go">'+esc(b[7])+'</span></div>'
+ +stick.map((x,i)=>'<span class="dr-st s'+i+'">'+esc(x)+'</span>').join('')
+ +'<div class="dr-planet"><div class="dr-ball">'+fill(img(svcPic(b,0)))+'</div>'+rider+'</div>'
+ +'</div>'
+ +'<div class="dr-ribbon" aria-hidden="true"><div>'+[0,1].map(()=>stick.concat([esc(name)]).map(x=>'<span>'+esc(x)+'</span><i>✦</i>').join('')).join('')+'</div></div>'
+ +'<section class="sec dr-menu" data-cat="all"><div class="wrap"><div class="kick">'+(food?'Today\'s menu':'What we offer')+'</div><h2 class="dr-h2">'+(food?'FRESH OUT THE OVEN':'PICK WHAT YOU NEED')+'</h2>'
+ +'<div class="dr-chips"><em class="on" data-c="all" role="button">All</em>'+cat.map((c,i)=>'<em data-c="'+i+'" role="button">'+c+'</em>').join('')+'</div>'
+ +'<div class="dr-grid">'+o.map((x,i)=>'<div class="dr-tile" data-c="'+(i%3)+'" style="--t:'+bgs[i]+'"><span class="dr-tag">'+cat[i%3]+'</span><div class="dr-ph">'+fill(img(svcPic(b,i)))+'</div><div class="dr-row"><b>'+esc(x)+'</b><span>'+price[i]+'</span><i class="dr-add" role="button" aria-label="Add '+esc(x)+'" data-i="'+i+'">+</i></div></div>').join('')+'</div></div>'
+ +'<div class="dr-pill"><span class="dr-box">'+(food?'Your box':'Your list')+'</span> · <b class="dr-n">0</b> items · <b class="dr-sum">₹0</b></div></section>'
+ +'<section class="sec dr-how"><div class="wrap"><div class="kick">How it works</div><h2 class="dr-h2">'+(food?'FROM OVEN TO DOOR':'FROM CALL TO DONE')+'</h2>'
+ +'<div class="dr-route" data-route><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path class="dr-path0" d="M40 240 C 200 240, 180 60, 340 70 S 520 250, 660 220 S 820 40, 960 70"/><path class="dr-path" d="M40 240 C 200 240, 180 60, 340 70 S 520 250, 660 220 S 820 40, 960 70"/></svg><span class="dr-dot">'+(food?'🛵':'🚐')+'</span>'
+ +steps.map((s,i)=>'<div class="dr-stop p'+i+'"><b>'+(i+1)+'</b><strong>'+esc(s[0])+'</strong><span>'+esc(s[1])+'</span></div>').join('')
+ +'<div class="dr-clock"><small>'+(food?'Arrives in':'Ready in')+'</small><b class="dr-time">25:00</b></div></div></div></section>'
+ +'<section class="sec dr-order"><div class="wrap dr-ow"><div class="dr-ticket"><div class="kick">'+(food?'Your order':'Your booking')+'</div><h2 class="dr-h2">'+(food?'READY WHEN YOU ARE':'LET\'S GET IT DONE')+'</h2>'
+ +'<div class="dr-lines">'+o.slice(0,3).map((x,i)=>'<div class="dr-line" data-i="'+i+'"><span>'+esc(x)+'</span><span class="dr-q"><i data-d="-1" role="button" aria-label="Less">−</i><b>'+(i?0:1)+'</b><i data-d="1" role="button" aria-label="More">+</i></span><em>'+price[i]+'</em></div>').join('')+'</div>'
+ +'<label class="dr-f"><span>Address</span><input type="text" placeholder="Door no, street, area"></label><label class="dr-f"><span>Phone</span><input type="tel" placeholder="10-digit mobile"></label>'
+ +'<span class="btn dr-place" role="button">'+(food?'Place order':'Confirm booking')+'</span><p class="dr-ok" hidden>✓ '+(food?'Order placed! (demo) Your food is on the way.':'Booked! (demo) We will call you shortly.')+'</p></div>'
+ +'<div class="dr-doorway"><div class="dr-inside">'+fill(img(g))+'<span>'+(food?'Enjoy your meal!':'Welcome!')+'</span></div><div class="dr-door"><i></i><b>'+esc(name)+'</b></div></div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L86 Story Book: a hardcover on a lamp-lit desk; open it and turn the pages, one service per page ===== */
+function L86(b,name){ const o=b[8], g=b[3];
+ const line=['Where it all begins.','Done with care, every time.','The detail is the difference.','People come back for this.','Small things, done right.','Our quiet favourite.'];
+ const N=o.length;
+ const cover='<div class="sb-leaf sb-cv" data-i="0" style="--i:0"><div class="sb-pg sb-front sb-cover"><span class="sb-em">'+b[4]+'</span><h2>'+esc(name)+'</h2><small>'+T(b)+'</small><em class="sb-tap">Tap to open</em></div>'
+  +'<div class="sb-pg sb-back sb-toc"><small>Contents</small><h3>Inside this book</h3><ol>'+o.map((x,i)=>'<li data-go="'+(i+2)+'" role="button"><span>'+esc(x)+'</span><i>'+(i*2+3)+'</i></li>').join('')+'</ol></div></div>';
+ const leaves=o.map((x,i)=>'<div class="sb-leaf" data-i="'+(i+1)+'" style="--i:'+(i+1)+'"><div class="sb-pg sb-front"><div class="sb-pic">'+fill(img(svcPic(b,i)))+'</div><div class="sb-cap"><small>Chapter '+(i+1)+'</small><h3>'+esc(x)+'</h3></div><span class="sb-no">'+(i*2+3)+'</span></div>'
+  +'<div class="sb-pg sb-back"><small>Chapter '+(i+1)+'</small><h3>'+esc(x)+'</h3><p class="sb-it">'+esc(line[i%6])+'</p><p>'+esc(x)+' at '+esc(name)+', done the way we would want it for our own family.</p><span class="sb-no">'+(i*2+4)+'</span></div></div>').join('');
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero sb" data-sb data-k="0" data-n="'+(N+1)+'"><div class="sb-lamp" aria-hidden="true"></div>'
+ +'<div class="sb-cup" aria-hidden="true"></div><div class="sb-pencil" aria-hidden="true"></div><div class="sb-cards" aria-hidden="true"><b>'+esc(name)+'</b><small>'+T(b)+'</small></div>'
+ +'<div class="sb-head"><small>'+esc(b[1])+'</small><h1>Our story,<br><em>page by page.</em></h1><p>Open the book and turn through everything we do.</p><span class="btn sb-openb" role="button">Open the book</span></div>'
+ +'<div class="sb-stage"><div class="sb-book">'
+ +'<div class="sb-base"><div class="sb-pg sb-end"><small>The end</small><h3>Your chapter is next.</h3><p>'+esc(name)+' · '+T(b)+'</p><span class="btn">'+esc(b[7])+'</span></div></div>'
+ +cover+leaves+'</div></div>'
+ +'<div class="sb-ctl"><i class="sb-prev" role="button" aria-label="Previous page">&larr;</i><span class="sb-pn">Cover</span><i class="sb-next" role="button" aria-label="Next page">&rarr;</i></div>'
+ +'</div>'
+ +'<section class="sec"><div class="wrap"><div class="kick">Every chapter</div><h2 style="margin:8px 0 24px">Everything we do</h2><div class="grid3">'+cards(b,g)+'</div></div></section>'
+ +more(b,name)+footer(b,name); }
+
+/* ===== L87 Finder: a giant serif name split around a glass showcase; three quick questions pick the right service ===== */
+function L87(b,name){ const o=b[8], g=b[3], grp=b[2];
+ const w=(name.split(/\s+/)[0]||name).toUpperCase().slice(0,9), w2=(String(b[1]).split(/[\s&,·-]+/)[0]||'').toUpperCase().slice(0,9);
+ const Q=grp==='Food & Grocery'?[['Your mood?','Light','Hearty'],['Your taste?','Mild','Spicy'],['Eating with?','Just me','Family']]
+  :grp==='Beauty & Fitness'?[['The occasion?','Everyday','Special day'],['The feeling?','Fresh','Glam'],['Your time?','Quick','Relaxed']]
+  :grp==='Health & Care'?[['Who is it for?','Me','My family'],['How soon?','This week','Today'],['Visit type?','First visit','Follow-up']]
+  :grp==='Stay & Travel'?[['Travelling as?','Solo or couple','Family'],['Your pace?','Relaxed','Packed'],['Budget?','Smart','Premium']]
+  :[['When do you need it?','This week','Today'],['Your budget?','Simple','Premium'],['Who is it for?','Me','My family']];
+ const notes=['Most loved','Quick','Best value','Premium','New','Family pick'];
+ return '<div class="fxnav">'+nav(b,name)+'</div>'
+ +'<div class="hero fd" data-fd><div class="fd-w1" aria-hidden="true" style="--n:'+Math.max(4,w.length)+'">'+esc(w)+'</div>'
+ +'<div class="fd-glass"><div class="fd-ph">'+fill(img(g))+'</div><i class="fd-sh"></i><span class="fd-plaque">'+esc(name)+'</span></div>'
+ +'<div class="fd-w2" aria-hidden="true" style="--n:'+Math.max(4,(w2||'').length)+'">'+esc(w2)+'</div>'
+ +'<p class="fd-lead">'+esc(T(b))+'</p><span class="btn fd-try" role="button">Find yours in 3 taps</span></div>'
+ +'<section class="sec fd-say"><div class="wrap"><p class="fd-words">'+('Not everyone needs the same thing. Tell us a little about you and we will point you to the one that fits, at '+esc(name)+'.').split(' ').map(x=>'<span>'+x+'</span>').join(' ')+'</p></div></section>'
+ +'<section class="sec fd-list"><div class="wrap"><div class="kick">The collection</div><h2 class="fd-h2">Six ways we help</h2><div class="fd-grid">'+o.map((x,i)=>'<div class="fd-it"><div class="fd-ip">'+fill(img(svcPic(b,i)))+'</div><span class="fd-note">'+notes[i]+'</span><h3>'+esc(x)+'</h3><span class="fd-add" role="button">Add</span></div>').join('')+'</div></div></section>'
+ +'<section class="sec fd-quiz" data-q="0"><div class="wrap"><div class="kick">The finder</div><h2 class="fd-h2">Find the one that fits you</h2><div class="fd-bar"><i></i></div>'
+ +Q.map((q,i)=>'<div class="fd-q'+(i?'':' on')+'" data-n="'+i+'"><small>Question '+(i+1)+' of 3</small><h3>'+esc(q[0])+'</h3><div class="fd-ans"><span role="button" data-v="0">'+esc(q[1])+'</span><span role="button" data-v="1">'+esc(q[2])+'</span></div></div>').join('')
+ +'<div class="fd-res">'+o.map((x,i)=>'<div class="fd-r" data-r="'+i+'"><div class="fd-rp">'+fill(img(svcPic(b,i)))+'</div><div><small>Your match</small><h3>'+esc(x)+'</h3><p>'+esc(x)+' at '+esc(name)+' suits what you told us.</p><span class="btn">'+esc(b[7])+'</span> <span class="fd-again" role="button">Start again</span></div></div>').join('')+'</div>'
+ +'</div></section>'
+ +more(b,name)+footer(b,name); }
+
+const OUT={L5,L6,L7,L8,L9,L10,L11,L12,L20,L21,L22,L23,L24,L25,L26,L27,L28,L29,L30,L31,L32,L33,L34,L35,L36,L37,L38,L39,L40,L41,L42,L43,L44,L45,L46,L47,L48,L49,L50,L51,L52,L53,L54,L55,L56,L57,L58,L59,L60,L61,L62,L63,L64,L65,L66,L67,L68,L69,L70,L71,L72,L73,L74,L75,L76,L77,L78,L79,L80,L81,L82,L83,L84,L85,L86,L87};
 Object.keys(OUT).forEach(k=>{const f=OUT[k]; OUT[k]=function(b,name){const p=CUR; CUR=k; try{return f(b,name);}finally{CUR=p;}};});
 return OUT;
 };

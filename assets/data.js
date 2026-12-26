@@ -162,6 +162,9 @@ const PAL=[
  {n:'Room Coral',pri:'#ff7a59',pri2:'#33b5a6',acc:'#16171b',card:'#22242a',bg:'#16171b'},
  {n:'Cabin Sky',pri:'#ff5a36',pri2:'#2f80ed',acc:'#0d2140',card:'#eef4fc',bg:'#0d2140'},
  {n:'Table Red',pri:'#d8321f',pri2:'#f2c41a',acc:'#4a2a17',card:'#fff6ec',bg:'#1d0f08'},
+ {n:'Oven Cream',pri:'#e2412a',pri2:'#ffc23a',acc:'#26160d',card:'#fff8e6',bg:'#fff3d9'},
+ {n:'Lamp Desk',pri:'#e8b25c',pri2:'#f3efe6',acc:'#0d0c0b',card:'#171513',bg:'#0d0c0b'},
+ {n:'Steel Mist',pri:'#7fa7c4',pri2:'#e7e9ec',acc:'#0a0b0d',card:'#16181b',bg:'#0a0b0d'},
 ];
 /* colour moods that suit each business, best first */
 const BIZPAL={hotel:[0,12,2],resort:[13,7,0,25,40],homestay:[9,12,0,19,25,33],travel:[13,2,5,25,40],carrental:[10,2,3,32],tours:[9,5,13,25,40],
